@@ -443,11 +443,6 @@ function renderTable() {
             ? `${nr}<span style="color: #ffaa00;" title="${curLang === 'en' ? 'Storage risk - do not exceed optimal dose' : 'Risc de stocare - nu depășiți doza optimă'}">⚠️${rawName}</span>` 
             : `${nr}${rawName}`;
         
-        // Dacă are risc de stocare, îl marcăm cu ⚠️ și Portocaliu Chihlimbar (#ffaa00)
-        const name = areRisc 
-            ? `<span style="color: #ffaa00;" title="${curLang === 'en' ? 'Storage risk - do not exceed optimal dose' : 'Risc de stocare - nu depășiți doza optimă'}">⚠️ ${rawName}</span>` 
-            : rawName;
-        
         // LOGICĂ ONESTĂ PENTRU SEMNUL DELTA:
         let afisareDelta = "";
         let culoareDelta = "#ff4d4d"; // Roșu implicit pentru deficit (+delta)
