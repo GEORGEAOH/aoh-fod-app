@@ -437,6 +437,12 @@ function renderTable() {
         const rawName = curLang === 'en' ? m.nameEn : m.nameRo;
         const areRisc = riscStocareIds.includes(n.id);
         
+        // Numerotare ultra-compactă (9px) + marcaj Risc de Stocare (⚠️)
+        const nr = `<span style="color:#6b8e6b; font-size:9px; font-weight:normal; margin-right:2px;">${idx + 1}.</span>`;
+        const name = areRisc 
+            ? `${nr}<span style="color: #ffaa00;" title="${curLang === 'en' ? 'Storage risk - do not exceed optimal dose' : 'Risc de stocare - nu depășiți doza optimă'}">⚠️${rawName}</span>` 
+            : `${nr}${rawName}`;
+        
         // Dacă are risc de stocare, îl marcăm cu ⚠️ și Portocaliu Chihlimbar (#ffaa00)
         const name = areRisc 
             ? `<span style="color: #ffaa00;" title="${curLang === 'en' ? 'Storage risk - do not exceed optimal dose' : 'Risc de stocare - nu depășiți doza optimă'}">⚠️ ${rawName}</span>` 
