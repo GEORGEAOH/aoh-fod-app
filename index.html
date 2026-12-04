@@ -1417,6 +1417,16 @@ function selecteazaMod(mod) {
     }
 }
 </script>
+ <!-- FEREASTRĂ POP-UP ENCICLOPEDIE NUTRIENȚI (AOH-FOD) -->
+<div id="nutrient-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.88); z-index:9999; justify-content:center; align-items:center; padding:12px; box-sizing:border-box;">
+    <div style="background:#0a140a; border:1px solid #00ff00; border-radius:12px; max-width:520px; width:100%; max-height:86vh; display:flex; flex-direction:column; box-shadow:0 0 25px rgba(0,255,0,0.25);">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 15px; border-bottom:1px solid #1a331a; background:rgba(0,255,0,0.08); border-radius:12px 12px 0 0;">
+            <span id="nm-title" style="color:#00ff00; font-weight:bold; font-size:15px;"></span>
+            <button onclick="document.getElementById('nutrient-modal').style.display='none'" style="background:transparent; border:1px solid #ff4d4d; color:#ff4d4d; border-radius:6px; padding:3px 10px; font-weight:bold; cursor:pointer; font-size:14px;">✕</button>
+        </div>
+        <div id="nm-body" style="padding:15px; overflow-y:auto; color:#e6ffe6; font-size:13.5px; line-height:1.55; text-align:left;"></div>
+    </div>
+</div>   
 </body>
 </html>
 
