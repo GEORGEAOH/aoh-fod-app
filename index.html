@@ -404,7 +404,59 @@ window.addEventListener('DOMContentLoaded', () => {
     osc.start();
     setTimeout(() => osc.stop(), duration);
 }
+const nutrientEncyclopedia = {
+    'H01': {
+        ro: `<b>1. 💧 Hidratare - 2,5L / zi (73,2% Optim celular)</b> – Nivelul de apă celulară, care determină fluiditatea sângelui și transportul nutrienților.<br><br>
+             <span style="color:#ffaa00;">⚠️ <b>NOTĂ:</b></span> Procentul de 73,2% reprezintă media optimă de apă din masa musculară și țesuturile active (2,5 L / zi este calculată pentru un adult de ~70-75 kg).<br><br>
+             <span style="color:#00ff00;">💡 <b>REGULĂ:</b></span> Apa plată hidratează spațiul extracelular, dar pătrunde eficient în celulă <b>DOAR</b> în prezența electroliților (Potasiu, Magneziu, Sodiu); evitați consumul forțat (peste 4-5 L/zi) fără minerale, deoarece spală electroliții.<br><br>
+             <b>🥗 Surse:</b> Apă plată 2L, Apă cu lămâie 15ml / 300ml apă, Pepene roșu 350g, Castravete 200g, Supă de oase 500ml (sau Apă de cocos 300ml). Tije de țelină (Apio) 150g (~140ml apă structurală bio-disponibilă bogată în electroliți) → 5,6% din ținta zilnică.`,
+        en: `<b>1. 💧 Hydration - 2.5L / day (73.2% Cellular Optimal)</b> – Cellular water level, which determines blood fluidity and nutrient transport.<br><br>
+             <span style="color:#ffaa00;">⚠️ <b>NOTE:</b></span> The 73.2% figure represents the optimal average water content in muscle mass and active tissues (2.5 L / day is calculated for a ~70-75 kg adult).<br><br>
+             <span style="color:#00ff00;">💡 <b>RULE:</b></span> Plain water hydrates the extracellular space, but enters the cell efficiently <b>ONLY</b> in the presence of electrolytes (Potassium, Magnesium, Sodium); avoid forced intake (over 4-5 L/day) without minerals, as it flushes out electrolytes.<br><br>
+             <b>🥗 Sources:</b> Still water 2L, Lemon water 15ml / 300ml water, Watermelon 350g, Cucumber 200g, Bone broth 500ml (or Coconut water 300ml). Celery stalks (Apio) 150g (~140ml bio-available structural water rich in electrolytes) → 5.6% of daily target.`
+    },
+    'B01': {
+        ro: `<b>2. 🔋 Vitamina B1 (Tiamină) - 1,2mg DZR</b> – Transformă carbohidrații în energie.<br><br>
+             🤝 <b>În tandem cu:</b> Magneziu (Magneziul este cheia care activează fizic vitamina B1 în corp pentru a produce energie).<br><br>
+             <b>🥗 Surse:</b> Semințe de floarea-soarelui 30g (~0,4mg / 33% DZR), Porc slab gătit 100g (~0,6mg / 50% DZR), Fasole boabe gătită 150g (~0,3mg / 25% DZR), Orez brun gătit 150g (~0,2mg / 16% DZR).`,
+        en: `<b>2. 🔋 Vitamin B1 (Thiamine) - 1.2mg RDA</b> – Converts carbohydrates into energy.<br><br>
+             🤝 <b>In tandem with:</b> Magnesium (Magnesium is the key that physically activates Vitamin B1 in the body to produce energy).<br><br>
+             <b>🥗 Sources:</b> Sunflower seeds 30g (~0.4mg / 33% RDA), Cooked lean pork 100g (~0.6mg / 50% RDA), Cooked beans 150g (~0.3mg / 25% RDA), Cooked brown rice 150g (~0.2mg / 16% RDA).`
+    },
+    'B02': {
+        ro: `<b>3. 🔋 Vitamina B2 (Riboflavină) - 1,3mg DZR</b> – Suport respirator celular și producție de ATP.<br><br>
+             <b>🥗 Surse:</b> Migdale 30g (~0,3mg / 23% DZR), Ouă 2 buc (~0,5mg / 38% DZR), Iaurt/Kefir 250g (~0,4mg / 30% DZR), Spanac gătit 100g (~0,2mg / 15% DZR), Broccoli gătit 150g (~0,15mg / 11% DZR).`,
+        en: `<b>3. 🔋 Vitamin B2 (Riboflavin) - 1.3mg RDA</b> – Cellular respiratory support and ATP production.<br><br>
+             <b>🥗 Sources:</b> Almonds 30g (~0.3mg / 23% RDA), Eggs 2 pcs (~0.5mg / 38% RDA), Yogurt/Kefir 250g (~0.4mg / 30% RDA), Cooked spinach 100g (~0.2mg / 15% RDA), Cooked broccoli 150g (~0.15mg / 11% RDA).`
+    },
+    'B03': {
+        ro: `<b>4. 🧬 Vitamina B3 (Niacină) – 16 mg DZR</b> – Reparare ADN, longevitate celulară (NAD+) și energie.<br><br>
+             🩸 <b>Reglare Colesterol:</b> Susține metabolismul lipidelor din ficat, contribuind la creșterea colesterolului „bun” (HDL) și la echilibrarea trigliceridelor.<br><br>
+             <span style="color:#00ff00;">💡 <b>SFAT DE LONGEVITATE:</b></span> Niacina este precursorul direct al NAD+, molecula tinereții celulare care scade dramatic odată cu vârsta. Asigurarea acestui aport zilnic din alimente acționează ca un scut protector împotriva degradării celulare.<br><br>
+             <b>🥗 Surse:</b> Piept de curcan gătit 150g (~12mg / 75% DZR), Piept de pui gătit 150g (~11mg / 68% DZR), Ton în suc propriu 120g (~13mg / 81% DZR), Ficat de vită 100g (~13mg / 81% DZR), Ciuperci gătite 200g (~4mg / 25% DZR), Drojdie inactivă 2 linguri / 10g (~15mg / 93% DZR), Semințe de chia 30g (~2,6mg / 16% DZR).<br><br>
+             <span style="color:#00ff00;">💡 <b>NOTĂ PENTRU CIRCULAȚIA SÂNGELUI:</b></span> Împreună cu Magneziul (Nr. 51), dilată vasele mici de sânge și îmbunătățește instant fluxul către picioare, eliminând senzația de picioare grele sau reci.`,
+        en: `<b>4. 🧬 Vitamin B3 (Niacin) – 16 mg RDA</b> – DNA repair, cellular longevity (NAD+) and energy.<br><br>
+             🩸 <b>Cholesterol Regulation:</b> Supports liver lipid metabolism, helping raise "good" cholesterol (HDL) and balance triglycerides.<br><br>
+             <span style="color:#00ff00;">💡 <b>LONGEVITY TIP:</b></span> Niacin is the direct precursor to NAD+, the molecule of cellular youth that declines dramatically with age. Securing this daily intake from food acts as a protective shield against cellular degradation.<br><br>
+             <b>🥗 Sources:</b> Cooked turkey breast 150g (~12mg / 75% RDA), Cooked chicken breast 150g (~11mg / 68% RDA), Tuna in water 120g (~13mg / 81% RDA), Beef liver 100g (~13mg / 81% RDA), Cooked mushrooms 200g (~4mg / 25% RDA), Nutritional yeast 2 tbsp / 10g (~15mg / 93% RDA), Chia seeds 30g (~2.6mg / 16% RDA).<br><br>
+             <span style="color:#00ff00;">💡 <b>BLOOD CIRCULATION NOTE:</b></span> Together with Magnesium (No. 51), it dilates small blood vessels and instantly improves blood flow to the legs, eliminating the feeling of heavy or cold legs.`
+    },
+    'B10': {
+        ro: `<b>5. 🧠 Colină (Nutrient Esențial, Fostă B4) - 550mg DZR</b> – Vitală pentru creier, memorie (acetilcolină) și protecție ficat. <i>(Notă: Astăzi nu mai este clasificată oficial ca vitamina B4 sau B8, ci ca nutrient esențial de sine stătător).</i><br><br>
+             🩸 <b>Reglare Colesterol:</b> Ajută la transportul grăsimilor și colesterolului din ficat către celule, prevenind încărcarea grasă a ficatului (steatoza) și blocarea metabolismului lipidic.<br><br>
+             🤝 <b>În tandem cu:</b> Vitamina B9 [Nr. 10], Vitamina B12 [Nr. 11] și Fosfolipidele / Fosfatidilcolina [Nr. 45] — lucrează împreună în ciclul metilării și la construirea membranelor celulare, curățând ficatul de excesul de grăsimi.<br><br>
+             <span style="color:#00ff00;">💡 <b>NOTĂ DE GHIDARE:</b></span> Aplicația folosește ținta bărbaților de 550 mg ca valoare universală de siguranță (necesarul biologic exact este 550 mg Bărbați / 425 mg Femei; fiind hidrosolubilă, surplusul la femei se elimină natural fără riscuri).<br><br>
+             <span style="color:#ffaa00;">⚠️ <b>ATENȚIE:</b></span> Are un prag superior de siguranță stabilit la 3500 mg/zi; dozele foarte mari din suplimente pot da hipotensiune sau miros corporal neplăcut, pe când aportul din alimente este complet sigur.<br><br>
+             <b>🥗 Surse:</b> Ficat de vită 100g (~420mg / 76% DZR), Ouă 2 buc (~250mg / 45% DZR), Piept de pui gătit 150g (~100mg / 18% DZR), Conopidă gătită 150g (~65mg / 12% DZR), Varză de Bruxelles / Broccoli gătit 150g (~60mg / 11% DZR), Germeni de grâu 30g (~50mg / 9% DZR), Arahide 30g (~15mg / 3% DZR).`,
+        en: `<b>5. 🧠 Choline (Essential Nutrient, Formerly B4) - 550mg RDA</b> – Vital for brain, memory (acetylcholine) and liver protection. <i>(Note: Today it is officially classified as an independent essential nutrient rather than Vitamin B4 or B8).</i><br><br>
+             🩸 <b>Cholesterol Regulation:</b> Helps transport fats and cholesterol from the liver to cells, preventing fatty liver (steatosis) and lipid metabolism blockages.<br><br>
+             🤝 <b>In tandem with:</b> Vitamin B9 [No. 10], Vitamin B12 [No. 11] and Phospholipids / Phosphatidylcholine [No. 45] — work together in the methylation cycle and cell membrane construction, clearing excess fat from the liver.<br><br>
+             <span style="color:#00ff00;">💡 <b>GUIDANCE NOTE:</b></span> The app uses the male target of 550 mg as a universal safety baseline (exact biological need is 550 mg Men / 425 mg Women; being water-soluble, excess in women is naturally excreted without risk).<br><br>
+             <span style="color:#ffaa00;">⚠️ <b>CAUTION:</b></span> Has an upper tolerable limit of 3500 mg/day; mega-doses from supplements can cause low blood pressure or body odor, whereas food intake is completely safe.<br><br>
+             <b>🥗 Sources:</b> Beef liver 100g (~420mg / 76% RDA), Eggs 2 pcs (~250mg / 45% RDA), Cooked chicken breast 150g (~100mg / 18% RDA), Cooked cauliflower 150g (~65mg / 12% RDA), Cooked Brussels sprouts / Broccoli 150g (~60mg / 11% RDA), Wheat germ 30g (~50mg / 9% RDA), Peanuts 30g (~15mg / 3% RDA).`
+    },
 
+    
 function renderTable() {
     // Lista completă a ID-urilor cu risc de stocare/acumulare în organism (Vitamine liposolubile A, D, E, K + Minerale critice Fe, Zn, Se, Cu, I, Mn, Ca, P)
     const riscStocareIds = ['V02', 'V03', 'V04', 'V05', 'V06', 'M01', 'M02', 'M03', 'M04', 'M06', 'M38', 'M43', 'M37'];
