@@ -554,7 +554,192 @@ function openNutrientInfo(id, nrIndex) {
             : `<b>Țintă Optimă:</b> ${m.opt} ${m.unit}<br><br><b>🥗 Surse Principale:</b> ${m.src || 'Vezi ghidul complet AOH-FOD.'}<br><br><i style="color:#88aa88;">Fișa detaliată urmează să fie adăugată...</i>`;
     }
     modal.style.display = 'flex';
-}
+},
+    'V01': {
+        ro: `<b>15. 🍋 Vitamina C – 90 mg DZR</b> – Protecție antioxidantă puternică și sinteza colagenului.<br><br>
+             <span style="color:#ffaa00;">⚠️ <b>ATENȚIE:</b></span> Vitamina C se distruge la temperaturi mari; adăugați lămâia doar în mâncare sau ceai călduț.<br><br>
+             <b>🥗 Surse:</b> Ardei gras roșu 1 buc / ~100g (~120mg / 133% DZR → ACOPERĂ INTEGRAL), Broccoli gătit 150g (~100mg / 111% DZR), Căpșuni 150g (~90mg / 100% DZR), Kiwi 1 buc mare (~80mg / 88% DZR), Lămâie 1 buc stoarsă (~30mg / 33% DZR).`,
+        en: `<b>15. 🍋 Vitamin C – 90 mg RDA</b> – Powerful antioxidant protection and collagen synthesis.<br><br>
+             <span style="color:#ffaa00;">⚠️ <b>ATTENTION:</b></span> Vitamin C is destroyed at high temperatures; add lemon only to warm food or tea.<br><br>
+             <b>🥗 Sources:</b> Red bell pepper 1 pc / ~100g (~120mg / 133% RDA → FULL COVERAGE), Cooked broccoli 150g (~100mg / 111% RDA), Strawberries 150g (~90mg / 100% RDA), Large kiwi 1 pc (~80mg / 88% RDA), Squeezed lemon 1 pc (~30mg / 33% RDA).`
+    },
+    'V02': {
+        ro: `<b>16. 🛡️ Vitamina D3 – 2000 UI DZR</b> – Hormon imunitar esențial și fixator al calciului.<br><br>
+             🤝 <b>În tandem cu:</b> Calciu [Nr. 35], Vitamina K2 [Nr. 36] și Magneziu [Nr. 51] (D3 absoarbe calciul, Magneziul activează D3, iar K2 îl așază în oase).<br><br>
+             <span style="color:#ff4d4d;">🛑 <b>RISC DE STOCARE:</b></span> Se stochează în țesutul adipos. Depășirea DZR pe termen lung (peste 4000–10000 UI/zi din suplimente) crește calciul în sânge (hipercalcemie) și provoacă depuneri periculoase în rinichi (pietre) și pe artere, mai ales dacă lipsește Vitamina K2 [Nr. 36] și Magneziul [Nr. 51].<br><br>
+             <span style="color:#00ff00;">💡 <b>CORECȚIE BIOLOGICĂ:</b></span> Ciupercile expuse la soare (150g) oferă Vitamina D2, <b>NU D3</b>. Expunerea zilnică a pielii la soare timp de 15–20 de minute (minim 25–30% din suprafața corpului descoperită, fără cremă SPF) rămâne cea mai bună sursă biologică în sezonul cald.<br><br>
+             <b>🥗 Surse:</b> Somon gătit 150g (~600–800 UI / 30–40% DZR), Ulei de ficat de cod 1 linguriță (~400–500 UI / 20–25% DZR), Sardine în ulei 100g (~250–300 UI / 12,5–15% DZR), Ouă 2 buc (~90 UI / 4,5% DZR).`,
+        en: `<b>16. 🛡️ Vitamin D3 – 2000 IU RDA</b> – Essential immune hormone and calcium fixer.<br><br>
+             🤝 <b>In tandem with:</b> Calcium [No. 35], Vitamin K2 [No. 36], and Magnesium [No. 51] (D3 absorbs calcium, Magnesium activates D3, and K2 directs it into bones).<br><br>
+             <span style="color:#ff4d4d;">🛑 <b>STORAGE RISK:</b></span> Stored in fat tissue. Long-term excess (over 4000–10000 IU/day from supplements) raises blood calcium (hypercalcemia) and causes dangerous deposits in the kidneys (stones) and arteries, especially when Vitamin K2 [No. 36] and Magnesium [No. 51] are lacking.<br><br>
+             <span style="color:#00ff00;">💡 <b>BIOLOGICAL CORRECTION:</b></span> Sun-exposed mushrooms (150g) provide Vitamin D2, <b>NOT D3</b>. Daily sun exposure for 15–20 minutes (at least 25–30% uncovered skin without SPF) remains the best biological source in warm seasons.<br><br>
+             <b>🥗 Sources:</b> Cooked salmon 150g (~600–800 IU / 30–40% RDA), Cod liver oil 1 tsp (~400–500 IU / 20–25% RDA), Sardines in oil 100g (~250–300 IU / 12.5–15% RDA), Eggs 2 pcs (~90 IU / 4.5% RDA).`
+    },
+    'V03': {
+        ro: `<b>17. 🥕 Vitamina A (Retinol / Beta-Caroten) - 900 µg RAE DZR</b> – Protecția mucoaselor, imunitate și acuitate vizuală.<br><br>
+             🤝 <b>În tandem cu:</b> Zinc [Nr. 22] (Zincul este cel care transportă Vitamina A de la ficat către ochi și mucoase).<br><br>
+             <span style="color:#ff4d4d;">🛑 <b>RISC DE STOCARE:</b></span> Fiind stocată masiv în ficat, surplusul devine înalt toxic pentru celulele hepatice, oase și vedere.<br><br>
+             <span style="color:#00ff00;">💡 <b>REGULĂ:</b></span> Sursele vegetale conțin beta-caroten care se absoarbe <b>DOAR</b> dacă adăugați puțin ulei/grăsime în farfurie (900µg RAE reprezintă cantitatea reală asimilată).<br><br>
+             <b>🥗 Surse (Retinol pur, gata asimilat):</b> Ficat de vită 50g (~4700µg / 520% DZR), Ficăței de pui gătiți 100g (~3300µg / 366% DZR), Ouă 2 buc (~150µg / 16% DZR în gălbenuș — retinol direct, fără conversie).<br>
+             <b>🥕 Surse (Beta-Caroten vegetal):</b> Morcov copt/gătit 100g (~850µg / 94% DZR), Dovleac copt 150g (~600µg / 66% DZR), Spanac gătit 100g (~570µg / 63% DZR), Roșii gătite 150g (~60µg / 6% DZR).`,
+        en: `<b>17. 🥕 Vitamin A (Retinol / Beta-Carotene) - 900 µg RAE RDA</b> – Mucosal protection, immunity, and visual acuity.<br><br>
+             🤝 <b>In tandem with:</b> Zinc [No. 22] (Zinc transports Vitamin A from the liver to the eyes and mucous membranes).<br><br>
+             <span style="color:#ff4d4d;">🛑 <b>STORAGE RISK:</b></span> Heavily stored in the liver; excess becomes highly toxic to liver cells, bones, and eyesight.<br><br>
+             <span style="color:#00ff00;">💡 <b>RULE:</b></span> Plant sources contain beta-carotene which is absorbed <b>ONLY</b> when paired with dietary fat/oil (900µg RAE reflects actual bio-assimilated intake).<br><br>
+             <b>🥗 Sources (Pure Preformed Retinol):</b> Beef liver 50g (~4700µg / 520% RDA), Cooked chicken liver 100g (~3300µg / 366% RDA), Eggs 2 pcs (~150µg / 16% RDA in yolk — direct retinol, no conversion needed).<br>
+             <b>🥕 Sources (Plant Beta-Carotene):</b> Baked/cooked carrot 100g (~850µg / 94% RDA), Baked pumpkin 150g (~600µg / 66% RDA), Cooked spinach 100g (~570µg / 63% RDA), Cooked tomatoes 150g (~60µg / 6% RDA).`
+    },
+    'V04': {
+        ro: `<b>18. 🌽 Vitamina E - 15mg DZR</b> – Protejează membranele celulare împotriva stresului oxidativ.<br><br>
+             🩸 <b>Reglare Colesterol:</b> Protejează colesterolul LDL împotriva oxidării, împiedicându-l să se depună pe pereții arterelor.<br><br>
+             <span style="color:#ff4d4d;">🛑 <b>RISC DE STOCARE:</b></span> Vitamină liposolubilă care se stochează în ficat și țesutul gras; în doze foarte mari din suplimente (peste 300–1000 mg/zi) subțiază excesiv sângele și crește riscul de sângerări (mai ales lângă Vitamina K1 sau anticoagulante).<br><br>
+             <b>🥗 Surse:</b> Semințe de floarea-soarelui 30g (~10mg / 66% DZR), Migdale crude 30g (~7,5mg / 50% DZR), Avocado 1 buc complet (~4mg / 26% DZR), Ulei de măsline extra-virgin 1 lingură / 15ml (~2mg / 13% DZR), Spanac gătit 100g (~1,7mg / 11% DZR), Ouă 2 buc ➔ în gălbenuș (~1,1mg / 7,3% DZR).<br><br>
+             <span style="color:#00ff00;">💡 <b>NOTĂ PENTRU CIRCULAȚIA SÂNGELUI:</b></span> Împreună cu Omega-3 [Nr. 38], fluidizează natural sângele și protejează interiorul venelor, prevenind formarea cheagurilor în zonele unde varicele încetinesc circulația.`,
+        en: `<b>18. 🌽 Vitamin E - 15mg RDA</b> – Protects cell membranes against oxidative stress.<br><br>
+             🩸 <b>Cholesterol Regulation:</b> Protects LDL cholesterol from oxidation, preventing plaque buildup on arterial walls.<br><br>
+             <span style="color:#ff4d4d;">🛑 <b>STORAGE RISK:</b></span> Fat-soluble vitamin stored in the liver and adipose tissue; mega-doses from supplements (over 300–1000 mg/day) excessively thin the blood and raise bleeding risks (especially alongside Vitamin K1 or blood thinners).<br><br>
+             <b>🥗 Sources:</b> Sunflower seeds 30g (~10mg / 66% RDA), Raw almonds 30g (~7.5mg / 50% RDA), Whole avocado 1 pc (~4mg / 26% RDA), Extra-virgin olive oil 1 tbsp / 15ml (~2mg / 13% RDA), Cooked spinach 100g (~1.7mg / 11% RDA), Eggs 2 pcs ➔ in yolk (~1.1mg / 7.3% RDA).<br><br>
+             <span style="color:#00ff00;">💡 <b>BLOOD CIRCULATION NOTE:</b></span> Together with Omega-3 [No. 38], it naturally keeps blood fluid and protects vein linings, preventing clots where varicose veins slow down circulation.`
+    },
+    'M03': {
+        ro: `<b>19. 🧬 Seleniu / Se - 55µg DZR</b> – Protecție tiroidiană de bază și reglare enzimatică.<br><br>
+             <span style="color:#ff4d4d;">🛑 <b>RISC DE STOCARE:</b></span> Marjă foarte îngustă de siguranță! Corpul nu îl elimină ușor; excesul provoacă toxicitate severă. Pragul superior este 300–400 µg/zi (doar 2–3 nuci braziliene pe zi acoperă necesarul; 6–8 nuci braziliene zilnic duc la selenoză — căderea părului, unghii friabile, miros de usturoi și oboseală).<br><br>
+             <b>🥗 Surse:</b> Nucă de Brazilia 1 SINGURĂ BUCATĂ (~70–90µg / 130–160% DZR → NU mâncați mai mult de 1–2 pe zi pentru a evita toxicitatea!), Ton în suc propriu 100g (~70µg / 127% DZR), Ouă 2 buc (~30µg / 54% DZR), Semințe de floarea-soarelui 30g (~23µg / 42% DZR).`,
+        en: `<b>19. 🧬 Selenium / Se - 55µg RDA</b> – Core thyroid protection and enzymatic regulation.<br><br>
+             <span style="color:#ff4d4d;">🛑 <b>STORAGE RISK:</b></span> Very narrow safety margin! The body does not excrete it easily; excess causes severe toxicity. Upper limit is 300–400 µg/day (just 2–3 Brazil nuts cover daily needs; 6–8 daily cause selenosis — hair loss, brittle nails, garlic breath, and fatigue).<br><br>
+             <b>🥗 Sources:</b> Brazil nut 1 SINGLE NUT (~70–90µg / 130–160% RDA → Do NOT eat more than 1–2/day to avoid toxicity!), Tuna in water 100g (~70µg / 127% RDA), Eggs 2 pcs (~30µg / 54% RDA), Sunflower seeds 30g (~23µg / 42% RDA).`
+    },
+    'M06': {
+        ro: `<b>20. 🧂 Cupru / Cu - 0,9mg (900µg) DZR</b> – Co-factor esențial pentru producția de energie și asimilarea Fierului.<br><br>
+             🤝 <b>În tandem cu:</b> Fier [Nr. 21] și Zinc [Nr. 22] (este fratele geamăn al Fierului pentru hemoglobină, dar trebuie să fie în echilibru de 1:10 cu Zincul).<br><br>
+             <span style="color:#ff4d4d;">🛑 <b>RISC DE STOCARE:</b></span> Excesul (peste 5–10 mg/zi) se depune în ficat și creier, generând stres oxidativ masiv și blocând asimilarea Zincului [Nr. 22].<br><br>
+             <b>🥗 Surse:</b> Ficat de vită 50g (~7mg / 770% DZR), Semințe de susan 30g (~0,7mg / 77% DZR), Nuci caju 30g (~0,6mg / 66% DZR), Ciocolată neagră 85% 30g (~0,5mg / 55% DZR), Ciuperci gătite 150g (~0,4mg / 44% DZR).`,
+        en: `<b>20. 🧂 Copper / Cu - 0.9mg (900µg) RDA</b> – Essential cofactor for energy production and Iron assimilation.<br><br>
+             🤝 <b>In tandem with:</b> Iron [No. 21] and Zinc [No. 22] (Iron's twin for hemoglobin, but must stay in a 1:10 balance with Zinc).<br><br>
+             <span style="color:#ff4d4d;">🛑 <b>STORAGE RISK:</b></span> Excess (over 5–10 mg/day) builds up in the liver and brain, generating massive oxidative stress and blocking Zinc [No. 22] absorption.<br><br>
+             <b>🥗 Sources:</b> Beef liver 50g (~7mg / 770% RDA), Sesame seeds 30g (~0.7mg / 77% RDA), Cashews 30g (~0.6mg / 66% RDA), 85% dark chocolate 30g (~0.5mg / 55% RDA), Cooked mushrooms 150g (~0.4mg / 44% RDA).`
+    },
+    'M01': {
+        ro: `<b>21. 🥩 Fier / Fe – 8mg DZR (Bărbați) / 18mg DZR (Femei la vârstă fertilă)</b> – Transportul oxigenului în țesuturi și prevenirea anemiei.<br><br>
+             <span style="color:#ff4d4d;">🛑 <b>RISC DE STOCARE:</b></span> Cel mai periculos mineral la stocare! Corpul <b>NU</b> are o cale naturală de eliminare (în afara sângerărilor). Surplusul se depune în organe (ficat, inimă și pancreas), ruginind celulele.<br><br>
+             <span style="color:#00ff00;">💡 <b>SFAT:</b></span> Peste fierul din plante (linte, spanac) stoarceți <b>OBLIGATORIU</b> lămâie pentru a-i tripla absorbția!<br><br>
+             <b>🥗 Surse (Raportate la 8mg Bărbați / 18mg Femei):</b><br>
+             • Ficat de pui/vită 150g ➔ (~12mg / 150% Bărbați / 66% Femei)<br>
+             • Spanac gătit 150g ➔ (~5,4mg / 67% Bărbați / 30% Femei)<br>
+             • Linte gătită 150g ➔ (~5mg / 62% Bărbați / 27% Femei)<br>
+             • Carne de vită gătită 150g ➔ (~4mg / 50% Bărbați / 22% Femei)<br>
+             • Semințe de dovleac 30g ➔ (~2,5mg / 31% Bărbați / 14% Femei)<br>
+             • Ouă 2 buc în gălbenuș ➔ (~1,7mg / 21% Bărbați / 9,4% Femei)`,
+        en: `<b>21. 🥩 Iron / Fe – 8mg RDA (Men) / 18mg RDA (Women of childbearing age)</b> – Oxygen transport in tissues and anemia prevention.<br><br>
+             <span style="color:#ff4d4d;">🛑 <b>STORAGE RISK:</b></span> The most dangerous mineral for accumulation! The body has <b>NO</b> natural excretion pathway (other than blood loss). Excess deposits in organs (liver, heart, pancreas), oxidizing cells.<br><br>
+             <span style="color:#00ff00;">💡 <b>TIP:</b></span> <b>ALWAYS</b> squeeze lemon over plant-based iron (lentils, spinach) to triple its absorption!<br><br>
+             <b>🥗 Sources (Calculated for 8mg Men / 18mg Women):</b><br>
+             • Chicken/beef liver 150g ➔ (~12mg / 150% Men / 66% Women)<br>
+             • Cooked spinach 150g ➔ (~5.4mg / 67% Men / 30% Women)<br>
+             • Cooked lentils 150g ➔ (~5mg / 62% Men / 27% Women)<br>
+             • Cooked beef 150g ➔ (~4mg / 50% Men / 22% Women)<br>
+             • Pumpkin seeds 30g ➔ (~2.5mg / 31% Men / 14% Women)<br>
+             • Eggs 2 pcs in yolk ➔ (~1.7mg / 21% Men / 9.4% Women)`
+    },
+    'M02': {
+        ro: `<b>22. 🥜 Zinc / Zn – 10mg DZR (Femei) / 11mg DZR (Bărbați)</b> – Imunitate celulară, vindecarea rănilor și diviziune optimă.<br><br>
+             <span style="color:#ff4d4d;">🛑 <b>RISC DE STOCARE:</b></span> Consumul exagerat pe termen lung peste limita de siguranță (25–40 mg/zi) blochează complet absorbția Cuprului [Nr. 20] și prăbușește imunitatea și colesterolul bun.<br><br>
+             <span style="color:#00ff00;">💡 <b>SFAT BIOHACKING:</b></span> Hidratați nucile și leguminoasele 12 ore în apă călduță cu puțin suc de lămâie sau oțet de mere pentru a distruge acidul fitic care blochează zincul.<br><br>
+             <b>🥗 Surse (calculat la 10 mg Femei):</b> Carne de vită gătită 150g (~7mg / 70% DZR), Semințe de dovleac 50g (~4mg / 40% DZR), Năut/Fasole gătită 150g (~1,5mg / 15% DZR), Ouă 2 buc (~1,2mg / 12% DZR), Nuci românești 30g (~1mg / 10% DZR).<br><br>
+             🧄 <b>SUPLIMENT IMUNITATE (USTUROIUL & ALICINA):</b> Deși usturoiul este menționat la Nr. 13 (Crom), el este scutul imunitar suprem datorită <b>Alicinei</b>. Zdrobește sau toacă usturoiul crud și <b>lasă-l pe tocător minim 10 minute</b> înainte de consum (oxigenul activează alicina), apoi adaugă-l doar la final în mâncarea călduță.`,
+        en: `<b>22. 🥜 Zinc / Zn – 10mg RDA (Women) / 11mg RDA (Men)</b> – Cellular immunity, wound healing, and optimal cell division.<br><br>
+             <span style="color:#ff4d4d;">🛑 <b>STORAGE RISK:</b></span> Long-term excessive intake above the safety limit (25–40 mg/day) completely blocks Copper [No. 20] absorption and crashes immunity and HDL cholesterol.<br><br>
+             <span style="color:#00ff00;">💡 <b>BIOHACKING TIP:</b></span> Soak nuts and legumes for 12 hours in warm water with a splash of lemon juice or apple cider vinegar to break down phytic acid that blocks zinc.<br><br>
+             <b>🥗 Sources (based on 10 mg Women):</b> Cooked beef 150g (~7mg / 70% RDA), Pumpkin seeds 50g (~4mg / 40% RDA), Cooked chickpeas/beans 150g (~1.5mg / 15% RDA), Eggs 2 pcs (~1.2mg / 12% RDA), Walnuts 30g (~1mg / 10% RDA).<br><br>
+             🧄 <b>IMMUNITY BOOSTER (GARLIC & ALLICIN):</b> Although garlic appears under No. 13 (Chromium), it is the ultimate immune shield via <b>Allicin</b>. Crush or chop raw garlic and <b>let it rest on the cutting board for at least 10 minutes</b> before eating (oxygen activates allicin), then add it only at the end to warm food.`
+    },
+    'M04': {
+        ro: `<b>23. 🧂 Iod / I - 150µg DZR</b> – Combustibil structural pentru sinteza hormonilor tiroidieni.<br><br>
+             <span style="color:#ff4d4d;">🛑 <b>RISC DE STOCARE:</b></span> Se stochează în tiroidă; excesul (peste 600–1100 µg/zi, ex. din alge kelp concentrate) blochează receptorii și poate opri glanda tiroidă (efectul Wolff-Chaikoff) sau declanșa tiroidită autoimună.<br><br>
+             <b>🥗 Surse:</b> Alge marine (Nori/Kelp) 2g (~100–150µg / 100% DZR), Pește de mare (cod, eglefin) 120g (~120µg / 80% DZR), Sare iodată 3g (~90µg / 60% DZR → <b>IMPORTANT:</b> adăugată doar în farfurie la final, nu în timpul fierberii, deoarece iodul se evaporă), Iaurt simplu 200g (~70µg / 46% DZR), Ouă 2 buc (~50µg / 33% DZR).`,
+        en: `<b>23. 🧂 Iodine / I - 150µg RDA</b> – Structural fuel for thyroid hormone synthesis.<br><br>
+             <span style="color:#ff4d4d;">🛑 <b>STORAGE RISK:</b></span> Stored in the thyroid; excess (over 600–1100 µg/day, e.g., concentrated kelp) blocks receptors and can shut down thyroid function (Wolff-Chaikoff effect) or trigger autoimmune thyroiditis.<br><br>
+             <b>🥗 Sources:</b> Seaweed (Nori/Kelp) 2g (~100–150µg / 100% RDA), Sea fish (cod, haddock) 120g (~120µg / 80% RDA), Iodized salt 3g (~90µg / 60% RDA → <b>IMPORTANT:</b> add only on the plate at the end, not during boiling, as iodine evaporates), Plain yogurt 200g (~70µg / 46% RDA), Eggs 2 pcs (~50µg / 33% RDA).`
+    },
+    'A01': {
+        ro: `<b>24. 🫐 Antioxidanți - 5000 ORAC</b> – Scut de neutralizare a radicalilor liberi și anti-îmbătrânire celulară.<br><br>
+             <span style="color:#00ff00;">💡 <b>EXPLICAȚIE:</b></span> ORAC înseamnă <i>Oxygen Radical Absorbance Capacity</i> (Capacitatea de Absorbție a Radicalilor de Oxigen) — unitatea care măsoară cât de eficient neutralizează un aliment radicalii liberi ce produc îmbătrânirea celulară.<br><br>
+             <b>🥗 Surse:</b> Ciocolată neagră 85% 30g (~6000 ORAC / 120% DZR), Afine/Mure/Zmeură 100g (~4500–5000 ORAC / 90–100% DZR), Curcuma (Turmeric) 1 linguriță (~1500 ORAC / 30% DZR), Ceai verde (2 căni infuzate corect).`,
+        en: `<b>24. 🫐 Antioxidants - 5000 ORAC</b> – Free-radical neutralization shield and cellular anti-aging.<br><br>
+             <span style="color:#00ff00;">💡 <b>EXPLANATION:</b></span> ORAC stands for <i>Oxygen Radical Absorbance Capacity</i> — a measure of how effectively a food neutralizes free radicals responsible for cellular aging.<br><br>
+             <b>🥗 Sources:</b> 85% dark chocolate 30g (~6000 ORAC / 120% RDA), Blueberries/Blackberries/Raspberries 100g (~4500–5000 ORAC / 90–100% RDA), Turmeric 1 tsp (~1500 ORAC / 30% RDA), Green tea (2 properly brewed cups).`
+    },
+    'M38': {
+        ro: `<b>25. 🧂 Mangan / Mn - 2,3mg DZR</b> – Activează scutul antioxidant mitocondrial suprem (Mn-SOD).<br><br>
+             <span style="color:#ff4d4d;">🛑 <b>RISC DE STOCARE:</b></span> Se acumulează în sistemul nervos și ficat la doze mari (peste 11 mg/zi).<br><br>
+             <b>🥗 Surse:</b> Ovăz integral 50g (~2mg / 86% DZR), Alune de pădure 30g (~1,8mg / 78% DZR), Orez brun gătit 150g (~1,3mg / 56% DZR), Quinoa gătită 150g (~1,2mg / 52% DZR), Spanac gătit 100g (~0,9mg / 39% DZR).`,
+        en: `<b>25. 🧂 Manganese / Mn - 2.3mg RDA</b> – Activates the supreme mitochondrial antioxidant shield (Mn-SOD).<br><br>
+             <span style="color:#ff4d4d;">🛑 <b>STORAGE RISK:</b></span> Accumulates in the nervous system and liver at high doses (over 11 mg/day).<br><br>
+             <b>🥗 Sources:</b> Whole oats 50g (~2mg / 86% RDA), Hazelnuts 30g (~1.8mg / 78% RDA), Cooked brown rice 150g (~1.3mg / 56% RDA), Cooked quinoa 150g (~1.2mg / 52% RDA), Cooked spinach 100g (~0.9mg / 39% RDA).`
+    },
+    'A02': {
+        ro: `<b>26. 🧬 Acid Alfa-Lipoic (ALA) — 500 µg DZR alimentar</b> (100 mg reprezintă doza de supliment) – „Antioxidant universal” care reciclează alte vitamine, protejează celulele și generează energie mitocondrială.<br><br>
+             <span style="color:#ff4d4d;">🛑 <b>RISC DE DEZECHILIBRU:</b></span> Depășirea dozei sigure (în special din suplimente, peste 600 mg/zi) poate prăbuși glicemia (hipoglicemie) și scade nivelul de Vitamina B1 [Nr. 2].<br><br>
+             <span style="color:#00ff00;">💡 <b>SFAT DE BIOHACKING (Efectul de „Reciclare”):</b></span> Singurul antioxidant care lucrează atât în apă (sânge), cât și în grăsime (membrană celulară), având capacitatea de a „reînvia” și recicla Vitamina C [Nr. 15] și Vitamina E [Nr. 18] după consumare.<br><br>
+             <span style="color:#00ff00;">💡 <b>NOTĂ ALGORITM LONGEVITATE:</b></span> Alimentele conțin cantități mici (µg); sinteza internă a celor 100 mg necesare mitocondriilor este optimizată doar când sunt acoperiți nutrienții din Categoria 2 (B1, B2, B3, B5, B6) și sulful organic (Nr. 30 Cisteină / Nr. 50 Compuși Sulfurați).<br><br>
+             <b>🥗 Surse alimentare de sprijin:</b> Inimă de vită/porc 100g (~250µg / 50% DZR alimentar), Ficat de vită 100g (~150µg / 30% DZR alimentar), Spanac gătit 150g (~150µg / 30% DZR alimentar), Broccoli gătit 150g (~125µg / 25% DZR alimentar).`,
+        en: `<b>26. 🧬 Alpha-Lipoic Acid (ALA) — 500 µg dietary RDA</b> (100 mg supplement dose) – "Universal antioxidant" that recycles other vitamins, protects cells, and drives mitochondrial energy.<br><br>
+             <span style="color:#ff4d4d;">🛑 <b>IMBALANCE RISK:</b></span> Exceeding safe doses (especially from supplements over 600 mg/day) can crash blood sugar (hypoglycemia) and deplete Vitamin B1 [No. 2].<br><br>
+             <span style="color:#00ff00;">💡 <b>BIOHACKING TIP ("Recycling" Effect):</b></span> The only antioxidant active in both water (blood) and fat (cell membranes), capable of regenerating Vitamin C [No. 15] and Vitamin E [No. 18] after use.<br><br>
+             <span style="color:#00ff00;">💡 <b>LONGEVITY ALGORITHM NOTE:</b></span> Foods contain microgram (µg) amounts; internal mitochondrial synthesis of the full 100 mg is optimized only when Category 2 B-vitamins (B1–B6) and organic sulfur (No. 30 Cysteine / No. 50 Sulfur Compounds) are covered.<br><br>
+             <b>🥗 Supporting Food Sources:</b> Beef/pork heart 100g (~250µg / 50% dietary RDA), Beef liver 100g (~150µg / 30% dietary RDA), Cooked spinach 150g (~150µg / 30% dietary RDA), Cooked broccoli 150g (~125µg / 25% dietary RDA).`
+    },
+     'A03': {
+        ro: `<b>27. 🍇 Polifenoli – 800 mg DZR</b> (aport extern orientativ din hrană) – Compuși bioactivi vegetali (fitonutrienți antioxidanți) care oferă protecție vasculară puternică, previn oxidarea colesterolului LDL și hrănesc selectiv microbiomul intestinal benefic (efect prebiotic).<br><br>
+             🩸 <b>Reglare Colesterol:</b> Previn oxidarea particulelor de colesterol LDL în sânge (împiedicând transformarea lor în plăci de aterom), îmbunătățesc elasticitatea endoteliului vascular și reduc inflamația cronică a vaselor de sânge.<br><br>
+             🤝 <b>În tandem cu (și Atenție la blocaje):</b> Lucrează sinergic cu Vitamina C [Nr. 15] și Vitamina E [Nr. 18] (se regenerează reciproc în lanțul antioxidant). <span style="color:#ffaa00;">⚠️ Atenție:</span> Polifenolii din ceai verde/negru, cafea sau cacao reduc absorbția Fierului [Nr. 21] și Zincului [Nr. 22] dacă sunt consumați la aceeași masă — păstrați un interval de 1–2 ore față de mesele bogate în fier.<br><br>
+             <span style="color:#00ff00;">💡 <b>REGULĂ:</b></span> Polifenolii sunt sensibili la temperaturi foarte înalte; adăugați uleiul de măsline extravirgin și fructele de pădure la rece, iar ceaiul verde infuzați-l la 75–80°C (nu în apă clocotită, care distruge catechinele și îi dă gust amar).<br><br>
+             <span style="color:#00ff00;">🟢 <b>SIGURANȚĂ (Fără risc de stocare):</b></span> Nu se acumulează toxic în organism; sunt metabolizați de flora intestinală și ficat și eliminați în 24–48 de ore (ideal de consumat zilnic, fracționat). Evitați doar suplimentele cu extracte ultra-concentrate de ceai verde pe stomacul gol.<br><br>
+             <b>🥗 Surse:</b> Afine / Aronia proaspete 100g (~500–700mg / 62–87% DZR), Cacao crudă pudră 10g (~340mg / 42% DZR), Ceai verde infuzie 250ml (~200mg / 25% DZR), Ulei de măsline extravirgin 15ml (~10–15mg / 2% DZR – calitate înaltă, presat la rece, bogat în oleocantal și hidroxitirozol).`,
+        en: `<b>27. 🍇 Polyphenols – 800 mg RDA</b> (indicative dietary intake) – Bioactive plant compounds (antioxidant phytonutrients) providing strong vascular protection, preventing LDL cholesterol oxidation, and selectively feeding beneficial gut bacteria (prebiotic effect).<br><br>
+             🩸 <b>Cholesterol Regulation:</b> Prevent oxidation of LDL cholesterol particles in blood (stopping atherosclerotic plaque formation), improve vascular endothelial elasticity, and reduce chronic blood vessel inflammation.<br><br>
+             🤝 <b>In tandem with (and Absorption Cautions):</b> Work synergistically with Vitamin C [No. 15] and Vitamin E [No. 18] (regenerating each other in the antioxidant chain). <span style="color:#ffaa00;">⚠️ Caution:</span> Polyphenols in green/black tea, coffee, or cocoa reduce Iron [No. 21] and Zinc [No. 22] absorption if taken at the same meal — keep a 1–2 hour gap from iron-rich meals.<br><br>
+             <span style="color:#00ff00;">💡 <b>RULE:</b></span> Polyphenols are sensitive to very high heat; add extra-virgin olive oil and berries cold, and brew green tea at 75–80°C (not boiling water, which destroys catechins and causes bitterness).<br><br>
+             <span style="color:#00ff00;">🟢 <b>SAFETY (No storage risk):</b></span> Do not accumulate toxically; metabolized by gut flora and liver and cleared within 24–48 hours (best consumed daily in divided portions). Avoid ultra-concentrated green tea extract supplements on an empty stomach.<br><br>
+             <b>🥗 Sources:</b> Fresh blueberries / chokeberries 100g (~500–700mg / 62–87% RDA), Raw cocoa powder 10g (~340mg / 42% RDA), Brewed green tea 250ml (~200mg / 25% RDA), Extra-virgin olive oil 15ml (~10–15mg / 2% RDA – cold-pressed, rich in oleocanthal and hydroxytyrosol).`
+    },
+    'A04': {
+        ro: `<b>28. ☀️ L-Tirozină – 1000mg DZR</b> (aport extern orientativ din hrană) – Aminoacid neesențial (sintetizat în corp și din aminoacidul esențial Fenilalanină [Nr. 31]) care acționează ca precursor direct pentru melanină (protecție UV a pielii), hormonii tiroidieni (T3 și T4) și neurotransmițătorii energiei și atenției (dopamină, noradrenalină, adrenalină – focus, motivație și rezistență la stres).<br><br>
+             🤝 <b>În tandem cu:</b> Cupru [Nr. 20] (activează enzima tirozinază pentru melanină), Fier [Nr. 21] și Vitamina B6 [Nr. 7] (transformă tirozina în dopamină), precum și Iod [Nr. 23] și Seleniu [Nr. 19] (se leagă de tirozină pentru a forma și activa hormonii tiroidieni).<br><br>
+             <span style="color:#00ff00;">💡 <b>REGULĂ PRACTICĂ:</b></span> L-Tirozina este „materia primă”, dar fără cofactorii de mai sus (Cupru, Fier, B6, Iod) nu poate fi transformată în dopamină, melanină sau hormoni tiroidieni (în caz de stres intens sau efort mental prelungit, rezervele creierului se consumă rapid).<br><br>
+             <span style="color:#00ff00;">🟢 <b>SIGURANȚĂ (Fără risc de stocare):</b></span> Nu se stochează toxic în țesuturi; excesul alimentar este metabolizat natural. Atenție la suplimentele concentrate: pot crește tensiunea arterială, pot da insomnie (luate seara) și pot interacționa cu tratamentele tiroidiene (levotiroxină) sau antidepresivele.<br><br>
+             <b>🥗 Surse:</b> Piept de curcan / pui gătit 100g (~750mg / 75% DZR), 2 Ouă întregi (~500mg / 50% DZR), Brânză maturată / Parmezan 30g (~450mg / 45% DZR), Semințe de dovleac 30g (~330mg / 33% DZR).`,
+        en: `<b>28. ☀️ L-Tyrosine – 1000mg RDA</b> (indicative dietary intake) – Non-essential amino acid (also synthesized from essential Phenylalanine [No. 31]) acting as a direct precursor for melanin (skin UV protection), thyroid hormones (T3 & T4), and energy/focus neurotransmitters (dopamine, norepinephrine, epinephrine – motivation and stress resilience).<br><br>
+             🤝 <b>In tandem with:</b> Copper [No. 20] (activates tyrosinase for melanin), Iron [No. 21] and Vitamin B6 [No. 7] (convert tyrosine into dopamine), plus Iodine [No. 23] and Selenium [No. 19] (bind to tyrosine to form and activate thyroid hormones).<br><br>
+             <span style="color:#00ff00;">💡 <b>PRACTICAL RULE:</b></span> L-Tyrosine is the "raw material", but without the cofactors above (Copper, Iron, B6, Iodine) it cannot be converted into dopamine, melanin, or thyroid hormones (during intense stress or prolonged mental effort, brain stores deplete rapidly).<br><br>
+             <span style="color:#00ff00;">🟢 <b>SAFETY (No storage risk):</b></span> Does not accumulate toxically in tissues; dietary excess is naturally metabolized. Caution with concentrated supplements: may raise blood pressure, cause insomnia (if taken at night), and interact with thyroid medications (levothyroxine) or antidepressants.<br><br>
+             <b>🥗 Sources:</b> Cooked turkey / chicken breast 100g (~750mg / 75% RDA), 2 Whole eggs (~500mg / 50% RDA), Aged cheese / Parmesan 30g (~450mg / 45% RDA), Pumpkin seeds 30g (~330mg / 33% RDA).`
+    },
+    'A05': {
+        ro: `<b>29. 🥕 Carotenoizi (Luteină / Zeaxantină / Licopen) – 10 mg DZR</b> (aport extern orientativ din hrană) – Fitonutrienți liposolubili (pigmenți antioxidanți naturali) care se concentrează selectiv în macula retinei (filtrând lumina albastră și prevenind degenerescența maculară), în piele (protecție împotriva radiațiilor UV) și în prostată/vasele de sânge (licopenul).<br><br>
+             🤝 <b>În tandem cu:</b> Grăsimi sănătoase (necesare pentru dizolvare și absorbție intestinală), Vitamina E [Nr. 18], Vitamina C [Nr. 15] și Zinc [Nr. 22] (împreună formează scutul antioxidant complet al retinei).<br><br>
+             <span style="color:#00ff00;">💡 <b>REGULĂ (Absorbție & Gătire):</b></span> Fiind pigmenți liposolubili, se absorb de 4–5 ori mai bine dacă sunt consumați cu o sursă de grăsime sănătoasă (gălbenuș, ulei de măsline, nuci, avocado). <b>Pont:</b> Gătirea ușoară a roșiilor cu puțin ulei crește dramatic absorbția licopenului față de roșiile crude.<br><br>
+             <span style="color:#ff4d4d;">🛑 <b>RISC DE STOCARE (Doar din suplimente concentrate):</b></span> Se depozitează în țesutul adipos, retină și piele. Excesul din pastile poate colora temporar palmele și tălpile în portocaliu (carotenodermie – reversibilă și inofensivă), însă dozele sintetice mari (în special de beta-caroten) sunt contraindicate fumătorilor (cresc riscul pulmonar). Din alimente naturale nu există risc de toxicitate.<br><br>
+             <b>🥗 Surse:</b> Spanac / Kale gătit ușor 100g (~11–12 mg luteină+zeaxantină / 110% DZR), Roșii gătite (sos/supă) 150g (~4,5 mg licopen / 45% DZR), Ardei roșu / Porumb dulce 100g (~1,5 mg / 15% DZR), Gălbenuș de ou 2 bucăți (~0,6 mg luteină / 6% DZR, dar cu rată de absorbție maximă).`,
+        en: `<b>29. 🥕 Carotenoids (Lutein / Zeaxanthin / Lycopene) – 10 mg RDA</b> (indicative dietary intake) – Fat-soluble phytonutrients (natural antioxidant pigments) that concentrate selectively in the retinal macula (filtering blue light and preventing macular degeneration), skin (UV protection), and prostate/blood vessels (lycopene).<br><br>
+             🤝 <b>In tandem with:</b> Healthy fats (needed for intestinal absorption), Vitamin E [No. 18], Vitamin C [No. 15], and Zinc [No. 22] (together forming the complete retinal antioxidant shield).<br><br>
+             <span style="color:#00ff00;">💡 <b>RULE (Absorption & Cooking):</b></span> Being fat-soluble pigments, they absorb 4–5x better when paired with healthy fats (egg yolk, olive oil, nuts, avocado). <b>Tip:</b> Gently cooking tomatoes with a little oil dramatically boosts lycopene absorption compared to raw tomatoes.<br><br>
+             <span style="color:#ff4d4d;">🛑 <b>STORAGE RISK (Concentrated supplements only):</b></span> Stored in fat tissue, retina, and skin. Excess from pills can temporarily tint palms and soles orange (carotenodermia – reversible and harmless), while high synthetic doses (especially beta-carotene) are contraindicated for smokers (increased lung risk). Natural foods carry no toxicity risk.<br><br>
+             <b>🥗 Sources:</b> Lightly cooked spinach / kale 100g (~11–12 mg lutein+zeaxanthin / 110% RDA), Cooked tomatoes (sauce/soup) 150g (~4.5 mg lycopene / 45% RDA), Red bell pepper / Sweet corn 100g (~1.5 mg / 15% RDA), Egg yolks 2 pcs (~0.6 mg lutein / 6% RDA, with maximum bioavailability).`
+    },
+    'A06': {
+        ro: `<b>30. 🛡️ L-Cisteină (Precursor Glutation) – 500 mg DZR</b> (aport extern optim prin hrană) – Aminoacid condiționat esențial de care corpul are nevoie pentru a fabrica glutationul (cel mai puternic antioxidant al organismului), sprijinind natural, alături de enzime, detoxifierea profundă, regenerarea și curățarea ficatului, plămânilor și rinichilor. Deși corpul îl produce în cantități mici din Metionină [Nr. 31], aportul conștient din hrană devine vital în perioadele de stres oxidativ, efort sau detoxifiere.<br><br>
+             🤝 <b>În tandem cu:</b> Glutamină [Nr. 33] și Glicină [Nr. 35] (ceilalți doi aminoacizi necesari pentru a construi molecula de glutation), Seleniu [Nr. 19] (mineralul care activează enzima glutation-peroxidază), precum și Vitamina B6 [Nr. 7], Vitamina B2 [Nr. 3] și Vitamina C [Nr. 15] (care ajută la sinteza și reciclarea glutationului activ).<br><br>
+             <span style="color:#00ff00;">💡 <b>REGULĂ:</b></span> Căldura prelungită și temperaturile foarte înalte (prăjirea intensă, grătarul ars) denaturează și distrug cisteina; preferați ouăle fierte moi/poșate și legumele gătite scurt la abur.<br><br>
+             <span style="color:#00ff00;">🟢 <b>SIGURANȚĂ (Fără risc de stocare):</b></span> Din alimente nu se acumulează toxic în organe; excesul este metabolizat în ficat (în sulfat și taurină) și eliminat natural prin urină. (Atenție doar la suplimentele concentrate de NAC / L-Cisteină la persoanele cu astm sensibil sau ulcer gastric activ).<br><br>
+             <b>🥗 Surse:</b> 2 Ouă întregi (~290mg / 58% DZR), Piept de pui / curcan 100g (~260mg / 52% DZR), Fulgi de ovăz 50g (~160mg / 32% DZR), Semințe de floarea-soarelui 30g (~135mg / 27% DZR).`,
+        en: `<b>30. 🛡️ L-Cysteine (Glutathione Precursor) – 500 mg RDA</b> (optimal dietary intake) – Conditionally essential amino acid required by the body to manufacture glutathione (the body's master antioxidant), naturally supporting deep detoxification, regeneration, and cleansing of the liver, lungs, and kidneys. Although synthesized in small amounts from Methionine [No. 31], conscious dietary intake becomes vital during oxidative stress, intense exercise, or detox.<br><br>
+             🤝 <b>In tandem with:</b> Glutamine [No. 33] and Glycine [No. 35] (the other two amino acids required to build the glutathione molecule), Selenium [No. 19] (activates glutathione peroxidase), plus Vitamin B6 [No. 7], Vitamin B2 [No. 3], and Vitamin C [No. 15] (which synthesize and recycle active glutathione).<br><br>
+             <span style="color:#00ff00;">💡 <b>RULE:</b></span> Prolonged heat and very high temperatures (heavy frying, charred grilling) denature and destroy cysteine; favor soft-boiled/poached eggs and lightly steamed vegetables.<br><br>
+             <span style="color:#00ff00;">🟢 <b>SAFETY (No storage risk):</b></span> From food, it does not accumulate toxically in organs; excess is metabolized in the liver (into sulfate and taurine) and excreted naturally in urine. (Caution only with concentrated NAC / L-Cysteine supplements in sensitive asthma or active gastric ulcers).<br><br>
+             <b>🥗 Sources:</b> 2 Whole eggs (~290mg / 58% RDA), Chicken / turkey breast 100g (~260mg / 52% RDA), Rolled oats 50g (~160mg / 32% RDA), Sunflower seeds 30g (~135mg / 27% RDA).`
+    },
+    
     
 function renderTable() {
     // Lista completă a ID-urilor cu risc de stocare/acumulare în organism (Vitamine liposolubile A, D, E, K + Minerale critice Fe, Zn, Se, Cu, I, Mn, Ca, P)
