@@ -532,28 +532,6 @@ const nutrientEncyclopedia = {
              <span style="color:#00ff00;">💡 <b>RULE:</b></span> The body produces part of its own L-Carnitine only when Vitamin C and Iron are optimal. Gentle cooking keeps it intact.<br><br>
              <span style="color:#00ff00;">🟢 <b>SAFETY (No storage risk):</b></span> Dietary excess is excreted via kidneys. However, concentrated supplements (over 2000–3000 mg/day) can be converted by gut bacteria into TMAO (a vascular pro-inflammatory compound), making food intake much safer.<br><br>
              <b>🥗 Sources:</b> Cooked lamb/mutton 100g (~180mg / 36% RDA), Cooked beef 100g (~95mg / 19% RDA), Cooked lean pork 100g (~30mg / 6% RDA), Fish (cod/mackerel/salmon) 150g (~15mg / 3% RDA), Kefir / Milk 250ml (~10mg / 2% RDA).`
-    }
-};
-
-function openNutrientInfo(id, nrIndex) {
-    const modal = document.getElementById('nutrient-modal');
-    const titleEl = document.getElementById('nm-title');
-    const bodyEl = document.getElementById('nm-body');
-    if (!modal || !lowMarkers || !lowMarkers[id]) return;
-
-    const m = lowMarkers[id];
-    const isEn = (typeof curLang !== 'undefined' && curLang === 'en');
-    titleEl.textContent = `#${nrIndex} — ${isEn ? m.nameEn : m.nameRo}`;
-
-    if (nutrientEncyclopedia[id]) {
-        bodyEl.innerHTML = isEn ? nutrientEncyclopedia[id].en : nutrientEncyclopedia[id].ro;
-    } else {
-        // Fallback automat curat pentru nutrienții #15–#55 până îi adăugăm și pe ei
-        bodyEl.innerHTML = isEn
-            ? `<b>Optimal Target:</b> ${m.opt} ${m.unit}<br><br><b>🥗 Main Sources:</b> ${m.src || 'See full AOH-FOD guide.'}<br><br><i style="color:#88aa88;">Detailed clinical sheet coming soon...</i>`
-            : `<b>Țintă Optimă:</b> ${m.opt} ${m.unit}<br><br><b>🥗 Surse Principale:</b> ${m.src || 'Vezi ghidul complet AOH-FOD.'}<br><br><i style="color:#88aa88;">Fișa detaliată urmează să fie adăugată...</i>`;
-    }
-    modal.style.display = 'flex';
 },
     'V01': {
         ro: `<b>15. 🍋 Vitamina C – 90 mg DZR</b> – Protecție antioxidantă puternică și sinteza colagenului.<br><br>
@@ -1064,8 +1042,29 @@ function openNutrientInfo(id, nrIndex) {
              <span style="color:#00ff00;">💡 <b>BIOLOGICAL NOTE:</b></span> The body internally synthesizes creatine from those 3 amino acids (Glycine [No. 43], Arginine, and Methionine [No. 31]), while additional amounts are obtained from food.<br><br>
              <span style="color:#00ff00;">💡 <b>COOKING RULE:</b></span> Prolonged cooking at very high temperatures (charred grilling, heavy frying) degrades creatine; favor gentle baking, braising, or steaming.<br><br>
              <b>🥗 Sources:</b> Raw / pickled herring, Gently cooked lean pork, Gently cooked beef, Salmon / Tuna.`
+  }
+};
+
+function openNutrientInfo(id, nrIndex) {
+    const modal = document.getElementById('nutrient-modal');
+    const titleEl = document.getElementById('nm-title');
+    const bodyEl = document.getElementById('nm-body');
+    if (!modal || !lowMarkers || !lowMarkers[id]) return;
+
+    const m = lowMarkers[id];
+    const isEn = (typeof curLang !== 'undefined' && curLang === 'en');
+    titleEl.textContent = `#${nrIndex} — ${isEn ? m.nameEn : m.nameRo}`;
+
+    if (nutrientEncyclopedia[id]) {
+        bodyEl.innerHTML = isEn ? nutrientEncyclopedia[id].en : nutrientEncyclopedia[id].ro;
+    } else {
+        bodyEl.innerHTML = isEn
+            ? `<b>Optimal Target:</b> ${m.opt} ${m.unit}<br><br><b>🥗 Main Sources:</b> ${m.src || 'See full AOH-FOD guide.'}`
+            : `<b>Țintă Optimă:</b> ${m.opt} ${m.unit}<br><br><b>🥗 Surse Principale:</b> ${m.src || 'Vezi ghidul complet AOH-FOD.'}`;
     }
-    
+    modal.style.display = 'flex';
+} 
+       
 function renderTable() {
     // Lista completă a ID-urilor cu risc de stocare/acumulare în organism (Vitamine liposolubile A, D, E, K + Minerale critice Fe, Zn, Se, Cu, I, Mn, Ca, P)
     const riscStocareIds = ['V02', 'V03', 'V04', 'V05', 'V06', 'M01', 'M02', 'M03', 'M04', 'M06', 'M38', 'M43', 'M37'];
