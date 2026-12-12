@@ -1182,7 +1182,6 @@ const categoryEncyclopedia = {
     }
 };
 
-function openCategoryInfo(catIdx) {
 // =========================================================================
 // 🧭 GHID GENERAL AOH-FOD & ZIUA LA OPTIM (3 TAB-URI ÎN CHENARUL DE SUS)
 // =========================================================================
@@ -1317,7 +1316,8 @@ function openMasterGuide(tabKey) {
     bodyEl.scrollTop = 0;
     modal.style.display = 'flex';
 }
-	
+
+	function openCategoryInfo(catIdx) {
     const modal = document.getElementById('nutrient-modal');
     const titleEl = document.getElementById('nm-title');
     const bodyEl = document.getElementById('nm-body');
