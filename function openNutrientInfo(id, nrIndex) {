@@ -1114,7 +1114,94 @@ const categoryEncyclopedia = {
              • <b>Glutathione</b> (synthesized from L-Cysteine [No. 30] + Glycine [No. 35] + Glutamine [No. 33], activated by Selenium [No. 19]) – master internal antioxidant (supported by crucifers/garlic [No. 50] and Selenium from eggs, fish, or max 1 Brazil nut/day).<br>
              • <b>Vit. C [No. 15], Vit. E [No. 18], Vit. A [No. 17] & Carotenoids [No. 29], Selenium [No. 19], Zinc [No. 22], Polyphenols [No. 27], CoQ10 [No. 12].</b>`
     },
-	
+30: {
+        ro: `<b>🩸 Colesterol & Artere curate</b><br>
+             • <b>Adaugă din hrană (Dacă ai la Necesar +):</b> [Nr. 44] Fitosteroli, [Nr. 45] Fosfolipide, [Nr. 40] Omega 3, [Nr. 38] Vit. K2 • <b>Tandem:</b> [Nr. 18] Vit. E, [Nr. 27] Polifenoli, [Nr. 48] Fibre, [Nr. 54] Taurină.<br>
+             • <b>Scade din hrană (Necesar -):</b> [Nr. 41] Omega 6 și [Nr. 37] Calciu (dacă depășește optimul față de K2 [Nr. 38]).<br><br>
+             <b>🍊 Celulită, Piele fermă & Elasticitate vene (Varice)</b><br>
+             • <b>Adaugă din hrană (+):</b> [Nr. 34] Colagen, [Nr. 36] Siliciu, [Nr. 35] Glicină • <b>Tandem:</b> [Nr. 15] Vit. C, [Nr. 20] Cupru, [Nr. 22] Zinc, [Nr. 1] Hidratare, [Nr. 52] Potasiu.<br>
+             • <b>Scade (-):</b> [Nr. 53] Sodiu (retenție de apă) și [Nr. 41] Omega 6 (inflamație).<br><br>
+             <b>🦴 Oase, Articulații, Tendoane & Mușchi</b><br>
+             • <b>Adaugă din hrană (+):</b> [Nr. 31] Proteine, [Nr. 32] Leucină, [Nr. 34] Colagen, [Nr. 36] Siliciu, [Nr. 37] Calciu, [Nr. 38] Vit. K2, [Nr. 42] Fosfor, [Nr. 43] Bor • <b>Tandem:</b> [Nr. 16] D3, [Nr. 15] Vit. C, [Nr. 20] Cupru, [Nr. 22] Zinc, [Nr. 51] Magneziu.<br><br>
+             <span style="color:#ffaa00;">🩸 <b>SCUTUL VASCULAR: Regenerarea prin hrană pentru Vene, Varice & Picioare umflate</b></span><br>
+             <i>(ATENȚIE: NU este tratament medical, ci NUTRIȚIE — hrănire corespunzătoare).</i><br>
+             • <b>Structura și elasticitatea venelor:</b> Colagen [Nr. 34] (10g gelatină sau 300–500ml supă de oase) + Vit. C [Nr. 15] (1 kiwi / ½ ardei roșu / 1 lămâie) + Siliciu [Nr. 36] (50g ovăz integral / 1 banană) + Cupru [Nr. 20] (3–4 pătrățele ciocolată >70% / 30g caju) + Vit. K1 [Nr. 39] (pătrunjel, spanac, rucola 50–100g).<br>
+             • <b>Tensiune și Picioare umflate:</b> Potasiu [Nr. 52] + Magneziu [Nr. 51] (1 avocado, 1 cartof copt, 1 banană + 30g semințe de dovleac) cu reducerea Sodiului [Nr. 53].<br>
+             • <b>Flux și Fluidizarea sângelui:</b> Vit. B3 [Nr. 4] + Vit. E [Nr. 18] + Omega-3 [Nr. 40] (100–150g pește gras sau 1 lingură semințe de in măcinate + 30g semințe de floarea-soarelui / migdale).<br>
+             <span style="color:#00ff00;">💡 <b>Sfat esențial:</b></span> 15–20 min de mers pe jos sau 2–3 serii de ridicări pe vârfuri zilnic pornesc „pompa musculară a gambelor”! 🚶‍♂️💪`,
+        en: `<b>🩸 Cholesterol & Clean Arteries</b><br>
+             • <b>Add from food (If Required is +):</b> [No. 44] Phytosterols, [No. 45] Phospholipids, [No. 40] Omega 3, [No. 38] Vit. K2 • <b>Tandem:</b> [No. 18] Vit. E, [No. 27] Polyphenols, [No. 48] Fiber, [No. 54] Taurine.<br>
+             • <b>Reduce in food (Required -):</b> [No. 41] Omega 6 and [No. 37] Calcium (if exceeding balance vs. K2 [No. 38]).<br><br>
+             <b>🍊 Cellulite, Firm Skin & Vein Elasticity (Varicose Veins)</b><br>
+             • <b>Add from food (+):</b> [No. 34] Collagen, [No. 36] Silicon, [No. 35] Glycine • <b>Tandem:</b> [No. 15] Vit. C, [No. 20] Copper, [No. 22] Zinc, [No. 1] Hydration, [No. 52] Potassium.<br>
+             • <b>Reduce (-):</b> [No. 53] Sodium (water retention) and [No. 41] Omega 6 (inflammation).<br><br>
+             <b>🦴 Bones, Joints, Tendons & Muscles</b><br>
+             • <b>Add from food (+):</b> [No. 31] Protein, [No. 32] Leucine, [No. 34] Collagen, [No. 36] Silicon, [No. 37] Calcium, [No. 38] Vit. K2, [No. 42] Phosphorus, [No. 43] Boron • <b>Tandem:</b> [No. 16] D3, [No. 15] Vit. C, [No. 20] Copper, [No. 22] Zinc, [No. 51] Magnesium.<br><br>
+             <span style="color:#ffaa00;">🩸 <b>VASCULAR SHIELD: Nutritional Support for Veins, Varicose Veins & Swollen Legs</b></span><br>
+             <i>(NOTE: NOT a medical treatment, but proper DAILY NUTRITION).</i><br>
+             • <b>Vein structure & elasticity:</b> Collagen [No. 34] (10g gelatin or 300–500ml bone broth) + Vit. C [No. 15] (1 kiwi / ½ red pepper / 1 lemon) + Silicon [No. 36] (50g whole oats / 1 banana) + Copper [No. 20] (dark chocolate >70% / 30g cashews) + Vit. K1 [No. 39] (parsley, spinach, arugula 50–100g).<br>
+             • <b>Blood pressure & Swollen ankles:</b> Potassium [No. 52] + Magnesium [No. 51] (1 avocado, 1 baked potato, 1 banana + 30g pumpkin seeds) while reducing Sodium [No. 53].<br>
+             • <b>Blood flow & fluidity:</b> Vit. B3 [No. 4] + Vit. E [No. 18] + Omega-3 [No. 40] (100–150g fatty fish or 1 tbsp ground flaxseeds + 30g sunflower seeds / almonds).<br>
+             <span style="color:#00ff00;">💡 <b>Essential tip:</b></span> 15–20 min daily walking or 2–3 sets of calf raises activate the "calf muscle pump"! 🚶‍♂️💪`
+    },
+    45: {
+        ro: `<b>🌿 Stomac, Balonare, Intestin & Floră bacteriană</b><br>
+             • <b>Adaugă din hrană (Dacă ai la Necesar +):</b> [Nr. 46] Enzime Digestive, [Nr. 47] Probiotice, [Nr. 48] Fibre • <b>Tandem:</b> [Nr. 33] Glutamină, [Nr. 22] Zinc, [Nr. 17] Vit. A, [Nr. 1] Hidratare.<br><br>
+             <b>🛡️ Detoxifiere hepatică profundă & Protecție arterială</b><br>
+             • <b>Adaugă din hrană (+):</b> [Nr. 50] Compuși Sulfurați, [Nr. 49] Molibden, [Nr. 48] Fibre solubile • <b>Tandem:</b> [Nr. 30] L-Cisteină, [Nr. 35] Glicină.<br><br>
+             <span style="color:#00ff00;">🥣 <b>REȚETĂ PENTRU DIGESTIE ȘI IMUNITATE: Bolul complet pentru digestie rapidă</b></span><br>
+             <i>(Pregătește cu 10–15 min înainte de masă, alături de 1 pahar mare de apă caldă înainte):</i><br>
+             1. <b>Baza (Probiotice [Nr. 47]):</b> 1 pahar de kefir natural.<br>
+             2. <b>Combustibilul (Fibre [Nr. 48]):</b> 3–4 linguri fulgi de ovăz + o mână de merișoare (se înmoaie și îndulcesc natural).<br>
+             3. <b>Motorul (Enzime [Nr. 46]):</b> 1 fruct de kiwi tăiat bucățele deasupra.<br>
+             4. <b>Lubrifiantul (Grăsimi bune & Magneziu [Nr. 51]):</b> Câțiva caju, arahide și semințe de dovleac zdrobite ușor.<br>
+             💡 <i>Ovăzul hrănește bacteriile bune din kefir, kiwi descompune proteinele, iar magneziul relaxează colonul!</i>`,
+        en: `<b>🌿 Stomach, Bloating, Gut & Microbiome</b><br>
+             • <b>Add from food (If Required is +):</b> [No. 46] Digestive Enzymes, [No. 47] Probiotics, [No. 48] Fiber • <b>Tandem:</b> [No. 33] Glutamine, [No. 22] Zinc, [No. 17] Vit. A, [No. 1] Hydration.<br><br>
+             <b>🛡️ Deep Liver Detoxification & Arterial Protection</b><br>
+             • <b>Add from food (+):</b> [No. 50] Sulfur Compounds, [No. 49] Molybdenum, [No. 48] Soluble fiber • <b>Tandem:</b> [No. 30] L-Cysteine, [No. 35] Glycine.<br><br>
+             <span style="color:#00ff00;">🥣 <b>DIGESTION & IMMUNITY RECIPE: Complete Fast-Digestion Bowl</b></span><br>
+             <i>(Prepare 10–15 min before eating, paired with 1 large glass of warm water beforehand):</i><br>
+             1. <b>Base (Probiotics [No. 47]):</b> 1 glass of natural kefir.<br>
+             2. <b>Fuel (Fiber [No. 48]):</b> 3–4 tbsp rolled oats + a handful of cranberries (soften and sweeten naturally).<br>
+             3. <b>Engine (Enzymes [No. 46]):</b> 1 chopped fresh kiwi on top.<br>
+             4. <b>Lubricant (Healthy fats & Magnesium [No. 51]):</b> A few lightly crushed cashews, peanuts, and pumpkin seeds.<br>
+             💡 <i>Oats feed beneficial kefir bacteria, kiwi breaks down proteins, and magnesium relaxes the colon!</i>`
+    },
+50: {
+        ro: `<b>❤️ Inimă, Tensiune arterială & Ritm cardiac</b><br>
+             • <b>Adaugă din hrană (Dacă ai la Necesar +):</b> [Nr. 51] Magneziu, [Nr. 52] Potasiu, [Nr. 54] Taurină • <b>Tandem:</b> [Nr. 12] Coenzima Q10, [Nr. 14] L-Carnitină, [Nr. 40] Omega 3, [Nr. 31] Arginină (Proteine).<br>
+             • <b>Scade din hrană (Necesar -):</b> [Nr. 53] Sodiu.<br><br>
+             <b>🌙 Vitalitate, Somn profund, Stres & Forță musculară</b><br>
+             • <b>Adaugă din hrană (+):</b> [Nr. 51] Magneziu, [Nr. 55] Creatină, [Nr. 52] Potasiu • <b>Tandem:</b> [Nr. 12] Coenzima Q10, [Nr. 21] Fier, [Nr. 35] Glicină, [Nr. 32] Leucină, [Nr. 7] Vitamina B6, [Nr. 9] Inozitol.`,
+        en: `<b>❤️ Heart, Blood Pressure & Cardiac Rhythm</b><br>
+             • <b>Add from food (If Required is +):</b> [No. 51] Magnesium, [No. 52] Potassium, [No. 54] Taurine • <b>Tandem:</b> [No. 12] Coenzyme Q10, [No. 14] L-Carnitine, [No. 40] Omega 3, [No. 31] Arginine (Proteins).<br>
+             • <b>Reduce in food (Required -):</b> [No. 53] Sodium.<br><br>
+             <b>🌙 Vitality, Deep Sleep, Stress & Muscle Strength</b><br>
+             • <b>Add from food (+):</b> [No. 51] Magnesium, [No. 55] Creatine, [No. 52] Potassium • <b>Tandem:</b> [No. 12] Coenzyme Q10, [No. 21] Iron, [No. 35] Glycine, [No. 32] Leucine, [No. 7] Vitamin B6, [No. 9] Inositol.`
+    }
+};
+
+function openCategoryInfo(catIdx) {
+    const modal = document.getElementById('nutrient-modal');
+    const titleEl = document.getElementById('nm-title');
+    const bodyEl = document.getElementById('nm-body');
+    if (!modal || !categoryEncyclopedia[catIdx]) return;
+
+    const isEn = (typeof curLang !== 'undefined' && curLang === 'en');
+    const titles = {
+        0:  isEn ? '1. 💧 Category 1: Hydration & Cellular Environment' : '1. 💧 Categoria 1: Hidratare & Mediul Celular',
+        1:  isEn ? '2. 🔋 Category 2: Energy, Metabolism & Glucose' : '2. 🔋 Categoria 2: Energie, Metabolism & Glucide',
+        14: isEn ? '3. 🛡️ Category 3: Immunity, Antioxidants & Vision' : '3. 🛡️ Categoria 3: Imunitate, Antioxidanți & Vedere',
+        30: isEn ? '4. 💪 Category 4: Structural Repair, Bones & Lipids' : '4. 💪 Categoria 4: Refacere Structurală, Oase & Lipide',
+        45: isEn ? '5. 🦠 Category 5: Digestion & Bio-Assimilation' : '5. 🦠 Categoria 5: Digestie & Bio-Asimilare',
+        50: isEn ? '6. ⚡ Category 6: Electrolytes & Dynamic Performance' : '6. ⚡ Categoria 6: Electroliți & Performanță Dinamică'
+    };
+    titleEl.textContent = titles[catIdx] || 'AOH-FOD';
+    bodyEl.innerHTML = isEn ? categoryEncyclopedia[catIdx].en : categoryEncyclopedia[catIdx].ro;
+    modal.style.display = 'flex';
+}
+
 function openNutrientInfo(id, nrIndex) {
     const modal = document.getElementById('nutrient-modal');
     const titleEl = document.getElementById('nm-title');
