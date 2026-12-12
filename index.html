@@ -1325,12 +1325,12 @@ function openMasterGuide(tabKey) {
 
     const isEn = (typeof curLang !== 'undefined' && curLang === 'en');
     const titles = {
-        0:  isEn ? '1. 💧 Category 1: Hydration & Cellular Environment' : '1. 💧 Categoria 1: Hidratare & Mediul Celular',
-        1:  isEn ? '2. 🔋 Category 2: Energy, Metabolism & Glucose' : '2. 🔋 Categoria 2: Energie, Metabolism & Glucide',
-        14: isEn ? '3. 🛡️ Category 3: Immunity, Antioxidants & Vision' : '3. 🛡️ Categoria 3: Imunitate, Antioxidanți & Vedere',
-        30: isEn ? '4. 💪 Category 4: Structural Repair, Bones & Lipids' : '4. 💪 Categoria 4: Refacere Structurală, Oase & Lipide',
-        45: isEn ? '5. 🦠 Category 5: Digestion & Bio-Assimilation' : '5. 🦠 Categoria 5: Digestie & Bio-Asimilare',
-        50: isEn ? '6. ⚡ Category 6: Electrolytes & Dynamic Performance' : '6. ⚡ Categoria 6: Electroliți & Performanță Dinamică'
+        0:  isEn ? '1. 💧 Category 1: Hydration & Cellular Environment (1) — Kidneys, Drainage, Water Retention' : '1. 💧 Categoria 1: Hidratare & Mediul Celular (1) — Rinichi, Drenaj, Retenție apă',
+        1:  isEn ? '2. 🔋 Category 2: Energy, Metabolism & Carbs (2–14) — Brain, Liver, Pancreas, Weight Loss' : '2. 🔋 Categoria 2: Energie, Metabolism & Glucide (2–14) — Creier, Ficat, Pancreas, Slăbire',
+        14: isEn ? '3. 🛡️ Category 3: Immunity, Antioxidants & Vision (15–30) — Vision, Thyroid, Lungs, Skin, Prostate' : '3. 🛡️ Categoria 3: Imunitate, Antioxidanți & Vedere (15–30) — Vedere, Tiroidă, Plămâni, Piele, Prostată',
+        30: isEn ? '4. 💪 Category 4: Structural Repair, Bones, Lipids & Inflammation (31–45) — Cholesterol, Cellulite, Muscles, Joints' : '4. 💪 Categoria 4: Refacere Structurală, Oase, Lipide & Inflamație (31–45) — Colesterol, Celulită, Mușchi, Articulații',
+        45: isEn ? '5. 🦠 Category 5: Digestion, Absorption & Bio-Assimilation (46–50) — Stomach, Gut, Bloating, Detox' : '5. 🦠 Categoria 5: Digestie, Absorbție & Bio-Asimilare (46–50) — Stomac, Intestin, Balonare, Detox',
+        50: isEn ? '6. ⚡ Category 6: Electrolytes & Dynamic Performance, Sports (51–55) — Heart, Blood Pressure, Sleep, Vitality/Strength' : '6. ⚡ Categoria 6: Electroliți & Performanță Dinamică, Sport (51–55) — Inimă, Tensiune, Somn, Vitalitate/Forță'
     };
     titleEl.textContent = titles[catIdx] || 'AOH-FOD';
     bodyEl.innerHTML = isEn ? categoryEncyclopedia[catIdx].en : categoryEncyclopedia[catIdx].ro;
