@@ -1183,6 +1183,141 @@ const categoryEncyclopedia = {
 };
 
 function openCategoryInfo(catIdx) {
+// =========================================================================
+// 🧭 GHID GENERAL AOH-FOD & ZIUA LA OPTIM (3 TAB-URI ÎN CHENARUL DE SUS)
+// =========================================================================
+const masterGuideData = {
+    about: {
+        ro: `<b>🛡️ CE ESTE AOH-FOD?</b><br>
+             • <b>AOH</b> = <i>Aparat Optimizare Hrănire</i> | <b>FOD</b> = <i>Food Optimization Device</i>.<br>
+             • Sistem educațional și de utilitate casnică pentru echilibrarea hrănirii personale prin alimente reale, calculate la miligram.<br><br>
+             <span style="color:#ffaa00;">⚠️ <b>PRECIZARE IMPORTANTĂ (NU ESTE ACT MEDICAL):</b></span><br>
+             Această aplicație este un instrument informativ de nutriție și auto-educare culinară. <b>NU</b> este un dispozitiv medical, <b>NU</b> pune diagnostice, <b>NU</b> înlocuiește analizele de laborator și <b>NU</b> înlocuiește sfatul sau tratamentul prescris de medic.<br><br>
+             <b>🎯 CUM SE FOLOSEȘTE RAPID:</b><br>
+             1. Alege genul (<b>♀ Femeie</b> / <b>♂ Bărbat</b>) și apasă <b>START SCANARE</b>.<br>
+             2. În tabel vezi <b>55 de nutrienți</b> grupați în <b>6 categorii</b>: valorile cu <span style="color:#ff4d4d;"><b>+</b></span> arată ce trebuie completat din hrană, iar valorile cu <span style="color:#0088ff;"><b>-</b></span> arată surplusul.<br>
+             3. Apasă pe <b>orice banner verde de Categorie</b> (pentru protocoale pe organe) sau pe <b>orice nutrient</b> (pentru surse alimentare și gramaje exacte).<br>
+             4. Respectă marcajul <span style="color:#ffaa00;"><b>⚠️ Risc de Stocare</b></span> pentru cei 12 nutrienți care se acumulează în organele vitale!`,
+        en: `<b>🛡️ WHAT IS AOH-FOD?</b><br>
+             • <b>AOH</b> = <i>Aparat Optimizare Hrănire</i> | <b>FOD</b> = <i>Food Optimization Device</i>.<br>
+             • Personal household nutrition optimization system using real whole foods calculated to the milligram.<br><br>
+             <span style="color:#ffaa00;">⚠️ <b>IMPORTANT NOTICE (NOT MEDICAL):</b></span><br>
+             This app is an informational nutrition and culinary self-education tool. It is <b>NOT</b> a medical device, does <b>NOT</b> diagnose conditions, and does <b>NOT</b> replace laboratory tests or professional medical advice.<br><br>
+             <b>🎯 QUICK START GUIDE:</b><br>
+             1. Select gender (<b>♀ Female</b> / <b>♂ Male</b>) and tap <b>START SCAN</b>.<br>
+             2. The table displays <b>55 nutrients</b> across <b>6 categories</b>: <span style="color:#ff4d4d;"><b>+</b></span> shows what to add from food, while <span style="color:#0088ff;"><b>-</b></span> indicates surplus.<br>
+             3. Tap <b>any green Category banner</b> (for organ-targeted protocols) or <b>any nutrient row</b> (for exact food sources and portions).<br>
+             4. Respect the <span style="color:#ffaa00;"><b>⚠️ Storage Risk</b></span> marker for the 12 nutrients that accumulate in vital organs!`
+    },
+    rules: {
+        ro: `<b>1. ⚠️ CEI 12 NUTRIENȚI CU RISC DE STOCARE (Când ai Necesar - din suplimente):</b><br>
+             • <b>4 Vitamine liposolubile:</b> <b>Vit. A [Nr. 17]</b> (ficat, vedere, oase), <b>Vit. D3 [Nr. 16]</b> (hipercalcemie, calcifiere artere/rinichi), <b>Vit. E [Nr. 18]</b> (subțiază excesiv sângele), <b>Vit. K [Nr. 38]</b> (perturbă coagularea lângă anticoagulante).<br>
+             • <b>8 Minerale critice:</b> <b>Fier [Nr. 21]</b> (ficat, inimă, pancreas — fără cale naturală de eliminare), <b>Zinc [Nr. 22]</b> (blochează Cuprul), <b>Seleniu [Nr. 19]</b> (selenoză la >300–400 µg/zi), <b>Cupru [Nr. 20]</b> (ficat și creier), <b>Iod [Nr. 23]</b> (blochează tiroida la >600–1100 µg/zi), <b>Mangan [Nr. 25]</b> (sistem nervos/ficat), <b>Calciu [Nr. 37]</b> (calcifiere artere/rinichi fără K2, Bor și Mg), <b>Fosfor [Nr. 42]</b> (calcifiere vasculară).<br>
+             <i>(Celelalte 7 minerale — Mg, K, Na, Si, Cr, Mo, B — se elimină ușor prin rinichi sănătoși; atenție doar la Bor >20 mg/zi din suplimente).</i><br><br>
+             <b>2. 🍳 GHID DE PREPARARE BIOCHIMICĂ:</b><br>
+             • <b>Hidratarea semințelor/nucilor:</b> 8–12 ore în apă cu lămâie (neutralizează fitații pentru <b>Zinc, Fier, Magneziu [51]</b>).<br>
+             • <b>Protecția Vitaminei C [15]:</b> Gătire scurtă la abur (3–5 min); lămâia se adaugă în farfurie sub 45°C.<br>
+             • <b>Regula Iodului [23]:</b> Sarea iodată se pune exclusiv în farfurie la final (la fierbere iodul se evaporă).<br>
+             • <b>Activarea Beta-Carotenului [17]:</b> Adaugă ulei de măsline/unt lângă morcov, spanac, dovleac.<br>
+             • <b>Enzime Digestive [46]:</b> Mănâncă kiwi sau ananas crud cu 10 min înainte de masă.<br><br>
+             <b>3. ⏱️ SINCRONIZAREA DE AUR:</b><br>
+             • <b>☀️ Dimineața / Prânz:</b> Complex B [2–11], Vitamina C, Acid Alfa-Lipoic [26] (energie mitocondrială).<br>
+             • <b>🌙 Seara:</b> Colagen, Glicină, Bor, Magneziu [51] (reparare tisulară și somn profund).<br><br>
+             <b>4. 🤝 PERECHILE MAGICE:</b><br>
+             • <b>Fier [21] + Vit. C [15]</b> (triplează absorbția fierului vegetal) • <b>D3 [16] + K2 [38] + Bor [43]</b> (trimit calciul în oase, nu pe artere) • <b>Colagen [34] + Cupru [20] & Zinc [22]</b> • <b>ALA [26] + Vit. C [15] & E [18]</b> (reciclează antioxidanții).<br><br>
+             <b>5. 🥷 CEI 3 INAMICI:</b><br>
+             1. <b>Zahărul rafinat</b> (consumă abuziv B1 [2] și Magneziu) • 2. <b>Stresul cronic</b> (arde rapid Vit. C [15] și Zinc) • 3. <b>Cafeaua la masă</b> (blochează Fierul [21] și Calciul [37] — păstrați 1 oră distanță!).<br><br>
+             <b>6. 🌟 FORMULA DE LONGEVITATE & CELE 3 REGULI DE „OPTIM”:</b><br>
+             • <b>Formula:</b> Adaugă <b>ALA, CoQ10, Polifenoli, L-Cisteină, Colagen, Bor [43]</b> + Tandem <b>Omega-3, D3, K2, Seleniu, Mangan [25]</b>; scade <b>Omega-6 [41]</b> și zahărul rafinat.<br>
+             • <b>Regula 1 (Inflamație joasă):</b> hs-CRP &lt; 0,5 mg/L și Homocisteină &lt; 8 µmol/L (Omega-3, B6, B9, B12 [11]).<br>
+             • <b>Regula 2 (Zahăr stabil):</b> Glicemie à jeun 75–82 mg/dL și HbA1c &lt; 5,2% (Crom, Inozitol, Mg, Fibre [48]).<br>
+             • <b>Regula 3 (Piloni de reparare):</b> Fără deficit la D3, B12, Mg, Zinc [22] (reparare ADN, autofagie și protecția telomerilor).`,
+        en: `<b>1. ⚠️ THE 12 STORAGE-RISK NUTRIENTS (When Required is - from supplements):</b><br>
+             • <b>4 Fat-soluble vitamins:</b> <b>Vit. A [No. 17]</b> (liver, vision, bones), <b>Vit. D3 [No. 16]</b> (hypercalcemia, arterial/kidney calcification), <b>Vit. E [No. 18]</b> (excessive blood thinning), <b>Vit. K [No. 38]</b> (interferes with blood thinners).<br>
+             • <b>8 Critical minerals:</b> <b>Iron [No. 21]</b> (liver, heart, pancreas — no natural excretion), <b>Zinc [No. 22]</b> (blocks Copper), <b>Selenium [No. 19]</b> (selenosis >300–400 µg/day), <b>Copper [No. 20]</b> (liver & brain), <b>Iodine [No. 23]</b> (blocks thyroid >600–1100 µg/day), <b>Manganese [No. 25]</b> (nervous system/liver), <b>Calcium [No. 37]</b> (calcifies arteries/kidneys without K2, Boron & Mg), <b>Phosphorus [No. 42]</b> (vascular calcification).<br>
+             <i>(The other 7 minerals — Mg, K, Na, Si, Cr, Mo, B — are cleared by healthy kidneys; watch Boron >20 mg/day from supplements).</i><br><br>
+             <b>2. 🍳 BIOCHEMICAL COOKING GUIDE:</b><br>
+             • <b>Soak seeds/nuts:</b> 8–12 hrs in water + lemon (neutralizes phytates for <b>Zinc, Iron, Magnesium [51]</b>).<br>
+             • <b>Protect Vitamin C [15]:</b> Steam briefly (3–5 min); add lemon on the plate below 45°C.<br>
+             • <b>Iodine Rule [23]:</b> Add iodized salt only on the plate at the end (boiling evaporates iodine).<br>
+             • <b>Activate Beta-Carotene [17]:</b> Add olive oil/butter to carrots, spinach, pumpkin.<br>
+             • <b>Digestive Enzymes [46]:</b> Eat raw kiwi or pineapple 10 min before main meals.<br><br>
+             <b>3. ⏱️ GOLDEN CELLULAR TIMING:</b><br>
+             • <b>☀️ Morning / Lunch:</b> B-Complex [2–11], Vitamin C, Alpha-Lipoic Acid [26] (mitochondrial energy).<br>
+             • <b>🌙 Evening:</b> Collagen, Glycine, Boron, Magnesium [51] (tissue repair & deep sleep).<br><br>
+             <b>4. 🤝 MAGIC PAIRS:</b><br>
+             • <b>Iron [21] + Vit. C [15]</b> (triples plant iron absorption) • <b>D3 [16] + K2 [38] + Boron [43]</b> (direct calcium into bones, not arteries) • <b>Collagen [34] + Copper [20] & Zinc [22]</b> • <b>ALA [26] + Vit. C [15] & E [18]</b> (recycles antioxidants).<br><br>
+             <b>5. 🥷 THE 3 ENEMIES:</b><br>
+             1. <b>Refined sugar</b> (depletes B1 [2] & Magnesium) • 2. <b>Chronic stress</b> (burns Vit. C [15] & Zinc) • 3. <b>Coffee with meals</b> (blocks Iron [21] & Calcium [37] — keep a 1-hour gap!).<br><br>
+             <b>6. 🌟 LONGEVITY FORMULA & THE 3 NON-NEGOTIABLE "OPTIMAL" RULES:</b><br>
+             • <b>Formula:</b> Add <b>ALA, CoQ10, Polyphenols, L-Cysteine, Collagen, Boron [43]</b> + Tandem <b>Omega-3, D3, K2, Selenium, Manganese [25]</b>; reduce <b>Omega-6 [41]</b> & refined sugar.<br>
+             • <b>Rule 1 (Low inflammation):</b> hs-CRP &lt; 0.5 mg/L & Homocysteine &lt; 8 µmol/L (Omega-3, B6, B9, B12 [11]).<br>
+             • <b>Rule 2 (Stable blood sugar):</b> Fasting glucose 75–82 mg/dL & HbA1c &lt; 5.2% (Chromium, Inositol, Mg, Fiber [48]).<br>
+             • <b>Rule 3 (Repair pillars):</b> Zero deficit in D3, B12, Mg, Zinc [22] (DNA repair, autophagy & telomere protection).`
+    },
+	optday: {
+        ro: `<b>🍽️ REPER DE MENTENANȚĂ: „ZIUA LA OPTIM” (Când ai Necesar ≈ 0)</b><br>
+             <span style="color:#00ff00;">💡 <b>Când folosești acest reper:</b></span> Atunci când după scanare ai toți (sau aproape toți) nutrienții la <b>Necesar = 0 (OPTIM)</b> și vrei un model simplu de alimentație zilnică pentru a menține echilibrul <b>fără nicio depășire la cei 12 nutrienți cu risc de stocare</b> (fără ficat și fără nuci braziliene, care se păstrează doar pentru deficit + sau 1 dată/săptămână).<br><br>
+             <b>☀️ 1. DIMINEAȚA: Energie, Creier & Protecție Celulară</b><br>
+             • <b>Meniul:</b> 2 Ouă fierte moi (gălbenuș cremos) + 50g (~1–2 mâini) Spanac proaspăt + ½ Avocado (sau 20g Nuci românești) + 40g (~3 linguri) Hrișcă fiartă (sau 1 felie pâine integrală cu maia) + 1 Portocală mică + 1 cană Ceai verde + 1,5g (~¼ linguriță rasă) Sare iodată (la final).<br>
+             • <b>Aport din farfurie:</b> [Nr. 45] Fosfolipide 1300mg (86%) • [Nr. 5] Colină 260mg (47%) • [Nr. 30] L-Cisteină 290mg (58%) • [Nr. 28] L-Tirozină 520mg (52%) • [Nr. 9] Inozitol 480mg (96%) • [Nr. 8] Biotină 22µg (73%) • [Nr. 39] Vit. K1 180µg (150%) • [Nr. 27] Polifenoli 450mg (56%) • [Nr. 15] Vit. C 55mg (61%) • [Nr. 52] Potasiu 850mg (24%).<br><br>
+             <b>🌤️ 2. PRÂNZUL: Forță Musculară, Omega-3 & Detoxifiere</b><br>
+             • <b>Meniul:</b> 150g Somon / Macrou la cuptor sau Pulpă de curcan / pui gătită blând + 150g Cartof dulce copt (sau Dovleac plăcintar) + 150g Broccoli gătit 4 min. la abur + 1 cățel Usturoi zdrobit (lăsat 10 min. crud) + 1 lingură Ulei de măsline extravirgin + zeama de la ½ Lămâie.<br>
+             • <b>Aport din farfurie:</b> [Nr. 31] Proteine 38g (48%) • [Nr. 32] Leucină 2,6g (81%) • [Nr. 40] Omega-3 1200mg (120%) • [Nr. 11] Vit. B12 4,5µg (187%) • [Nr. 54] Taurină 220mg (44%) • [Nr. 55] Creatină 700mg (35%) • [Nr. 50] Compuși Sulfurați 20mg (100%) • [Nr. 15] Vit. C 75mg (83%) • [Nr. 17] Vit. A 820µg (91%) • [Nr. 19] Seleniu 45µg (82%) • [Nr. 52] Potasiu 1350mg (39%) • [Nr. 29] Carotenoizi 11mg (110%).<br>
+             <i>(Notă: Pulpa de curcan/pui are mai multă taurină, fier și zinc, iar pieptul este mai bogat în proteine pure și leucină).</i><br><br>
+             <b>🌙 3. CINA & GUSTAREA: Refacere Structurală, Somn & Tranzit</b><br>
+             • <b>Meniul:</b> 350ml Supă de oase concentrată caldă (sau 10g Gelatină hidratată) + 200ml Chefir natural + 25g Semințe de dovleac hidratate + 10g Semințe de susan / Tahini + 1 linguriță pudră de cacao pură (sau 2 pătrățele Ciocolată >85% / ~1 lingură Caju) + 1 Kiwi + 1 Măr românesc cu coajă + 1,5g Sare iodată.<br>
+             • <b>Aport din farfurie:</b> [Nr. 34] Colagen 10g (100%) fixat de echipa obligatorie [Nr. 15] Vit. C 70mg + [Nr. 20] Cupru 0,45mg + [Nr. 22] Zinc 5,5mg • [Nr. 35] Glicină 3,8g (95%) • [Nr. 36] Siliciu 25mg (100%) • [Nr. 51] Magneziu 210mg (52%) • [Nr. 21] Fier 4,2mg (52%) • [Nr. 46] Enzime 2000 U (100%) • [Nr. 47] Probiotice 10 mld CFU (100%) • [Nr. 48] Fibre 14g (47%) • [Nr. 43] Bor 2,2mg (73%) • [Nr. 44] Fitosteroli 280mg.<br><br>
+             <b>💧 4. HIDRATARE PE PARCURSUL ZILEI:</b><br>
+             • 2 L Apă plată (între mese) + 350ml Supă de oase + 200ml Chefir = <b>2,55 L lichide totale ➔ [Nr. 1] Hidratare: 100% OPTIM.</b>`,
+        en: `<b>🍽️ MAINTENANCE BENCHMARK: "OPTIMAL DAY" (When Required ≈ 0)</b><br>
+             <span style="color:#00ff00;">💡 <b>When to use this benchmark:</b></span> When post-scan all (or nearly all) nutrients sit at <b>Required = 0 (OPTIMAL)</b> and you want a simple daily meal blueprint to preserve balance <b>without exceeding any of the 12 storage-risk nutrients</b> (no liver and no Brazil nuts, saved strictly for + deficits or once weekly).<br><br>
+             <b>☀️ 1. MORNING: Energy, Brain & Cellular Protection</b><br>
+             • <b>Menu:</b> 2 Soft-boiled eggs (runny yolk) + 50g (~1–2 handfuls) Fresh spinach + ½ Avocado (or 20g Walnuts) + 40g (~3 tbsp) Cooked buckwheat (or 1 slice whole-grain sourdough) + 1 small Orange + 1 cup Green tea + 1.5g (~¼ tsp) Iodized salt (at the end).<br>
+             • <b>Plate Yield:</b> [No. 45] Phospholipids 1300mg (86%) • [No. 5] Choline 260mg (47%) • [No. 30] L-Cysteine 290mg (58%) • [No. 28] L-Tyrosine 520mg (52%) • [No. 9] Inositol 480mg (96%) • [No. 8] Biotin 22µg (73%) • [No. 39] Vit. K1 180µg (150%) • [No. 27] Polyphenols 450mg (56%) • [No. 15] Vit. C 55mg (61%) • [No. 52] Potassium 850mg (24%).<br><br>
+             <b>🌤️ 2. LUNCH: Muscle Strength, Omega-3 & Detoxification</b><br>
+             • <b>Menu:</b> 150g Baked salmon / mackerel or gently cooked turkey / chicken thigh + 150g Baked sweet potato (or butternut squash) + 150g Broccoli steamed 4 min + 1 crushed Garlic clove (rested 10 min raw) + 1 tbsp Extra-virgin olive oil + juice of ½ Lemon.<br>
+             • <b>Plate Yield:</b> [No. 31] Protein 38g (48%) • [No. 32] Leucine 2.6g (81%) • [No. 40] Omega-3 1200mg (120%) • [No. 11] Vit. B12 4.5µg (187%) • [No. 54] Taurine 220mg (44%) • [No. 55] Creatine 700mg (35%) • [No. 50] Sulfur Compounds 20mg (100%) • [No. 15] Vit. C 75mg (83%) • [No. 17] Vit. A 820µg (91%) • [No. 19] Selenium 45µg (82%) • [No. 52] Potassium 1350mg (39%) • [No. 29] Carotenoids 11mg (110%).<br>
+             <i>(Note: Dark poultry thigh provides more taurine, iron, and zinc, while breast provides higher pure protein and leucine).</i><br><br>
+             <b>🌙 3. DINNER & SNACK: Structural Repair, Sleep & Transit</b><br>
+             • <b>Menu:</b> 350ml Warm concentrated bone broth (or 10g bloomed Gelatin) + 200ml Natural kefir + 25g Soaked pumpkin seeds + 10g Sesame seeds / Tahini + 1 tsp pure cocoa powder (or 2 squares >85% dark chocolate / ~1 tbsp Cashews) + 1 Kiwi + 1 unpeeled Apple + 1.5g Iodized salt.<br>
+             • <b>Plate Yield:</b> [No. 34] Collagen 10g (100%) anchored by mandatory team [No. 15] Vit. C 70mg + [No. 20] Copper 0.45mg + [No. 22] Zinc 5.5mg • [No. 35] Glycine 3.8g (95%) • [No. 36] Silicon 25mg (100%) • [No. 51] Magnesium 210mg (52%) • [No. 21] Iron 4.2mg (52%) • [No. 46] Enzymes 2000 U (100%) • [No. 47] Probiotics 10B CFU (100%) • [No. 48] Fiber 14g (47%) • [No. 43] Boron 2.2mg (73%) • [No. 44] Phytosterols 280mg.<br><br>
+             <b>💧 4. DAILY HYDRATION:</b><br>
+             • 2 L Still water (between meals) + 350ml Bone broth + 200ml Kefir = <b>2.55 L total fluids ➔ [No. 1] Hydration: 100% OPTIMAL.</b>`
+    }
+};
+
+function openMasterGuide(tabKey) {
+    const modal = document.getElementById('guide-modal');
+    const bodyEl = document.getElementById('gm-body');
+    const titleEl = document.getElementById('gm-main-title');
+    if (!modal || !bodyEl || !masterGuideData[tabKey]) return;
+
+    const isEn = (typeof curLang !== 'undefined' && curLang === 'en');
+    titleEl.textContent = isEn ? 'AOH-FOD — COMPLETE PRACTICAL GUIDE' : 'AOH-FOD — GHID PRACTIC COMPLET';
+
+    // Actualizăm etichetele tab-urilor în funcție de limbă
+    const tAbout = document.getElementById('gtab-about');
+    const tRules = document.getElementById('gtab-rules');
+    const tOpt = document.getElementById('gtab-optday');
+    if (tAbout) tAbout.textContent = isEn ? 'ℹ️ ABOUT' : 'ℹ️ DESPRE';
+    if (tRules) tRules.textContent = isEn ? '🧭 USAGE GUIDE' : '🧭 GHID APLICARE';
+    if (tOpt) tOpt.textContent = isEn ? '🍽️ OPTIMAL DAY' : '🍽️ ZIUA LA OPTIM';
+
+    // Evidențiem tab-ul activ
+    ['about', 'rules', 'optday'].forEach(k => {
+        const btn = document.getElementById('gtab-' + k);
+        if (btn) {
+            btn.style.background = (k === tabKey) ? '#00ff00' : '#111';
+            btn.style.color = (k === tabKey) ? '#000' : '#00ff00';
+        }
+    });
+
+    bodyEl.innerHTML = isEn ? masterGuideData[tabKey].en : masterGuideData[tabKey].ro;
+    bodyEl.scrollTop = 0;
+    modal.style.display = 'flex';
+}
+	
     const modal = document.getElementById('nutrient-modal');
     const titleEl = document.getElementById('nm-title');
     const bodyEl = document.getElementById('nm-body');
