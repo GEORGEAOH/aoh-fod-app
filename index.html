@@ -48,7 +48,7 @@
     <input type="time" id="arrival-time" style="background: #1a1a1a; color: #0f0; border: 1px solid #0f0; padding: 3px; font-weight: bold; border-radius: 5px; outline: none; margin-left: 5px;">
 </div>
 
-<div id="h-txt" class="header">AOH-FOD: OPTIMIZARE HRANĂ</div>
+<div id="h-txt" class="header" onclick="openMasterGuide('about')" style="cursor:pointer;">AOH-FOD: OPTIMIZARE HRĂNIRE PERSONALĂ. NU ESTE MEDICAL — Apasă și citește ghidul aici ⓘ</div>
 <div style="width: 100%; max-width: 420px; margin: 10px auto; padding: 0 15px; box-sizing: border-box; font-family: sans-serif;">
     
     <!-- RÂNDUL 1 (SUS): SELECTARE GEN (CORECTAT ȘI ACTIVAT) -->
@@ -1180,7 +1180,12 @@ function renderTable() {
         if (scnBtn) scnBtn.innerText = '🔌 Cu SCANER';
     }
 
-    document.getElementById('h-txt').innerText = langData[lang].h;
+    const hTxt = document.getElementById('h-txt');
+    if (hTxt) {
+        hTxt.innerText = lang === 'en'
+            ? 'AOH-FOD: PERSONAL NUTRITION OPTIMIZATION. NOT MEDICAL — Tap to read the guide here ⓘ'
+            : 'AOH-FOD: OPTIMIZARE HRĂNIRE PERSONALĂ. NU ESTE MEDICAL — Apasă și citește ghidul aici ⓘ';
+    }
     // Sincronizare dinamică a stării butonului de scanare la schimbarea limbii
     const tWrap = document.getElementById('t-wrap');
     if (tWrap && tWrap.style.display === 'block') {
@@ -2083,7 +2088,7 @@ function selecteazaMod(mod) {
 }
 </script>
  <!-- FEREASTRĂ POP-UP ENCICLOPEDIE NUTRIENȚI (AOH-FOD) -->
-<div id="nutrient-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.88); z-index:9999; justify-content:center; align-items:center; padding:12px; box-sizing:border-box;">
+<div id="nutrient-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.88); z-index:9999; justify-content:center; align-items:center; padding:12px; box-sizing:border-box;">	
     <div style="background:#0a140a; border:1px solid #00ff00; border-radius:12px; max-width:520px; width:100%; max-height:86vh; display:flex; flex-direction:column; box-shadow:0 0 25px rgba(0,255,0,0.25);">
         <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 15px; border-bottom:1px solid #1a331a; background:rgba(0,255,0,0.08); border-radius:12px 12px 0 0;">
             <span id="nm-title" style="color:#00ff00; font-weight:bold; font-size:15px;"></span>
@@ -2091,7 +2096,25 @@ function selecteazaMod(mod) {
         </div>
         <div id="nm-body" style="padding:15px; overflow-y:auto; color:#e6ffe6; font-size:13.5px; line-height:1.55; text-align:left;"></div>
     </div>
-</div>   
+</div> 
+<!-- FEREASTRĂ POP-UP GHID GENERAL & ZIUA LA OPTIM (3 TAB-URI) -->
+<div id="guide-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:10000; justify-content:center; align-items:center; padding:10px; box-sizing:border-box;">
+    <div style="background:#0a140a; border:1px solid #00ff00; border-radius:12px; max-width:540px; width:100%; max-height:88vh; display:flex; flex-direction:column; box-shadow:0 0 25px rgba(0,255,0,0.3);">
+        <!-- Antet cu buton închidere -->
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px; border-bottom:1px solid #1a331a; background:rgba(0,255,0,0.08); border-radius:12px 12px 0 0;">
+            <span id="gm-main-title" style="color:#00ff00; font-weight:bold; font-size:14px;">AOH-FOD</span>
+            <button onclick="document.getElementById('guide-modal').style.display='none'" style="background:transparent; border:1px solid #ff4d4d; color:#ff4d4d; border-radius:6px; padding:3px 10px; font-weight:bold; cursor:pointer; font-size:14px;">✕</button>
+        </div>
+        <!-- Bara cu 3 Tab-uri -->
+        <div style="display:flex; gap:5px; padding:8px 10px; background:#050a05; border-bottom:1px solid #1a331a;">
+            <button id="gtab-about" onclick="openMasterGuide('about')" style="flex:1; padding:7px 4px; border-radius:6px; border:1px solid #00ff00; background:#00ff00; color:#000; font-weight:bold; font-size:11px; cursor:pointer;">ℹ️ DESPRE</button>
+            <button id="gtab-rules" onclick="openMasterGuide('rules')" style="flex:1; padding:7px 4px; border-radius:6px; border:1px solid #00ff00; background:#111; color:#00ff00; font-weight:bold; font-size:11px; cursor:pointer;">🧭 GHID APLICARE</button>
+            <button id="gtab-optday" onclick="openMasterGuide('optday')" style="flex:1; padding:7px 4px; border-radius:6px; border:1px solid #00ff00; background:#111; color:#00ff00; font-weight:bold; font-size:11px; cursor:pointer;">🍽️ ZIUA LA OPTIM</button>
+        </div>
+        <!-- Conținutul derulabil -->
+        <div id="gm-body" style="padding:14px; overflow-y:auto; color:#e6ffe6; font-size:13px; line-height:1.55; text-align:left;"></div>
+    </div>
+</div>	
 </body>
 </html>
 
