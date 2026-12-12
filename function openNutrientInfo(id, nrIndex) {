@@ -1050,6 +1050,71 @@ const nutrientEncyclopedia = {
   }
 };
 
+// =========================================================================
+// 📂 PROTOCOALE INTERACTIVE PE CATEGORII & ORGANE (CLICK PE BANNER VERDE)
+// =========================================================================
+const categoryEncyclopedia = {
+    0: {
+        ro: `<b>🌊 Drenaj limfatic, Retenție de apă & Rinichi</b><br>
+             • <b>Adaugă din hrană (Dacă ai la Necesar +):</b> [Nr. 1] Hidratare • <b>Tandem:</b> [Nr. 52] Potasiu, [Nr. 51] Magneziu.<br>
+             • <b>Scade din hrană (Necesar -):</b> [Nr. 53] Sodiu.`,
+        en: `<b>🌊 Lymphatic Drainage, Water Retention & Kidneys</b><br>
+             • <b>Add from food (If Required is +):</b> [No. 1] Hydration • <b>Tandem:</b> [No. 52] Potassium, [No. 51] Magnesium.<br>
+             • <b>Reduce in food (Required -):</b> [No. 53] Sodium.`
+    },
+    1: {
+        ro: `<b>🧠 Creier, Memorie & Claritate mentală</b><br>
+             • <b>Adaugă din hrană (Dacă ai la Necesar +):</b> [Nr. 5] Colină, [Nr. 11] B12, [Nr. 7] B6, [Nr. 2] B1, [Nr. 9] Inozitol • <b>Tandem:</b> [Nr. 40] Omega 3, [Nr. 45] Fosfolipide, [Nr. 28] L-Tirozină.<br>
+             • <b>Scade din hrană (Necesar -):</b> Excesul de zaharuri rafinate și [Nr. 41] Omega 6.<br><br>
+             <b>🫀 Ficat gras & Detoxifiere metabolică</b><br>
+             • <b>Adaugă din hrană (Dacă ai la Necesar +):</b> [Nr. 5] Colină, [Nr. 9] Inozitol, [Nr. 14] L-Carnitină • <b>Tandem:</b> [Nr. 45] Fosfolipide, [Nr. 30] L-Cisteină, [Nr. 54] Taurină.<br>
+             • <b>Scade din hrană (Necesar -):</b> [Nr. 41] Omega 6 și grăsimile prăjite.<br><br>
+             <b>⚖️ Pancreas, Glicemie, Slăbire & Poftă de dulce</b><br>
+             • <b>Adaugă din hrană (Dacă ai la Necesar +):</b> [Nr. 13] Crom, [Nr. 9] Inozitol, [Nr. 2] B1, [Nr. 14] L-Carnitină • <b>Tandem:</b> [Nr. 22] Zinc (susține sinteza insulinei), [Nr. 31] Proteine, [Nr. 48] Fibre, [Nr. 51] Magneziu, [Nr. 46] Enzime Digestive.<br>
+             • <b>Scade din hrană (Necesar -):</b> [Nr. 53] Sodiu (retenție), [Nr. 41] Omega 6 și elimină din hrană zaharurile rafinate.`,
+        en: `<b>🧠 Brain, Memory & Mental Clarity</b><br>
+             • <b>Add from food (If Required is +):</b> [No. 5] Choline, [No. 11] B12, [No. 7] B6, [No. 2] B1, [No. 9] Inositol • <b>Tandem:</b> [No. 40] Omega 3, [No. 45] Phospholipids, [No. 28] L-Tyrosine.<br>
+             • <b>Reduce in food (Required -):</b> Excess refined sugars and [No. 41] Omega 6.<br><br>
+             <b>🫀 Fatty Liver & Metabolic Detoxification</b><br>
+             • <b>Add from food (If Required is +):</b> [No. 5] Choline, [No. 9] Inositol, [No. 14] L-Carnitine • <b>Tandem:</b> [No. 45] Phospholipids, [No. 30] L-Cysteine, [No. 54] Taurine.<br>
+             • <b>Reduce in food (Required -):</b> [No. 41] Omega 6 and fried fats.<br><br>
+             <b>⚖️ Pancreas, Blood Sugar, Weight Loss & Sugar Cravings</b><br>
+             • <b>Add from food (If Required is +):</b> [No. 13] Chromium, [No. 9] Inositol, [No. 2] B1, [No. 14] L-Carnitine • <b>Tandem:</b> [No. 22] Zinc (supports insulin synthesis), [No. 31] Protein, [No. 48] Fiber, [No. 51] Magnesium, [No. 46] Digestive Enzymes.<br>
+             • <b>Reduce in food (Required -):</b> [No. 53] Sodium (water retention), [No. 41] Omega 6, and eliminate refined sugars.`
+    },
+    14: {
+        ro: `<b>🛡️ Imunitate, Apărare celulară & Rezistență la infecții</b><br>
+             • <b>Adaugă din hrană (Dacă ai la Necesar +):</b> [Nr. 15] Vitamina C, [Nr. 16] Vitamina D3, [Nr. 22] Zinc, [Nr. 19] Seleniu, [Nr. 17] Vitamina A, [Nr. 21] Fier • <b>Tandem:</b> [Nr. 47] Probiotice, [Nr. 33] Glutamină, [Nr. 30] L-Cisteină.<br>
+             • <b>Scade din hrană (Necesar -):</b> [Nr. 41] Omega 6 și elimină zahărul rafinat.<br><br>
+             <b>👁️ Vedere, Retină & Protecție piele (UV)</b><br>
+             • <b>Adaugă din hrană (+):</b> [Nr. 17] Vitamina A, [Nr. 29] Carotenoizi, [Nr. 18] Vitamina E, [Nr. 28] L-Tirozină • <b>Tandem:</b> [Nr. 15] Vit. C, [Nr. 20] Cupru, [Nr. 22] Zinc, [Nr. 40] Omega 3.<br><br>
+             <b>🦋 Glandă Tiroidă & Metabolism hormonal</b><br>
+             • <b>Adaugă din hrană (+):</b> [Nr. 23] Iod, [Nr. 19] Seleniu, [Nr. 28] L-Tirozină, [Nr. 21] Fier, [Nr. 22] Zinc • <b>Tandem:</b> [Nr. 51] Magneziu, [Nr. 16] Vit. D3, [Nr. 17] Vit. A.<br><br>
+             <b>🫁 Detoxifiere Plămâni, Ficat, Rinichi & Oxigenare sânge</b><br>
+             • <b>Adaugă din hrană (+):</b> [Nr. 30] L-Cisteină, [Nr. 27] Polifenoli, [Nr. 26] ALA, [Nr. 21] Fier, [Nr. 20] Cupru • <b>Tandem:</b> [Nr. 50] Compuși Sulfurați, [Nr. 49] Molibden.<br><br>
+             <b>🛡️ Prostată & Echilibru hormonal masculin</b><br>
+             • <b>Adaugă din hrană (+):</b> [Nr. 29] Carotenoizi (Licopen), [Nr. 22] Zinc, [Nr. 19] Seleniu, [Nr. 16] Vit. D3, [Nr. 18] Vit. E • <b>Tandem:</b> [Nr. 40] Omega 3, [Nr. 44] Fitosteroli, [Nr. 50] Compuși Sulfurați.<br>
+             • <b>Scade (-):</b> [Nr. 41] Omega 6, zahărul rafinat și evită excesul de [Nr. 37] Calciu (asociază-l mereu cu Vitamina K2 [Nr. 38] din gălbenuș, brânzeturi maturate, unt sau natto).<br><br>
+             <b>✨ Principalii antioxidanți din alimentație:</b><br>
+             • <b>Glutationul</b> (produs intern din L-Cisteină [Nr. 30] + Glicină [Nr. 35] + Glutamină [Nr. 33], activat de Seleniu [Nr. 19]) – cel mai puternic antioxidant intern (susținut de crucifere/usturoi [Nr. 50] și Seleniu din ouă, pește sau max. 1 nucă braziliană/zi).<br>
+             • <b>Vit. C [Nr. 15], Vit. E [Nr. 18], Vit. A [Nr. 17] & Carotenoizi [Nr. 29], Seleniu [Nr. 19], Zinc [Nr. 22], Polifenoli [Nr. 27], Coenzima Q10 [Nr. 12].</b>`,
+        en: `<b>🛡️ Immunity, Cellular Defense & Infection Resistance</b><br>
+             • <b>Add from food (If Required is +):</b> [No. 15] Vitamin C, [No. 16] Vitamin D3, [No. 22] Zinc, [No. 19] Selenium, [No. 17] Vitamin A, [No. 21] Iron • <b>Tandem:</b> [No. 47] Probiotics, [No. 33] Glutamine, [No. 30] L-Cysteine.<br>
+             • <b>Reduce in food (Required -):</b> [No. 41] Omega 6 and eliminate refined sugar.<br><br>
+             <b>👁️ Vision, Retina & Skin UV Protection</b><br>
+             • <b>Add from food (+):</b> [No. 17] Vitamin A, [No. 29] Carotenoids, [No. 18] Vitamin E, [No. 28] L-Tyrosine • <b>Tandem:</b> [No. 15] Vit. C, [No. 20] Copper, [No. 22] Zinc, [No. 40] Omega 3.<br><br>
+             <b>🦋 Thyroid Gland & Hormonal Metabolism</b><br>
+             • <b>Add from food (+):</b> [No. 23] Iodine, [No. 19] Selenium, [No. 28] L-Tyrosine, [No. 21] Iron, [No. 22] Zinc • <b>Tandem:</b> [No. 51] Magnesium, [No. 16] Vit. D3, [No. 17] Vit. A.<br><br>
+             <b>🫁 Lung, Liver, Kidney Detox & Blood Oxygenation</b><br>
+             • <b>Add from food (+):</b> [No. 30] L-Cysteine, [No. 27] Polyphenols, [No. 26] ALA, [No. 21] Iron, [No. 20] Copper • <b>Tandem:</b> [No. 50] Sulfur Compounds, [No. 49] Molybdenum.<br><br>
+             <b>🛡️ Prostate & Male Hormonal Balance</b><br>
+             • <b>Add from food (+):</b> [No. 29] Carotenoids (Lycopene), [No. 22] Zinc, [No. 19] Selenium, [No. 16] Vit. D3, [No. 18] Vit. E • <b>Tandem:</b> [No. 40] Omega 3, [No. 44] Phytosterols, [No. 50] Sulfur Compounds.<br>
+             • <b>Reduce (-):</b> [No. 41] Omega 6, refined sugar, and avoid excess [No. 37] Calcium (always pair calcium with Vitamin K2 [No. 38] from egg yolks, aged cheese, grass-fed butter, or natto).<br><br>
+             <b>✨ Key Dietary Antioxidants:</b><br>
+             • <b>Glutathione</b> (synthesized from L-Cysteine [No. 30] + Glycine [No. 35] + Glutamine [No. 33], activated by Selenium [No. 19]) – master internal antioxidant (supported by crucifers/garlic [No. 50] and Selenium from eggs, fish, or max 1 Brazil nut/day).<br>
+             • <b>Vit. C [No. 15], Vit. E [No. 18], Vit. A [No. 17] & Carotenoids [No. 29], Selenium [No. 19], Zinc [No. 22], Polyphenols [No. 27], CoQ10 [No. 12].</b>`
+    },
+	
 function openNutrientInfo(id, nrIndex) {
     const modal = document.getElementById('nutrient-modal');
     const titleEl = document.getElementById('nm-title');
@@ -1091,10 +1156,13 @@ function renderTable() {
 
         // Inserăm bannerul categoriei exact la începutul fiecărui grup (1, 2, 15, 31, 46, 51)
         if (categoriiByIndex[idx]) {
-            const catTitle = curLang === 'en' ? categoriiByIndex[idx].en : categoriiByIndex[idx].ro;
-            html += `<tr>
-                <td colspan="4" style="background: rgba(0, 255, 0, 0.12); color: #00ff00; font-size: 11px; font-weight: bold; text-align: left; padding: 6px 8px; border-top: 1px solid #00ff00; border-bottom: 1px solid #1a331a; line-height: 1.3;">
-                    ${catTitle}
+            const catText = curLang === 'en' ? categoriiByIndex[idx].en : categoriiByIndex[idx].ro;
+            html += `<tr onclick="openCategoryInfo(${idx})" style="cursor:pointer;" title="${curLang === 'en' ? 'Tap for category protocol & organs' : 'Apasă pentru protocolul pe organe al categoriei'}">
+                <td colspan="4" style="background: rgba(0, 255, 0, 0.14); color: #00ff00; font-weight: bold; text-align: left; padding: 7px 6px; border-top: 1px solid #00ff00; border-bottom: 1px solid #00ff00; font-size: 11.5px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span>${catText}</span>
+                        <span style="font-size:12px; margin-left:6px;">ⓘ</span>
+                    </div>
                 </td>
             </tr>`;
         }
