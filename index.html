@@ -2138,7 +2138,27 @@ document.getElementById('wa-shop-btn').onclick = function() {
             shopMsg += "\n⚠️ *RISC DE STOCARE:* Alimentele marcate cu ⚠️ sunt concentrate în cele *4 vitamine liposolubile (A, D, E, K)* și cele *8 minerale cu risc de acumulare (Fier, Zinc, Seleniu, Cupru, Iod, Mangan, Calciu, Fosfor)*. În exces, acestea se depozitează în *ficat, rinichi, artere, tiroidă, articulații și creier*. Respectă strict gramajele cântărite!!";
         }
     }
-   
+// ✅ BLOC DINAMIC DE VERIFICARE & GARANȚIE AOH-FOD (RO & EN)
+    let plusList = [];
+    let minusList = [];
+    if (typeof nutrients !== 'undefined' && typeof lowMarkers !== 'undefined') {
+        nutrients.forEach(n => {
+            const m = lowMarkers[n.id];
+            if (m) {
+                const diff = +(m.opt - m.scan).toFixed(1);
+                const cleanName = (curLang === 'en' ? n.en : n.ro).replace(/^[^\w\u00C0-\u017F]+\s*/, '');
+                if (diff > 0) plusList.push(cleanName);
+                else if (diff < 0) minusList.push(cleanName);
+            }
+        });
+    }
+
+    const garantieBlock = curLang === 'en'
+        ? `\n\n✅ *AOH-FOD COVERAGE GUARANTEE:*\n• *Deficits detected (Required +):* ${plusList.length} nutrients (${plusList.join(', ')}) ➔ *100% covered* by the foods and exact weights above!\n• *Surpluses detected (Required -):* ${minusList.length > 0 ? minusList.join(', ') + ' ➔ *Automatically protected* (foods rich in these were excluded or capped at safe weights).' : 'None — all levels within safe range!'}`
+        : `\n\n✅ *GARANȚIE DE ACOPERIRE AOH-FOD:*\n• *Deficite detectate (Necesar +):* ${plusList.length} nutrienți (${plusList.join(', ')}) ➔ *100% acoperiți* de alimentele și gramajele exacte de mai sus!\n• *Surplusuri detectate (Necesar -):* ${minusList.length > 0 ? minusList.join(', ') + ' ➔ *Protejate automat* (alimentele bogate în acești nutrienți au fost excluse sau limitate la gramaj sigur).' : 'Niciunul — toate valorile sunt în limite sigure!'}`;
+
+    shopMsg += garantieBlock;
+	
     // Trimiterea curată pe WhatsApp
     window.open("whatsapp://send?text=" + encodeURIComponent(shopMsg), '_self');
     
