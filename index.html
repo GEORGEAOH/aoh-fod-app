@@ -1286,16 +1286,36 @@ const masterGuideData = {
     }
 };
 
+let lastOpenedCategoryIdx = null;
+
+function linkifyNutrients(htmlText) {
+    if (typeof nutrients === 'undefined' || !Array.isArray(nutrients)) return htmlText;
+    return htmlText.replace(/\[(Nr\.|No\.)\s*(\d+)\]/g, (match, prefix, numStr) => {
+        const idx = parseInt(numStr, 10) - 1;
+        if (nutrients[idx]) {
+            const nId = nutrients[idx].id;
+            return `<span onclick="openNutrientInfo('${nId}', ${idx + 1}, true)" style="color:#00ff00; background:rgba(0,255,0,0.14); border:1px solid rgba(0,255,0,0.5); border-radius:4px; padding:0px 5px; cursor:pointer; font-weight:bold; display:inline-block; margin:1px 0;">${match} ↗</span>`;
+        }
+        return match;
+    });
+}
+
+function goBackToCategory() {
+    if (lastOpenedCategoryIdx !== null) {
+        openCategoryInfo(lastOpenedCategoryIdx);
+    }
+}
+
 function openMasterGuide(tabKey) {
     const modal = document.getElementById('guide-modal');
     const bodyEl = document.getElementById('gm-body');
     const titleEl = document.getElementById('gm-main-title');
     if (!modal || !bodyEl || !masterGuideData[tabKey]) return;
 
+    lastOpenedCategoryIdx = null;
     const isEn = (typeof curLang !== 'undefined' && curLang === 'en');
     titleEl.textContent = isEn ? 'AOH-FOD — COMPLETE PRACTICAL GUIDE' : 'AOH-FOD — GHID PRACTIC COMPLET';
 
-    // Actualizăm etichetele tab-urilor în funcție de limbă
     const tAbout = document.getElementById('gtab-about');
     const tRules = document.getElementById('gtab-rules');
     const tOpt = document.getElementById('gtab-optday');
@@ -1303,7 +1323,6 @@ function openMasterGuide(tabKey) {
     if (tRules) tRules.textContent = isEn ? '🧭 USAGE GUIDE' : '🧭 GHID APLICARE';
     if (tOpt) tOpt.textContent = isEn ? '🍽️ OPTIMAL DAY' : '🍽️ ZIUA LA OPTIM';
 
-    // Evidențiem tab-ul activ
     ['about', 'rules', 'optday'].forEach(k => {
         const btn = document.getElementById('gtab-' + k);
         if (btn) {
@@ -1312,16 +1331,21 @@ function openMasterGuide(tabKey) {
         }
     });
 
-    bodyEl.innerHTML = isEn ? masterGuideData[tabKey].en : masterGuideData[tabKey].ro;
+    const rawHtml = isEn ? masterGuideData[tabKey].en : masterGuideData[tabKey].ro;
+    bodyEl.innerHTML = linkifyNutrients(rawHtml);
     bodyEl.scrollTop = 0;
     modal.style.display = 'flex';
 }
 
-	function openCategoryInfo(catIdx) {
+function openCategoryInfo(catIdx) {
     const modal = document.getElementById('nutrient-modal');
     const titleEl = document.getElementById('nm-title');
     const bodyEl = document.getElementById('nm-body');
+    const backBtn = document.getElementById('nm-back-btn');
     if (!modal || !categoryEncyclopedia[catIdx]) return;
+
+    lastOpenedCategoryIdx = catIdx;
+    if (backBtn) backBtn.style.display = 'none';
 
     const isEn = (typeof curLang !== 'undefined' && curLang === 'en');
     const titles = {
@@ -1333,29 +1357,48 @@ function openMasterGuide(tabKey) {
         50: isEn ? '6. ⚡ Category 6: Electrolytes & Dynamic Performance, Sports (51–55) — Heart, Blood Pressure, Sleep, Vitality/Strength' : '6. ⚡ Categoria 6: Electroliți & Performanță Dinamică, Sport (51–55) — Inimă, Tensiune, Somn, Vitalitate/Forță'
     };
     titleEl.textContent = titles[catIdx] || 'AOH-FOD';
-    bodyEl.innerHTML = isEn ? categoryEncyclopedia[catIdx].en : categoryEncyclopedia[catIdx].ro;
+    const rawHtml = isEn ? categoryEncyclopedia[catIdx].en : categoryEncyclopedia[catIdx].ro;
+    bodyEl.innerHTML = linkifyNutrients(rawHtml);
+    bodyEl.scrollTop = 0;
     modal.style.display = 'flex';
 }
 
-function openNutrientInfo(id, nrIndex) {
+function openNutrientInfo(id, nrIndex, fromCategory) {
     const modal = document.getElementById('nutrient-modal');
     const titleEl = document.getElementById('nm-title');
     const bodyEl = document.getElementById('nm-body');
+    const backBtn = document.getElementById('nm-back-btn');
+    const guideModal = document.getElementById('guide-modal');
     if (!modal || !lowMarkers || !lowMarkers[id]) return;
 
-    const m = lowMarkers[id];
     const isEn = (typeof curLang !== 'undefined' && curLang === 'en');
+    if (backBtn) {
+        if (fromCategory && lastOpenedCategoryIdx !== null) {
+            backBtn.textContent = isEn ? '⬅️ Back' : '⬅️ Înapoi';
+            backBtn.style.display = 'inline-block';
+        } else {
+            lastOpenedCategoryIdx = null;
+            backBtn.style.display = 'none';
+        }
+    }
+    if (guideModal && guideModal.style.display === 'flex') {
+        guideModal.style.display = 'none';
+    }
+
+    const m = lowMarkers[id];
     titleEl.textContent = `#${nrIndex} — ${isEn ? m.nameEn : m.nameRo}`;
 
     if (nutrientEncyclopedia[id]) {
-        bodyEl.innerHTML = isEn ? nutrientEncyclopedia[id].en : nutrientEncyclopedia[id].ro;
+        const rawHtml = isEn ? nutrientEncyclopedia[id].en : nutrientEncyclopedia[id].ro;
+        bodyEl.innerHTML = linkifyNutrients(rawHtml);
     } else {
         bodyEl.innerHTML = isEn
             ? `<b>Optimal Target:</b> ${m.opt} ${m.unit}<br><br><b>🥗 Main Sources:</b> ${m.src || 'See full AOH-FOD guide.'}`
             : `<b>Țintă Optimă:</b> ${m.opt} ${m.unit}<br><br><b>🥗 Surse Principale:</b> ${m.src || 'Vezi ghidul complet AOH-FOD.'}`;
     }
+    bodyEl.scrollTop = 0;
     modal.style.display = 'flex';
-} 
+}
        
 function renderTable() {
     // Lista completă a ID-urilor cu risc de stocare/acumulare în organism (Vitamine liposolubile A, D, E, K + Minerale critice Fe, Zn, Se, Cu, I, Mn, Ca, P)
