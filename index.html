@@ -1340,7 +1340,11 @@ function openMasterGuide(tabKey, keepScroll) {
     const rawHtml = isEn ? masterGuideData[tabKey].en : masterGuideData[tabKey].ro;
     bodyEl.innerHTML = linkifyNutrients(rawHtml, 'guide');
     modal.style.display = 'flex';
-    bodyEl.scrollTop = keepScroll ? savedScrollPos : 0;
+    const targetY = keepScroll ? savedScrollPos : 0;
+    requestAnimationFrame(() => {
+        bodyEl.scrollTop = targetY;
+        setTimeout(() => { bodyEl.scrollTop = targetY; }, 30);
+    });
 }
 
 function openCategoryInfo(catIdx, keepScroll) {
@@ -1366,7 +1370,11 @@ function openCategoryInfo(catIdx, keepScroll) {
     const rawHtml = isEn ? categoryEncyclopedia[catIdx].en : categoryEncyclopedia[catIdx].ro;
     bodyEl.innerHTML = linkifyNutrients(rawHtml, 'cat');
     modal.style.display = 'flex';
-    bodyEl.scrollTop = keepScroll ? savedScrollPos : 0;
+    const targetY = keepScroll ? savedScrollPos : 0;
+    requestAnimationFrame(() => {
+        bodyEl.scrollTop = targetY;
+        setTimeout(() => { bodyEl.scrollTop = targetY; }, 30);
+    });
 }
 
 function openNutrientInfo(id, nrIndex, sourceType) {
@@ -1380,11 +1388,11 @@ function openNutrientInfo(id, nrIndex, sourceType) {
 
     const isEn = (typeof curLang !== 'undefined' && curLang === 'en');
 
-    // Salvăm poziția exactă unde citea utilizatorul înainte să dea click pe nutrient
+    // Salvăm poziția DOAR când venim direct din Categorie sau Ghid (nu la click-uri în lanț între nutrienți)
     if (sourceType === 'cat' && bodyEl) {
         returnDestination = 'cat';
         savedScrollPos = bodyEl.scrollTop;
-    } else if (sourceType === 'guide' && guideBody) {
+    } else if (sourceType === 'guide' && guideBody && guideModal && guideModal.style.display === 'flex') {
         returnDestination = 'guide';
         savedScrollPos = guideBody.scrollTop;
     } else if (!sourceType) {
@@ -1409,16 +1417,17 @@ function openNutrientInfo(id, nrIndex, sourceType) {
     const m = lowMarkers[id];
     titleEl.textContent = `#${nrIndex} — ${isEn ? m.nameEn : m.nameRo}`;
 
+    const nextSource = returnDestination ? 'chain' : '';
     if (nutrientEncyclopedia[id]) {
         const rawHtml = isEn ? nutrientEncyclopedia[id].en : nutrientEncyclopedia[id].ro;
-        bodyEl.innerHTML = linkifyNutrients(rawHtml, returnDestination || '');
+        bodyEl.innerHTML = linkifyNutrients(rawHtml, nextSource);
     } else {
         bodyEl.innerHTML = isEn
             ? `<b>Optimal Target:</b> ${m.opt} ${m.unit}<br><br><b>🥗 Main Sources:</b> ${m.src || 'See full AOH-FOD guide.'}`
             : `<b>Țintă Optimă:</b> ${m.opt} ${m.unit}<br><br><b>🥗 Surse Principale:</b> ${m.src || 'Vezi ghidul complet AOH-FOD.'}`;
     }
-    bodyEl.scrollTop = 0;
     modal.style.display = 'flex';
+    requestAnimationFrame(() => { bodyEl.scrollTop = 0; });
 }
        
 function renderTable() {
