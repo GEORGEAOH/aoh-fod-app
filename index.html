@@ -1286,33 +1286,39 @@ const masterGuideData = {
     }
 };
 
+let returnDestination = null; // Reține exact de unde am venit ('cat' sau 'guide')
 let lastOpenedCategoryIdx = null;
+let lastOpenedGuideTab = null;
+let savedScrollPos = 0; // Reține locul exact (scroll-ul) unde citea utilizatorul
 
-function linkifyNutrients(htmlText) {
+function linkifyNutrients(htmlText, sourceType) {
     if (typeof nutrients === 'undefined' || !Array.isArray(nutrients)) return htmlText;
     return htmlText.replace(/\[(Nr\.|No\.)\s*(\d+)\]/g, (match, prefix, numStr) => {
         const idx = parseInt(numStr, 10) - 1;
         if (nutrients[idx]) {
             const nId = nutrients[idx].id;
-            return `<span onclick="openNutrientInfo('${nId}', ${idx + 1}, true)" style="color:#00ff00; background:rgba(0,255,0,0.14); border:1px solid rgba(0,255,0,0.5); border-radius:4px; padding:0px 5px; cursor:pointer; font-weight:bold; display:inline-block; margin:1px 0;">${match} ↗</span>`;
+            return `<span onclick="openNutrientInfo('${nId}', ${idx + 1}, '${sourceType}')" style="color:#00ff00; background:rgba(0,255,0,0.14); border:1px solid rgba(0,255,0,0.5); border-radius:4px; padding:0px 5px; cursor:pointer; font-weight:bold; display:inline-block; margin:1px 0;">${match} ↗</span>`;
         }
         return match;
     });
 }
 
 function goBackToCategory() {
-    if (lastOpenedCategoryIdx !== null) {
-        openCategoryInfo(lastOpenedCategoryIdx);
+    if (returnDestination === 'cat' && lastOpenedCategoryIdx !== null) {
+        openCategoryInfo(lastOpenedCategoryIdx, true);
+    } else if (returnDestination === 'guide' && lastOpenedGuideTab !== null) {
+        document.getElementById('nutrient-modal').style.display = 'none';
+        openMasterGuide(lastOpenedGuideTab, true);
     }
 }
 
-function openMasterGuide(tabKey) {
+function openMasterGuide(tabKey, keepScroll) {
     const modal = document.getElementById('guide-modal');
     const bodyEl = document.getElementById('gm-body');
     const titleEl = document.getElementById('gm-main-title');
     if (!modal || !bodyEl || !masterGuideData[tabKey]) return;
 
-    lastOpenedCategoryIdx = null;
+    lastOpenedGuideTab = tabKey;
     const isEn = (typeof curLang !== 'undefined' && curLang === 'en');
     titleEl.textContent = isEn ? 'AOH-FOD — COMPLETE PRACTICAL GUIDE' : 'AOH-FOD — GHID PRACTIC COMPLET';
 
@@ -1332,12 +1338,12 @@ function openMasterGuide(tabKey) {
     });
 
     const rawHtml = isEn ? masterGuideData[tabKey].en : masterGuideData[tabKey].ro;
-    bodyEl.innerHTML = linkifyNutrients(rawHtml);
-    bodyEl.scrollTop = 0;
+    bodyEl.innerHTML = linkifyNutrients(rawHtml, 'guide');
     modal.style.display = 'flex';
+    bodyEl.scrollTop = keepScroll ? savedScrollPos : 0;
 }
 
-function openCategoryInfo(catIdx) {
+function openCategoryInfo(catIdx, keepScroll) {
     const modal = document.getElementById('nutrient-modal');
     const titleEl = document.getElementById('nm-title');
     const bodyEl = document.getElementById('nm-body');
@@ -1358,29 +1364,44 @@ function openCategoryInfo(catIdx) {
     };
     titleEl.textContent = titles[catIdx] || 'AOH-FOD';
     const rawHtml = isEn ? categoryEncyclopedia[catIdx].en : categoryEncyclopedia[catIdx].ro;
-    bodyEl.innerHTML = linkifyNutrients(rawHtml);
-    bodyEl.scrollTop = 0;
+    bodyEl.innerHTML = linkifyNutrients(rawHtml, 'cat');
     modal.style.display = 'flex';
+    bodyEl.scrollTop = keepScroll ? savedScrollPos : 0;
 }
 
-function openNutrientInfo(id, nrIndex, fromCategory) {
+function openNutrientInfo(id, nrIndex, sourceType) {
     const modal = document.getElementById('nutrient-modal');
     const titleEl = document.getElementById('nm-title');
     const bodyEl = document.getElementById('nm-body');
     const backBtn = document.getElementById('nm-back-btn');
     const guideModal = document.getElementById('guide-modal');
+    const guideBody = document.getElementById('gm-body');
     if (!modal || !lowMarkers || !lowMarkers[id]) return;
 
     const isEn = (typeof curLang !== 'undefined' && curLang === 'en');
+
+    // Salvăm poziția exactă unde citea utilizatorul înainte să dea click pe nutrient
+    if (sourceType === 'cat' && bodyEl) {
+        returnDestination = 'cat';
+        savedScrollPos = bodyEl.scrollTop;
+    } else if (sourceType === 'guide' && guideBody) {
+        returnDestination = 'guide';
+        savedScrollPos = guideBody.scrollTop;
+    } else if (!sourceType) {
+        returnDestination = null;
+        lastOpenedCategoryIdx = null;
+        lastOpenedGuideTab = null;
+    }
+
     if (backBtn) {
-        if (fromCategory && lastOpenedCategoryIdx !== null) {
+        if (returnDestination !== null) {
             backBtn.textContent = isEn ? '⬅️ Back' : '⬅️ Înapoi';
             backBtn.style.display = 'inline-block';
         } else {
-            lastOpenedCategoryIdx = null;
             backBtn.style.display = 'none';
         }
     }
+
     if (guideModal && guideModal.style.display === 'flex') {
         guideModal.style.display = 'none';
     }
@@ -1390,7 +1411,7 @@ function openNutrientInfo(id, nrIndex, fromCategory) {
 
     if (nutrientEncyclopedia[id]) {
         const rawHtml = isEn ? nutrientEncyclopedia[id].en : nutrientEncyclopedia[id].ro;
-        bodyEl.innerHTML = linkifyNutrients(rawHtml);
+        bodyEl.innerHTML = linkifyNutrients(rawHtml, returnDestination || '');
     } else {
         bodyEl.innerHTML = isEn
             ? `<b>Optimal Target:</b> ${m.opt} ${m.unit}<br><br><b>🥗 Main Sources:</b> ${m.src || 'See full AOH-FOD guide.'}`
