@@ -1293,7 +1293,7 @@ let savedScrollPos = 0; // Reține locul exact (scroll-ul) unde citea utilizator
 
 function linkifyNutrients(htmlText, sourceType) {
     if (typeof nutrients === 'undefined' || !Array.isArray(nutrients)) return htmlText;
-    return htmlText.replace(/\[(Nr\.|No\.)\s*(\d+)\]/g, (match, prefix, numStr) => {
+    return htmlText.replace(/\[(?:(Nr\.|No\.)\s*)?(\d+)\]/g, (match, prefix, numStr) => {
         const idx = parseInt(numStr, 10) - 1;
         if (nutrients[idx]) {
             const nId = nutrients[idx].id;
