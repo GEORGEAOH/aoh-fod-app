@@ -1417,14 +1417,18 @@ function openNutrientInfo(id, nrIndex, sourceType) {
     const m = lowMarkers[id];
     titleEl.textContent = `#${nrIndex} — ${isEn ? m.nameEn : m.nameRo}`;
 
+    const listTip = isEn
+        ? `<br><br><div style="border-top:1px dashed #1f4d1f; padding-top:8px; color:#99ff99; font-size:12px;">💡 <b>Automatic calculation:</b> After scanning, tap <b>🛒 SHOPPING LIST</b> and <b>👨‍🍳 COOKING LIST</b> on the main screen — the app automatically combines foods and exact weights to cover 100% of your <b>Required +</b> nutrients while protecting surpluses (<b>Required -</b>).</div>`
+        : `<br><br><div style="border-top:1px dashed #1f4d1f; padding-top:8px; color:#99ff99; font-size:12px;">💡 <b>Calcul automat:</b> După scanare, apasă pe butoanele <b>🛒 DE CUMPĂRAT</b> și <b>👨‍🍳 PENTRU GĂTIT</b> de pe ecranul principal — aplicația combină automat alimentele și gramajele exacte care acoperă 100% din nutrienții tăi cu <b>NECESAR +</b> și protejează surplusurile (<b>NECESAR -</b>).</div>`;
+
     const nextSource = returnDestination ? 'chain' : '';
     if (nutrientEncyclopedia[id]) {
         const rawHtml = isEn ? nutrientEncyclopedia[id].en : nutrientEncyclopedia[id].ro;
-        bodyEl.innerHTML = linkifyNutrients(rawHtml, nextSource);
+        bodyEl.innerHTML = linkifyNutrients(rawHtml, nextSource) + listTip;
     } else {
-        bodyEl.innerHTML = isEn
+        bodyEl.innerHTML = (isEn
             ? `<b>Optimal Target:</b> ${m.opt} ${m.unit}<br><br><b>🥗 Main Sources:</b> ${m.src || 'See full AOH-FOD guide.'}`
-            : `<b>Țintă Optimă:</b> ${m.opt} ${m.unit}<br><br><b>🥗 Surse Principale:</b> ${m.src || 'Vezi ghidul complet AOH-FOD.'}`;
+            : `<b>Țintă Optimă:</b> ${m.opt} ${m.unit}<br><br><b>🥗 Surse Principale:</b> ${m.src || 'Vezi ghidul complet AOH-FOD.'}`) + listTip;
     }
     modal.style.display = 'flex';
     requestAnimationFrame(() => { bodyEl.scrollTop = 0; });
@@ -2115,7 +2119,7 @@ document.getElementById('wa-shop-btn').onclick = function() {
 
         vegLinesRo.push(`• 🟩 *Fructe de sezon [Fibre, Siliciu]* ➔ 2–3 buc. _(Mere/Banane 150g SAU Prune/Gutui 100g SAU Struguri 120g)_`);
         if (grFructe > 0) vegLinesRo.push(`• 🟩 *Antioxidanți [Polifenoli, Inozitol]* ➔ 1 caserolă _(Fructe de pădure/Citrice ${grFructe}g SAU Lubeniță 350g)_`);
-        vegLinesRo.push(`• 🟩 *Lămâi [Vit. C]* ➔ 1 buc. _(cântărești 15ml suc)_`);
+        vegLinesRo.push(`• 🟩 *Lămâi [Vit. C]* ➔ 1 buc. _(avem nevoie de 15 ml suc — 1 lingură)_`);
 
         shopMsg += `\n🍏 *1. LEGUME & FRUCTE:*\n` + vegLinesRo.join('\n') + `\n`;
 
