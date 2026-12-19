@@ -2005,93 +2005,87 @@ document.getElementById('wa-shop-btn').onclick = function() {
     // Orice produs cu 0 grame (exces în corp) este ELIMINAT complet din mesaj!
     // =========================================================================
 
-    if (isEn) {
+if (curLang === 'en') {
         shopMsg = `🛒 *AOH-FOD | OPTIMIZED SHOPPING LIST*\n`;
-        shopMsg += `📉 _Zero Waste & Money Saving_\n`;
-        shopMsg += `🧬 _"Your body recipe" completed to the milligram!_\n`;
-        shopMsg += `🎯 *Note: Check what you already have at home before buying!*\n`;
+        shopMsg += `📉 _Zero Waste • What goes in the cart vs. what you weigh at home_\n`;
+        shopMsg += `🎯 *Check what you already have in your kitchen first!*\n`;
 
-        // 🍏 1. FRUITS & VEGETABLES SECTION (EN - Zero 0g items)
+        // 🍏 1. PRODUCE
         let vegLinesEn = [];
-        
         let carbEn = [];
         if (grCartofi > 0) carbEn.push(`*Potatoes* (${grCartofi}g)`);
-        if (grOrez > 0)    carbEn.push(`*Brown Rice / Oats* (${grOrez}g)`);
-        if (grMalai > 0)   carbEn.push(`*Cornmeal for Polenta* (${grMalai}g)`);
-        if (carbEn.length > 0) vegLinesEn.push(`* 🟩 ${carbEn.join(' ➔ *OR* ')} *[K, B6, Mn, Silicon]*`);
+        if (grOrez > 0)    carbEn.push(`*Brown rice / Oats* (${grOrez}g)`);
+        if (grMalai > 0)   carbEn.push(`*Cornmeal* (${grMalai}g)`);
+        if (carbEn.length > 0) vegLinesEn.push(`• 🟩 *Carb base* ➔ 1 bag _(pick 1: ${carbEn.join(' OR ')})_`);
 
         let fungEn = [];
         if (grCiuperci > 0) fungEn.push(`*Mushrooms* (${grCiuperci}g)`);
-        if (grBroccoli > 0) fungEn.push(`*Fresh Broccoli* (${grBroccoli}g)`);
-        if (fungEn.length > 0) vegLinesEn.push(`* 🟩 ${fungEn.join(' ➔ *OR* ')} *[D3, B2, K1, C, ALA]*`);
+        if (grBroccoli > 0) fungEn.push(`*Fresh broccoli* (${grBroccoli}g)`);
+        if (fungEn.length > 0) vegLinesEn.push(`• 🟩 *Crucifers / Mushrooms* ➔ 1 head/pack _(pick 1: ${fungEn.join(' OR ')})_`);
 
         if (grSpanac > 0) {
-            vegLinesEn.push(`* 🟩 *Fresh Spinach* (${grSpanac}g) ➔ *OR* *Parsley/Dill* ➔ **1 bunch** *[Fe, Q10, C, Carotenoids]*`);
+            vegLinesEn.push(`• 🟩 *Fresh spinach* (${grSpanac}g) *OR* *Parsley/Dill* ➔ 1 bunch`);
         }
 
         let vitAEn = [];
-        if (grArdei > 0) vitAEn.push(`*Carrots/Bell Pepper* (${grArdei}g)`);
+        if (grArdei > 0) vitAEn.push(`*Carrot/Bell pepper* (${grArdei}g)`);
         if (grRosie > 0) vitAEn.push(`*Tomatoes* (${grRosie}g)`);
-        if (vitAEn.length > 0) vegLinesEn.push(`* 🟩 ${vitAEn.join(' ➔ *OR* ')} ➔ *OR* *Pumpkin* (110g) *[C, A, Carotenoids]*`);
+        if (vitAEn.length > 0) vegLinesEn.push(`• 🟩 *Colorful veggies [A, C, Carotenoids]* ➔ 2–3 pcs _(pick 1: ${vitAEn.join(' OR ')})_`);
 
         let onionEn = [];
-        if (grCeapaUscata > 0) onionEn.push(`*Dry Onion* (${grCeapaUscata}g)`);
-        if (grCeapaVerde > 0)  onionEn.push(`*Green Onion* (${grCeapaVerde}g)`);
-        if (onionEn.length > 0) vegLinesEn.push(`* 🟩 ${onionEn.join(' ➔ *OR* ')} ➔ *OR* *Garlic* (2 cloves) ➔ *OR* *Cucumber* (200g) *[Sulfur]*`);
+        if (grCeapaUscata > 0) onionEn.push(`*Yellow onion* (${grCeapaUscata}g)`);
+        if (grCeapaVerde > 0)  onionEn.push(`*Green onion* (${grCeapaVerde}g)`);
+        if (onionEn.length > 0) vegLinesEn.push(`• 🟩 *Aromatics [Sulfur]* ➔ 1 bunch/bulb _(${onionEn.join(' OR ')} OR Garlic 2 cloves OR Cucumber 200g)_`);
 
-        vegLinesEn.push(`* 🟩 *Apples / Bananas* (150g) ➔ *OR* *Plums/Quinces* (100g) ➔ *OR* *Grapes* (120g) *[Pectin, Fiber, Silicon]*`);
-        if (grFructe > 0) vegLinesEn.push(`* 🟩 *Berries (Blueberries/Raspberries) / Citrus* (${grFructe}g) ➔ *OR* *Watermelon* (350g) *[Antiox, Polyphenols, Inositol]*`);
-        vegLinesEn.push(`* 🟩 *Lemons* ➔ **1 piece** _(Recipe requirement 15ml)_ *[C]*`);
+        vegLinesEn.push(`• 🟩 *Seasonal fruit [Fiber, Silicon]* ➔ 2–3 pcs _(Apples/Bananas 150g OR Plums/Quince 100g OR Grapes 120g)_`);
+        if (grFructe > 0) vegLinesEn.push(`• 🟩 *Antioxidants [Polyphenols, Inositol]* ➔ 1 pack _(Berries/Citrus ${grFructe}g OR Watermelon 350g)_`);
+        vegLinesEn.push(`• 🟩 *Lemons [Vit. C]* ➔ 1 pc _(we need 15 ml juice — 1 tbsp)_`);
 
-        if (vegLinesEn.length > 0) {
-            shopMsg += `\n🍏 *1. FRUITS & VEGETABLES SECTION (At the store entrance):*\n` + vegLinesEn.join('\n') + `\n`;
-        }
+        shopMsg += `\n🍏 *1. PRODUCE:*\n` + vegLinesEn.join('\n') + `\n`;
 
-        // 🌾 2. GROCERY & SEEDS SECTION (EN)
-        shopMsg += `\n🌾 *2. GROCERY & SEEDS SECTION (On the middle shelves):*\n`;
-        if (grSeminte > 0) shopMsg += `* 🟨 *Nuts & Seeds Mix ⚠️* ➔ **1 bag** _(Recipe requirement ${grSeminte}g)_ *[Mg, Zn, B, Inositol, Phospholipids]*\n`;
-        shopMsg += `* 🟨 *Dry Beans / Lentils* ➔ **1 bag** _(Recipe requirement 80g)_ *[Plant Proteins, Inositol]*\n`;
-        shopMsg += `* 🟨 *Iodized / Pink salt* ➔ **1 pack** _(Recipe requirement 3g - culinary adjusted)_ *[I, Na]*\n`;
+        // 🌾 2. PANTRY & SEEDS
+        shopMsg += `\n🌾 *2. PANTRY & SEEDS:*\n`;
+        if (grSeminte > 0) shopMsg += `• 🟨 *Mixed Nuts & Seeds ⚠️* (Pumpkin/Sesame/Flax/Almonds) ➔ 1 bag _(weigh ${grSeminte}g)_ [Mg, Zn, B, Inositol, Phospholipids]\n`;
+        shopMsg += `• 🟨 *Dry beans / Lentils* ➔ 1 bag _(weigh 80g)_ [Plant protein, Inositol]\n`;
+        shopMsg += `• 🟨 *Iodized / pink salt* ➔ 1 pack _(use 3g, add on the plate only)_ [I, Na]\n`;
 
-        // 🥶 3. DAIRY SECTION (EN)
+        // 🥶 3. DAIRY & EGGS
         let dairyEn = [];
-        if (grIaurt > 0)    dairyEn.push(`*Yogurt / Kefir* (${grIaurt}g)`);
-        if (grLapte > 0)    dairyEn.push(`*Fresh Milk* (${grLapte}ml)`);
-        if (grBranza > 0)   dairyEn.push(`*Cottage Cheese* (${grBranza}g)`);
-        if (grSmantana > 0) dairyEn.push(`*Sour Cream* (${grSmantana}g)`);
-        
-        shopMsg += `\n🥶 *3. DAIRY & FROZEN SECTION (From the cooler displays):*\n`;
-        if (dairyEn.length > 0) {
-            shopMsg += `* 🟦 ${dairyEn.join(' ➔ *OR* ')} *[Ca, B12, Probiotics, L-Carnitine]*\n`;
-        }
-        shopMsg += `* 🟦 *Fresh Eggs* ➔ **1 small carton** _(Recipe requirement 1-2 eggs)_ *[B7, B8, B12, Phospholipids, L-Cysteine]*\n`;
+        if (grIaurt > 0)    dairyEn.push(`*Yogurt/Kefir* (${grIaurt}g)`);
+        if (grLapte > 0)    dairyEn.push(`*Milk* (${grLapte}ml)`);
+        if (grBranza > 0)   dairyEn.push(`*Cottage/Feta cheese* (${grBranza}g)`);
+        if (grSmantana > 0) dairyEn.push(`*Sour cream* (${grSmantana}g)`);
 
-        // 🥩 4. MEAT SECTION (EN)
+        shopMsg += `\n🥶 *3. DAIRY & EGGS:*\n`;
+        if (dairyEn.length > 0) {
+            shopMsg += `• 🟦 *Dairy [Ca, B12, Probiotics]* ➔ 1 tub/bottle _(pick 1: ${dairyEn.join(' OR ')})_\n`;
+        }
+        shopMsg += `• 🟦 *Fresh eggs* ➔ 1 small carton _(use 1–2 eggs)_ [B4 Choline, B7, B12, Phospholipids, L-Cysteine]\n`;
+
+        // 🥩 4. MEAT & BROTH
         let meatEn = [];
-        if (grCurcan > 0) meatEn.push(`*Turkey Breast* (${grCurcan}g)`);
+        if (grCurcan > 0) meatEn.push(`*Turkey breast* (${grCurcan}g)`);
         if (grPui > 0)    meatEn.push(`*Chicken* (${grPui}g)`);
-        if (grPorc > 0)   meatEn.push(`*Lean Pork* (${grPorc}g)`);
-        if (grFicat > 0)  meatEn.push(`*Liver ⚠️* (${grFicat}g)`);
+        if (grPorc > 0)   meatEn.push(`*Lean pork* (${grPorc}g)`);
+        if (grFicat > 0)  meatEn.push(`*Liver (Pork/Beef/Chicken) ⚠️* (${grFicat}g)`);
 
         if (meatEn.length > 0) {
-            shopMsg += `\n🥩 *4. MEAT SECTION (Last aisle):*\n`;
-            shopMsg += `* 🟥 ${meatEn.join(' ➔ *OR* ')} *[Protein, L-Tyrosine, L-Cysteine, L-Carnitine]*\n`;
-            shopMsg += `* ➕ *Soup bones* (poultry, beef or pork) ➔ **1 pack** _(Recipe requirement 500g)_ *[Collagen, Glycine]*`;
-
-            shopMsg += "\n\n💡 *SYNERGIES & ADVICE FOR OPTIMAL NUTRITION:*\n";
-            if (grBroccoli > 0 || grCiuperci > 0) {
-                shopMsg += "\n🥦 *FOR CIRCULATION:* Combined with Vitamin C from lemons and peppers, *Vitamin K1* from broccoli and spinach maintains blood vessel elasticity in your legs.";
-                shopMsg += "\n⚠️ *SAFETY NOTE:* Although dietary Vitamin K1 from these green plants is not toxic in excess, individuals undergoing medical treatment with anticoagulants (blood thinners) must maintain a stable and moderate consumption, as massive doses can block the medication effect.\n";
-            }
-            if (grCurcan > 0) {
-                shopMsg += "\n🦴 *FOR ELBOW REPAIR:* Bone *Soup* provides pure collagen for tendons. Eat *Turkey* breast (rich in B3) together with magnesium from vegetables to dilate narrow capillaries and eliminate heavy legs sensation.\n";
-            }
-            shopMsg += "\n🧄 *IMMUNITY & TENNIS BOOST:* If you bought *Garlic*, crush it and let it rest for *minimum 10 minutes* on the chopping board before eating to activate allicin. And *Lemon* juice, dissolved in *1 liter of water* together with marine salt and honey, becomes the ideal isotonic that will rapidly hydrate your tendons for tennis!";
-            shopMsg += "\n🥚 *THE POWER OF EGGS:* This food replenishes over 15 vital nutrients at once! The soft yolk protects your brain (Choline, formerly B4), while the cooked white repairs your muscles.";
-            shopMsg += "\n🚨 *BLOOD VESSELS WARNING:* Combined with a lack of *Potassium*, excess sodium (salt) added by eye retains water and swells legs. Use salt moderately, only directly on your plate!\n";
-            shopMsg += "\n⚠️ *STORAGE RISK:* Foods marked with ⚠️ are concentrated in the *4 fat-soluble vitamins (A, D, E, K)* and *8 accumulating minerals (Iron, Zinc, Selenium, Copper, Iodine, Manganese, Calcium, Phosphorus)*. In excess, they build up in the *liver, kidneys, arteries, thyroid, joints, and brain*. Stick strictly to the weighed amounts!";
+            shopMsg += `\n🥩 *4. MEAT & BROTH:*\n`;
+            shopMsg += `• 🟥 *Main protein* ➔ 1 tray _(pick 1: ${meatEn.join(' OR ')})_\n`;
+            shopMsg += `• ➕ *Soup bones* (poultry, beef, or pork) ➔ 1 pack _(weigh 500g)_ [Collagen, Glycine]\n`;
         }
+
+        // 💡 QUICK ABSORPTION RULES
+        shopMsg += `\n💡 *QUICK ABSORPTION RULES:*\n`;
+        shopMsg += `• 🥚 *Eggs:* Replenish over 15 nutrients at once — soft yolks support the brain (Choline, formerly B4), while cooked whites support muscles.\n`;
+        shopMsg += `• 🧄 *Garlic / Broccoli:* Crush or chop and let sit 10 min in open air before eating to activate sulfur compounds.\n`;
+        shopMsg += `• 🦴 *Joints, tendons & sports:* Bone broth supplies collagen; water with lemon juice, a pinch of salt, and honey hydrates fast during exercise.\n`;
+        if (grBroccoli > 0 || grCiuperci > 0) {
+            shopMsg += `• 🥦 *Vitamin K1 & circulation:* Supports blood vessel elasticity (if taking blood thinners, keep intake steady and moderate).\n`;
+        }
+        shopMsg += `• ⚠️ *Storage risk:* Foods marked with ⚠️ are concentrated in vitamins A, D, E, K or the 8 accumulating minerals (Fe, Zn, Se, Cu, I, Mn, Ca, P) — stick to the weighed amounts!\n`;
     } else {
+	
         shopMsg = `🛒 *AOH-FOD | LISTĂ DE CUMPĂRĂTURI OPTIMIZATĂ*\n`;
         shopMsg += `📉 _Risipă Zero • Ce pui în coș vs. ce cântărești acasă_\n`;
         shopMsg += `🎯 *Verifică mai întâi ce ai deja în bucătărie!*\n`;
