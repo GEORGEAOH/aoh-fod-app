@@ -1867,51 +1867,53 @@ function calculateRealBioData(dateSenzor) {
 // ⚙️ MOTOR UNIC DE CALCUL (SINCRONIZEAZĂ TABELUL = CUMPĂRĂTURI = GĂTIT)
 // =========================================================================
 function calculeazaGramajeAOH() {
-    const getDelta = (id) => (lowMarkers && lowMarkers[id] && lowMarkers[id].delta > 0) ? lowMarkers[id].delta : 0;
+    const hasMarker = (id) => (typeof lowMarkers !== 'undefined' && lowMarkers && lowMarkers[id]);
+    const getDelta  = (id) => (hasMarker(id) && lowMarkers[id].delta > 0) ? lowMarkers[id].delta : 0;
+    const isVeto    = (id) => hasMarker(id) && lowMarkers[id].delta <= 0;
 
-    // 1. Extragerea TUTUROR valorilor delta din tabel (inclusiv NOU 1 + NOU 2)
-    const dVitB1        = getDelta('B01');
-    const dVitB2        = getDelta('B02');
-    const dVitB3        = getDelta('B03');
-    const dVitB6        = getDelta('B05');
-    const dColina       = getDelta('B10');
-    const dVitB12       = getDelta('B08');
-    const dQ10          = getDelta('Q01');
-    const dInozitol     = getDelta('B11'); // NOU 2
-    const dCarnitina    = getDelta('Q02'); // NOU 2
+    // 1. Extragerea valorilor delta pozitive din tabel (inclusiv NOU 1 + NOU 2)
+    const dVitB1       = getDelta('B01');
+    const dVitB2       = getDelta('B02');
+    const dVitB3       = getDelta('B03');
+    const dVitB6       = getDelta('B05');
+    const dColina      = getDelta('B10');
+    const dVitB12      = getDelta('B08');
+    const dQ10         = getDelta('Q01');
+    const dInozitol    = getDelta('B11'); // NOU 2
+    const dCarnitina   = getDelta('Q02'); // NOU 2
 
-    const dVitC         = getDelta('V01');
-    const dVitD3        = getDelta('V02');
-    const dVitA         = getDelta('V03');
-    const dVitE         = getDelta('V04');
-    const dSeleniu      = getDelta('M03');
-    const dFier         = getDelta('M01');
-    const dZinc         = getDelta('M02');
-    const dAntiox       = getDelta('A01');
-    const dPolifenoli   = getDelta('A03'); // NOU 1
-    const dMangan       = getDelta('M38');
-    const dAlphaLipoic  = getDelta('A02'); // Calibrat pentru 500 µg
-    const dTirozina     = getDelta('A04'); // NOU 2
-    const dCarotenoizi  = getDelta('V07'); // NOU 2
-    const dCisteina     = getDelta('A05'); // NOU 2
+    const dVitC        = getDelta('V01');
+    const dVitD3       = getDelta('V02');
+    const dVitA        = getDelta('V03');
+    const dVitE        = getDelta('V04');
+    const dSeleniu     = getDelta('M03');
+    const dFier        = getDelta('M01');
+    const dZinc        = getDelta('M02');
+    const dAntiox      = getDelta('A01');
+    const dPolifenoli  = getDelta('A03'); // NOU 1
+    const dMangan      = getDelta('M38');
+    const dAlphaLipoic = getDelta('A02'); // Calibrat pentru 500 µg
+    const dTirozina    = getDelta('A04'); // NOU 2
+    const dCarotenoizi = getDelta('V07'); // NOU 2
+    const dCisteina    = getDelta('A05'); // NOU 2
 
-    const dProteine     = getDelta('P01');
-    const dCalciu       = getDelta('M43');
-    const dBor          = getDelta('M42');
-    const dFitosteroli  = getDelta('O03'); // NOU 1
-    const dSiliciu      = getDelta('M44'); // NOU 2
-    const dFosfolipide  = getDelta('O04'); // NOU 2
+    const dProteine    = getDelta('P01');
+    const dCalciu      = getDelta('M43');
+    const dBor         = getDelta('M42');
+    const dFitosteroli = getDelta('O03'); // NOU 1
+    const dSiliciu     = getDelta('M44'); // NOU 2
+    const dFosfolipide = getDelta('O04'); // NOU 2
 
-    const dSulfurati    = getDelta('D02'); // NOU 1
-    const dTaurina      = getDelta('E04'); // NOU 1
-    const dCreatina     = getDelta('E05'); // NOU 1
+    const dSulfurati   = getDelta('D02'); // NOU 1
+    const dTaurina     = getDelta('E04'); // NOU 1
+    const dCreatina    = getDelta('E05'); // NOU 1
 
-    // 2. Calculul unificat al gramajelor
+    // 2. Calculul unificat al gramajelor brute per porție zilnică
     let g = {
         cartofi:     Math.round(dVitB6 * 150 + dMangan * 30),
         orez:        Math.max(Math.round(dVitB1 * 80 + dMangan * 20), Math.round(dSiliciu * 3.5)),
         malai:       Math.round(dVitB1 * 60),
-        ciuperci:    Math.round(dVitD3 * 0.05 + dVitB2 * 50),
+        ciuperci:    Math.round(dVitB2 * 50), // Ciupercile aduc D2/B2, nu D3
         broccoli:    Math.max(Math.round(dVitC * 0.6 + dAlphaLipoic * 0.2), Math.round(dSulfurati * 3.5)),
         spanac:      Math.max(Math.round(dFier * 5.0 + dQ10 * 1.2), Math.round(dCarotenoizi * 10)),
         ardei:       Math.max(Math.round(dVitC * 1.0 + dVitA * 0.1), Math.round(dCarotenoizi * 12)),
@@ -1927,10 +1929,11 @@ function calculeazaGramajeAOH() {
         pui:         Math.max(Math.round(dProteine * 2.6 + dColina * 0.15 + dVitB3 * 3), Math.round(dTirozina * 0.16), Math.round(dCisteina * 0.32), Math.round(dTaurina * 0.32)),
         porc:        Math.max(Math.round(dProteine * 2.2 + dVitB1 * 50), Math.round(dCarnitina * 0.35), Math.round(dCreatina * 85)),
         ficat:       Math.round(dFier * 6.0 + dVitB12 * 40),
+        pesteD3:     dVitD3 > 0 ? Math.round(dVitD3 * 0.18) : 0, // Somon/macrou/sardine pentru D3 real
         seminte:     0
     };
 
-    if (dZinc > 0 || dFitosteroli > 0 || dInozitol > 0 || dFosfolipide > 0 || dCisteina > 0) {
+    if (dZinc > 0 || dSeleniu > 0 || dVitE > 0 || dFitosteroli > 0 || dInozitol > 0 || dFosfolipide > 0 || dCisteina > 0) {
         g.seminte = Math.max(
             Math.round(dZinc * 8 + dSeleniu * 1.5 + dVitE * 2),
             Math.round(dFitosteroli * 0.025),
@@ -1941,44 +1944,64 @@ function calculeazaGramajeAOH() {
     } else if (dBor > 0) {
         g.seminte = Math.round(dBor * 8);
     }
-    if (g.seminte > 60) g.seminte = 60; // Plafon de siguranță calorică
 
     // Prag minim culinar realist (identic și la cumpărături, și la gătit)
     if (g.cartofi > 0 && g.cartofi < 35) g.cartofi = 35;
-    if (g.orez > 0 && g.orez < 25) g.orez = 25;
+    if (g.orez > 0 && g.orez < 25)       g.orez = 25;
 
-    // 3. SCUTUL BIOLOGIC SUPREM DE VETO (APLICAT IDENTIC PENTRU AMBELE LISTE)
-     if (lowMarkers['M01'] && lowMarkers['M01'].delta <= 0) {
-        g.spanac = 0; g.ficat = 0;
+    // 3. SCUTUL BIOLOGIC DE VETO (APLICAT IDENTIC PENTRU AMBELE LISTE)
+    if (isVeto('M01')) { // Fier pe minus
+        g.spanac = 0;
+        g.ficat  = 0;
         if (dQ10 > 0) {
             g.curcan += Math.round(dQ10 * 1.5);
             g.pui    += Math.round(dQ10 * 1.6);
+            g.porc   += Math.round(dQ10 * 1.4);
         }
         if (dVitC > 0) g.ardei += Math.round(dVitC * 1.5);
     }
-    if ((lowMarkers['M02'] && lowMarkers['M02'].delta <= 0) || (lowMarkers['V04'] && lowMarkers['V04'].delta <= 0)) {
-        g.seminte = 0;
+    if (isVeto('M02') && isVeto('V04')) { // Zinc și Vit. E pe minus
+        if (g.seminte > 20) g.seminte = 20;
     }
-    if (lowMarkers['M06'] && lowMarkers['M06'].delta <= 0) {
-        g.ciuperci = 0; g.ficat = 0; g.seminte = 0;
+    if (isVeto('M06')) { // Cupru pe minus
+        g.ciuperci = 0;
+        g.ficat    = 0;
+        if (g.seminte > 20) g.seminte = 20;
         if (dZinc > 0) {
             g.curcan += Math.round(dZinc * 8);
             g.pui    += Math.round(dZinc * 9);
+            g.porc   += Math.round(dZinc * 7);
         }
-     }
-        if (lowMarkers['M43'] && lowMarkers['M43'].delta <= 0) {
-        g.iaurt = 0; g.lapte = 0; g.smantana = 0; g.branza = 0;
     }
-    if ((lowMarkers['V03'] && lowMarkers['V03'].delta <= 0) || (lowMarkers['V07'] && lowMarkers['V07'].delta <= 0)) {
-        g.rosie = 0; g.ficat = 0;
-        g.ardei = Math.round(dVitC * 1.2);
+    if (isVeto('M43')) { // Calciu pe minus
+        g.iaurt = 0;
+        g.lapte = 0;
+        g.smantana = 0;
+        g.branza = 0;
     }
-    if (lowMarkers['V02'] && lowMarkers['V02'].delta <= 0) g.ciuperci = 0;
-    if (lowMarkers['V05'] && lowMarkers['V05'].delta <= 0) g.broccoli = 0;
+    if (isVeto('V03') || isVeto('V07')) { // Vit. A sau Carotenoizi pe minus
+        g.rosie = 0;
+        g.ficat = 0;
+        g.ardei = Math.max(g.ardei, Math.round(dVitC * 1.2));
+    }
+    if (isVeto('V02')) { // Vit. D3 pe minus
+        g.pesteD3 = 0;
+    }
+    if (isVeto('V05')) { // Vit. K1 pe minus
+        g.broccoli = 0;
+    }
+
+    // 4. Plafoane finale de siguranță (aplicate DUPĂ compensările din veto)
+    if (g.seminte > 60)  g.seminte = 60;
+    if (g.curcan > 300)  g.curcan = 300;
+    if (g.pui > 320)     g.pui = 320;
+    if (g.porc > 300)    g.porc = 300;
+    if (g.ficat > 100)   g.ficat = 100; // Protecție Retinol (Vit. A) & Cupru
+    if (g.pesteD3 > 180) g.pesteD3 = 180;
 
     return g;
 }
-
+	
     // ==========================================
 // 1. BUTONUL PENTRU LISTA DE CUMPĂRĂTURI
 // ==========================================
