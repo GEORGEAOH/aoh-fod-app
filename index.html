@@ -2393,21 +2393,25 @@ document.getElementById('wa-cook-btn').onclick = function() {
         cookMsg += `⚠️ *STORAGE RISK:* Foods marked with ⚠️ are concentrated in the *4 fat-soluble vitamins (A, D, E, K)* and *8 accumulating minerals (Iron, Zinc, Selenium, Copper, Iodine, Manganese, Calcium, Phosphorus)*. In excess, they build up in the *liver, kidneys, arteries, thyroid, joints, and brain*. Stick strictly to the weighed amounts!`;
     } else {
 	
-         // =========================================================================
+        } else {
+        // =========================================================================
         // 👨‍🍳 LISTA PRODUSE PENTRU GĂTIT LIBER ȘI O REȚETĂ PROPUSĂ (ROMÂNĂ)
         // =========================================================================
         cookMsg = `👨‍🍳 *AOH-FOD | LISTA PRODUSE PENTRU GĂTIT LIBER ȘI O REȚETĂ PROPUSĂ*\n`;
         cookMsg += `⏱️ Data: ${formattedDate} | 📍 Locație: Deva, ora sosire: ${finalTime}\n`;
-        cookMsg += `🍲 _PRODUSE și CANTITĂȚI pentru GĂTIT din care să acopere exact deficitul corpului tău._\n\n`;
+        cookMsg += `🍲 _PRODUSE și CANTITĂȚI ghidate orientativ după NECESAR +._\n\n`;
 
-        cookMsg += `🧱 *GRAMAJE NETE PENTRU GĂTIT LIBER (Cântărește în stare brută):*\n`;
-        
+        cookMsg += `🧱 *GRAMAJE NETE PENTRU GĂTIT LIBER (Cântărește în stare brută - Alege 1 opțiune pe rând):*\n`;
+
         let pieseCarne = [];
         if (grCurcan > 0) pieseCarne.push(`Piept Curcan (${grCurcan}g)`);
         if (grPui > 0)    pieseCarne.push(`Pui (${grPui}g)`);
         if (grPorc > 0)   pieseCarne.push(`Porc slab (${grPorc}g)`);
         if (grFicat > 0)  pieseCarne.push(`Ficat ⚠️ (${grFicat}g)`);
         if (pieseCarne.length > 0) cookMsg += `• *Proteine active:* ${pieseCarne.join(' *SAU* ')}\n`;
+        if (grPesteD3 > 0) {
+            cookMsg += `• *Pește gras (Vit. D3 / Omega-3) ⚠️:* Somon / Macrou / Sardine (${grPesteD3}g)\n`;
+        }
 
         let pieseCarbo = [];
         if (grCartofi > 0) pieseCarbo.push(`Cartofi (${grCartofi}g)`);
@@ -2422,7 +2426,7 @@ document.getElementById('wa-cook-btn').onclick = function() {
         if (legumeTigaie.length > 0) cookMsg += `• *Arome pentru tigaie:* ${legumeTigaie.join(' + ')}\n`;
 
         let pieseVerde = [];
-        if (grBroccoli > 0) pieseVerde.push(`Broccoli ⚠️ (${grBroccoli}g)`);
+        if (grBroccoli > 0) pieseVerde.push(`Broccoli (${grBroccoli}g)`);
         if (grSpanac > 0)   pieseVerde.push(`Spanac ⚠️ (${grSpanac}g)`);
         if (grArdei > 0)    pieseVerde.push(`Ardei gras (${grArdei}g)`);
         if (grRosie > 0)    pieseVerde.push(`Roșii (${grRosie}g)`);
@@ -2433,21 +2437,24 @@ document.getElementById('wa-cook-btn').onclick = function() {
         if (grLapte > 0)   pieseLactate.push(`Lapte (${grLapte}ml)`);
         if (grBranza > 0)  pieseLactate.push(`Brânză (${grBranza}g)`);
         if (grFructe > 0)  pieseLactate.push(`Fructe / Citrice (${grFructe}g)`);
-        if (grSeminteCalculat > 0) pieseLactate.push(`Semințe / Nuci ⚠️ (${grSeminteCalculat}g)`);
+        if (grSeminte > 0) pieseLactate.push(`Semințe / Nuci ⚠️ (${grSeminte}g)`);
         if (pieseLactate.length > 0) cookMsg += `• *Lactate, Fructe & Semințe:* ${pieseLactate.join(' + ')}\n`;
 
-        cookMsg += `• *Elemente fixe:* Oase supă (500g), Ouă (1-2 buc), Suc lămâie (15ml), Sarea iodată (3g)\n\n`;
+        cookMsg += `• *Elemente fixe:* Oase supă (500g), Fasole / Linte boabe (80g), Ouă (1-2 buc), Suc de lămâie (15 ml — 1 lingură), Sare iodată (3g, doar în farfurie)\n\n`;
 
         cookMsg += `📝 *EXEMPLU DE REȚETĂ PROPUSĂ (Ordinea corectă pentru a păstra nutrienții):*\n\n`;
 
         cookMsg += `*1. [💪 STRUCTURĂ & TENDOANE] Supa de Colagen & Ouăle Moi:*\n`;
         cookMsg += `• Fierbe *oasele (500g)* cu *1,5g sare* pentru a extrage colagenul, glicina și mineralele.\n`;
-        cookMsg += `• Fierbe *1-2 ouă* separat, *maximum 5-6 minute* (gălbenuș moale). *De ce:* Gălbenușul moale păstrează Fosfolipidele și L-Cisteina intacte pentru ficat și creier, iar albușul aduce Leucină pură pentru refacerea tendoanelor și a cotului după tenis.\n\n`;
+        cookMsg += `• Fierbe *1-2 ouă* separat, *maximum 5-6 minute* (albuș gătit, gălbenuș moale). *De ce:* Păstrează Colina (fostă B4), Fosfolipidele și L-Cisteina intacte, neutralizând în același timp avidina din albușul crud.\n\n`;
 
         cookMsg += `*2. [🔋 ENERGIE & CIRCULAȚIE] Felul Principal Cald:*\n`;
         cookMsg += `• Înăbușă carnea aleasă la foc mic în puțină supă de oase sau apă (evită prăjirea arsă, care distruge Creatina, Taurina și L-Cisteina).`;
-        if (legumeTigaie.length > 0) cookMsg += ` Adaugă în tigaie *${legumeTigaie.join(' și ')}* în ultimele 3 minute.`;
-        if (pieseCarbo.length > 0) cookMsg += `\n• Servește alături de baza caldă fiartă (*${pieseCarbo.join(' / ')}*).`;
+        if (grPesteD3 > 0) {
+            cookMsg += `\n• Gătește *${grPesteD3}g pește gras* la abur sau la cuptor la max 160–170°C (sau servește sardinele din conservă ca atare) pentru a proteja Vitamina D3 și Omega-3.`;
+        }
+        if (legumeTigaie.length > 0) cookMsg += `\n• Adaugă în tigaie *${legumeTigaie.join(' și ')}* în ultimele 3 minute.`;
+        if (pieseCarbo.length > 0) cookMsg += `\n• Servește alături de baza caldă fiartă (*${pieseCarbo.join(' / ')}*) și fasolea/lintea fiartă (80g uscat).`;
         if (grBranza > 0) cookMsg += ` Presară *${grBranza}g brânză* la final (fără foc) pentru L-Tirozină și Calciu.`;
         if (grCurcan > 0) cookMsg += `\n💡 *Efect Circulator:* Niacina (B3) din curcan + Magneziul din legume dilată capilarele și elimină senzația de picioare grele.`;
         cookMsg += `\n\n`;
@@ -2461,7 +2468,7 @@ document.getElementById('wa-cook-btn').onclick = function() {
         if (grArdei > 0)  salataCruda.push(`ardei gras (${grArdei}g)`);
         if (grRosie > 0)  salataCruda.push(`roșii (${grRosie}g)`);
         if (salataCruda.length > 0) {
-            cookMsg += `• Amestecă *${salataCruda.join(', ')}* într-un bol, adaugă *1,5g sare*, zeamă de lămâie și 1 linguriță de ulei de măsline la rece (crește de 4 ori absorbția Carotenoizilor și a Vitaminei K1).\n`;
+            cookMsg += `• Amestecă *${salataCruda.join(', ')}* într-un bol, adaugă *1,5g sare*, zeamă de lămâie (în mâncarea călduță/rece, nu fierbinte) și 1 linguriță de ulei de măsline la rece (sprijină absorbția Carotenoizilor și a Vitaminei K1).\n`;
         }
         if (grBroccoli > 0) {
             cookMsg += `⚠️ *Notă Anticoagulante:* Dacă urmezi tratament cu anticoagulante, menține un consum constant și moderat de Vitamina K1.\n`;
@@ -2469,19 +2476,37 @@ document.getElementById('wa-cook-btn').onclick = function() {
         cookMsg += `\n`;
 
         cookMsg += `*4. [💧 HIDRATARE & 🦠 DIGESTIE] Lichide & Desert Express:*\n`;
-        cookMsg += `• *În timpul mesei:* Bea 300ml apă plată cu *15ml suc de lămâie* (ținta zilnică este de minimum 2,5 litri de lichide).\n`;
-        if (grIaurt > 0 || grLapte > 0 || grFructe > 0 || grSeminteCalculat > 0) {
+        cookMsg += `• *În timpul mesei:* Bea 300ml apă plată cu *15 ml suc de lămâie (1 lingură)* (ținta zilnică este de minimum 2,5 litri de lichide).\n`;
+        if (grIaurt > 0 || grLapte > 0 || grFructe > 0 || grSeminte > 0) {
             let finalRo = [];
             if (grIaurt > 0) finalRo.push(`Iaurt / Kefir (${grIaurt}g)`);
             else if (grLapte > 0) finalRo.push(`Lapte (${grLapte}ml)`);
             if (grFructe > 0) finalRo.push(`fructe / citrice (${grFructe}g)`);
-            if (grSeminteCalculat > 0) finalRo.push(`semințe / nuci zdrobite (${grSeminteCalculat}g)`);
+            if (grSeminte > 0) finalRo.push(`semințe / nuci zdrobite (${grSeminte}g)`);
             cookMsg += `• *Final de masă:* Savurează *${finalRo.join(' + ')}* pentru Probiotice, Inozitol și Siliciu.\n\n`;
         }
 
         cookMsg += `⚠️ *RISC DE STOCARE:* Alimentele marcate cu ⚠️ sunt concentrate în cele *4 vitamine liposolubile (A, D, E, K)* și cele *8 minerale cu risc de acumulare (Fier, Zinc, Seleniu, Cupru, Iod, Mangan, Calciu, Fosfor)*. În exces, acestea se depozitează în *ficat, rinichi, artere, tiroidă, articulații și creier*. Respectă strict gramajele cântărite!`;
     }
-       
+// ✅ REZUMAT ORIENTATIV AOH-FOD PENTRU LISTA DE GĂTIT (RO & EN)
+    let plusCountCook = 0;
+    let minusListCook = [];
+    if (typeof nutrients !== 'undefined' && typeof lowMarkers !== 'undefined') {
+        nutrients.forEach(n => {
+            const m = lowMarkers[n.id];
+            if (m) {
+                const diff = +(m.opt - m.scan).toFixed(1);
+                const cleanName = (isEn ? n.en : n.ro).replace(/^[^\w\u00C0-\u017F]+\s*/, '');
+                if (diff > 0) plusCountCook++;
+                else if (diff < 0) minusListCook.push(cleanName);
+            }
+        });
+    }
+
+    cookMsg += isEn
+        ? `\n\n✅ *AOH-FOD ORIENTATION SUMMARY:*\n• *Targets (Needed +):* ${plusCountCook} nutrients targeted by the food selection and weighed portions above.\n• *Surpluses (Needed -):* ${minusListCook.length > 0 ? minusListCook.join(', ') + ' — kept in mind to avoid unnecessary excess.' : 'None — all values within optimal range.'}`
+        : `\n\n✅ *REZUMAT ORIENTATIV AOH-FOD:*\n• *Repere (Necesar +):* ${plusCountCook} nutrienți vizați prin selecția și gramajele orientative de mai sus.\n• *Surplusuri (Necesar -):* ${minusListCook.length > 0 ? minusListCook.join(', ') + ' — avute în vedere pentru a evita excesele inutile.' : 'Niciunul — toate valorile sunt în limite optime.'}`;
+	
     window.open("whatsapp://send?text=" + encodeURIComponent(cookMsg), '_self');
     
     requestAnimationFrame(() => {
