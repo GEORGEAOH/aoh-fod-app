@@ -2259,14 +2259,14 @@ document.getElementById('wa-shop-btn').onclick = function() {
         document.getElementById('t-wrap').style.display = 'block';
     });
 }; 
-    
+
 // ==========================================
 // 2. BUTONUL PENTRU LISTA DE GĂTIT & REȚETĂ
 // ==========================================
- document.getElementById('wa-cook-btn').onclick = function() {
+document.getElementById('wa-cook-btn').onclick = function() {
     if (!lowMarkers) return;
-     document.getElementById('t-wrap').style.display = 'block';
-    
+    document.getElementById('t-wrap').style.display = 'block';
+
     // Apelăm Motorul Unic de Calcul (sincronizat 100% cu Lista de Cumpărături și Tabelul)
     const g = calculeazaGramajeAOH();
     const grCartofi = g.cartofi, grOrez = g.orez, grMalai = g.malai;
@@ -2274,11 +2274,11 @@ document.getElementById('wa-shop-btn').onclick = function() {
     const grArdei = g.ardei, grRosie = g.rosie, grCeapaUscata = g.ceapaUscata, grCeapaVerde = g.ceapaVerde;
     const grIaurt = g.iaurt, grLapte = g.lapte, grBranza = g.branza, grSmantana = g.smantana;
     const grFructe = g.fructe, grCurcan = g.curcan, grPui = g.pui, grPorc = g.porc, grFicat = g.ficat;
-    const grSeminte = g.seminte, grSeminteCalculat = g.seminte;
+    const grPesteD3 = g.pesteD3 || 0;
+    const grSeminte = g.seminte;
 
     const now = new Date();
-    
-    // Corecție chirurgicală pentru a preveni prăbușirea scriptului pe telefon din cauza curLang:
+
     let isEn = false;
     const bEnElem = document.getElementById('b-en');
     if (bEnElem && bEnElem.classList.contains('active')) {
@@ -2288,32 +2288,34 @@ document.getElementById('wa-shop-btn').onclick = function() {
     }
 
     const formattedDate = now.toLocaleDateString(isEn ? 'en-US' : 'ro-RO');
-    
+
     const timeInput = document.getElementById('arrival-time');
     let finalTime = "__:__";
-    if (timeInput && typeof timeInput !== 'undefined' && timeInput.value) { 
-        finalTime = timeInput.value; 
+    if (timeInput && typeof timeInput !== 'undefined' && timeInput.value) {
+        finalTime = timeInput.value;
     }
 
     let cookMsg = "";
-     
-    if (isEn) {
 
-         // =========================================================================
+    if (isEn) {
+        // =========================================================================
         // 👨‍🍳 LIST OF PRODUCTS FOR FREE COOKING AND A PROPOSED RECIPE (ENGLISH)
         // =========================================================================
-        cookMsg = `👨‍🍳 *AOH-FOD | LIST OF PRODUCTS FOR FREE COOKING AND A PROPOSED RECIPE*\n`;
+        cookMsg = `👨‍🍳 *AOH-FOD | LIST OF PRODUCTS FOR FREE COOKING & PROPOSED RECIPE*\n`;
         cookMsg += `⏱️ Date: ${formattedDate} | 📍 Location: Deva, arrival time: ${finalTime}\n`;
-        cookMsg += `🍲 _PRODUCTS and QUANTITIES for COOKING to cover your exact cellular deficits._\n\n`;
+        cookMsg += `🍲 _PRODUCTS and WEIGHTS guided orientatively by NEEDED +._\n\n`;
 
         cookMsg += `🧱 *NET WEIGHTS FOR FREE COOKING (Weigh raw - Choose 1 option per line):*\n`;
-        
+
         let meatItems = [];
         if (grCurcan > 0) meatItems.push(`Turkey Breast (${grCurcan}g)`);
         if (grPui > 0)    meatItems.push(`Chicken (${grPui}g)`);
         if (grPorc > 0)   meatItems.push(`Lean Pork (${grPorc}g)`);
         if (grFicat > 0)  meatItems.push(`Liver ⚠️ (${grFicat}g)`);
         if (meatItems.length > 0) cookMsg += `• *Active Proteins:* ${meatItems.join(' *OR* ')}\n`;
+        if (grPesteD3 > 0) {
+            cookMsg += `• *Fatty Fish (Vit. D3 / Omega-3) ⚠️:* Salmon / Mackerel / Sardines (${grPesteD3}g)\n`;
+        }
 
         let carboItems = [];
         if (grCartofi > 0) carboItems.push(`Potatoes (${grCartofi}g)`);
@@ -2328,7 +2330,7 @@ document.getElementById('wa-shop-btn').onclick = function() {
         if (panVeg.length > 0) cookMsg += `• *Pan Aromatics:* ${panVeg.join(' + ')}\n`;
 
         let greenItems = [];
-        if (grBroccoli > 0) greenItems.push(`Broccoli ⚠️ (${grBroccoli}g)`);
+        if (grBroccoli > 0) greenItems.push(`Broccoli (${grBroccoli}g)`);
         if (grSpanac > 0)   greenItems.push(`Spinach ⚠️ (${grSpanac}g)`);
         if (grArdei > 0)    greenItems.push(`Bell Pepper (${grArdei}g)`);
         if (grRosie > 0)    greenItems.push(`Tomatoes (${grRosie}g)`);
@@ -2339,21 +2341,24 @@ document.getElementById('wa-shop-btn').onclick = function() {
         if (grLapte > 0)   dairyItems.push(`Milk (${grLapte}ml)`);
         if (grBranza > 0)  dairyItems.push(`Cottage Cheese (${grBranza}g)`);
         if (grFructe > 0)  dairyItems.push(`Berries / Citrus (${grFructe}g)`);
-        if (grSeminteCalculat > 0) dairyItems.push(`Seeds / Nuts ⚠️ (${grSeminteCalculat}g)`);
+        if (grSeminte > 0) dairyItems.push(`Seeds / Nuts ⚠️ (${grSeminte}g)`);
         if (dairyItems.length > 0) cookMsg += `• *Dairy, Fruits & Seeds:* ${dairyItems.join(' + ')}\n`;
 
-        cookMsg += `• *Fixed Elements:* Soup bones (500g), Eggs (1-2 pcs), Lemon juice (15ml), Iodized salt (3g)\n\n`;
+        cookMsg += `• *Fixed Elements:* Soup bones (500g), Dry beans / Lentils (80g), Eggs (1-2 pcs), Lemon juice (15ml — 1 tbsp), Iodized salt (3g, on plate only)\n\n`;
 
         cookMsg += `📝 *PROPOSED RECIPE EXAMPLE (Nutrient-preserving cooking order):*\n\n`;
 
         cookMsg += `*1. [💪 STRUCTURE & TENDONS] Collagen Broth & Soft Eggs:*\n`;
         cookMsg += `• Simmer *500g soup bones* with *1.5g salt* to extract pure collagen, glycine, and minerals.\n`;
-        cookMsg += `• Boil *1-2 eggs* separately for *max 5-6 minutes* (soft yolk). *Why:* Keeps Phospholipids and L-Cysteine intact for liver and brain protection, while egg whites deliver pure Leucine for tendon/elbow repair.\n\n`;
+        cookMsg += `• Boil *1-2 eggs* separately for *max 5-6 minutes* (firm white, soft yolk). *Why:* Keeps Choline (formerly B4), Phospholipids, and L-Cysteine intact while neutralizing raw egg-white avidin.\n\n`;
 
         cookMsg += `*2. [🔋 ENERGY & CIRCULATION] Gentle Warm Main Dish:*\n`;
         cookMsg += `• Simmer your chosen meat gently in a pan with a splash of bone broth or water (avoid charring/high heat so Creatine, Taurine, and L-Cysteine stay active).`;
-        if (panVeg.length > 0) cookMsg += ` Add *${panVeg.join(' and ')}* in the last 3 minutes.`;
-        if (carboItems.length > 0) cookMsg += `\n• Serve alongside your cooked warm base (*${carboItems.join(' / ')}*).`;
+        if (grPesteD3 > 0) {
+            cookMsg += `\n• Steam or bake *${grPesteD3}g fatty fish* gently at max 160–170°C (or serve canned sardines as-is) to protect Vitamin D3 and Omega-3.`;
+        }
+        if (panVeg.length > 0) cookMsg += `\n• Add *${panVeg.join(' and ')}* in the last 3 minutes.`;
+        if (carboItems.length > 0) cookMsg += `\n• Serve alongside your cooked warm base (*${carboItems.join(' / ')}*) and cooked beans/lentils (80g dry).`;
         if (grBranza > 0) cookMsg += ` Top with *${grBranza}g cheese* off the heat for extra L-Tyrosine and Calcium.`;
         if (grCurcan > 0) cookMsg += `\n💡 *Circulation Boost:* Turkey Niacin (B3) + vegetable Magnesium dilate capillaries and relieve heavy legs.`;
         cookMsg += `\n\n`;
@@ -2367,7 +2372,7 @@ document.getElementById('wa-shop-btn').onclick = function() {
         if (grArdei > 0)  rawSalad.push(`bell pepper (${grArdei}g)`);
         if (grRosie > 0)  rawSalad.push(`tomatoes (${grRosie}g)`);
         if (rawSalad.length > 0) {
-            cookMsg += `• Toss *${rawSalad.join(', ')}* in a bowl, season with *1.5g salt*, lemon juice, and a teaspoon of cold-pressed olive oil (increases Carotenoid & Vitamin K1 absorption 4x).\n`;
+            cookMsg += `• Toss *${rawSalad.join(', ')}* in a bowl, season with *1.5g salt*, lemon juice (added warm/cool, never boiling), and a teaspoon of cold-pressed olive oil (supports Carotenoid & Vitamin K1 absorption).\n`;
         }
         if (grBroccoli > 0) {
             cookMsg += `⚠️ *Anticoagulant Note:* Keep Vitamin K1 intake moderate and steady if taking blood thinners.\n`;
@@ -2375,19 +2380,19 @@ document.getElementById('wa-shop-btn').onclick = function() {
         cookMsg += `\n`;
 
         cookMsg += `*4. [💧 HYDRATION & 🦠 DIGESTION] Fluids & Express Dessert:*\n`;
-        cookMsg += `• *During meal:* Drink 300ml water with *15ml fresh lemon juice* (aim for 2.5L total fluids daily).\n`;
-        if (grIaurt > 0 || grLapte > 0 || grFructe > 0 || grSeminteCalculat > 0) {
+        cookMsg += `• *During meal:* Drink 300ml water with *15ml fresh lemon juice (1 tbsp)* (aim for 2.5L total fluids daily).\n`;
+        if (grIaurt > 0 || grLapte > 0 || grFructe > 0 || grSeminte > 0) {
             let finishEn = [];
             if (grIaurt > 0) finishEn.push(`Yogurt/Kefir (${grIaurt}g)`);
             else if (grLapte > 0) finishEn.push(`Milk (${grLapte}ml)`);
             if (grFructe > 0) finishEn.push(`berries/citrus (${grFructe}g)`);
-            if (grSeminteCalculat > 0) finishEn.push(`crushed seeds/nuts (${grSeminteCalculat}g)`);
+            if (grSeminte > 0) finishEn.push(`crushed seeds/nuts (${grSeminte}g)`);
             cookMsg += `• *Meal Finish:* Enjoy *${finishEn.join(' + ')}* for Probiotics, Inositol, and Silicon.\n\n`;
         }
 
         cookMsg += `⚠️ *STORAGE RISK:* Foods marked with ⚠️ are concentrated in the *4 fat-soluble vitamins (A, D, E, K)* and *8 accumulating minerals (Iron, Zinc, Selenium, Copper, Iodine, Manganese, Calcium, Phosphorus)*. In excess, they build up in the *liver, kidneys, arteries, thyroid, joints, and brain*. Stick strictly to the weighed amounts!`;
-
     } else {
+	
          // =========================================================================
         // 👨‍🍳 LISTA PRODUSE PENTRU GĂTIT LIBER ȘI O REȚETĂ PROPUSĂ (ROMÂNĂ)
         // =========================================================================
