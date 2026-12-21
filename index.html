@@ -2336,7 +2336,7 @@ function construiesteHartaAport(isEn, g) {
                     const gr = g[cheie] || 0;
                     if (gr > 0 && perGram > 0) {
                         const aport = +(gr * perGram).toFixed(unit === 'g' ? 1 : 0);
-                        alternative.push(`${eticheta} (${gr}g) ~${aport} ${unit}`);
+                     alternative.push(`${eticheta} (${gr}${cheie === 'lapte' ? 'ml' : 'g'}) ~${aport} ${unit}`);
                     }
                 });
                 if (alternative.length > 0) {
