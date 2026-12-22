@@ -2039,10 +2039,10 @@ document.getElementById('wa-shop-btn').onclick = function() {
     const tagPeste     = taguriDinamice([['V02', 'Vit. D3']]);
 
     if (isEn) {
-        shopMsg = `🛒 *AOH-FOD | OPTIMIZED SHOPPING LIST*\n`;
-        shopMsg += `🧬 _"Your body's recipe" completed with NUTRIENTS, orientatively, from REQUIRED (Δ „+”)_\n`;
+      shopMsg = `🛒 *AOH-FOD | OPTIMIZED SHOPPING LIST*\n`;
+        shopMsg += `🧬 _“Your body's recipe” supplemented with NUTRIENTS, as a guide, based on NEED (Δ “+”)_\n`;
         shopMsg += `🎯 *Check what you already have in your kitchen first!*\n`;
-        shopMsg += `📉 _Zero Waste & Money Saving • In cart (store pack) vs. at home (grams for REQUIRED Δ „+”)_\n`;
+        shopMsg += `📉 _Zero Waste & Money Saving • In cart (store pack) vs. at home (grams for NEED Δ “+”)_\n`;
 
         // 🍏 1. PRODUCE
         let vegLinesEn = [];
@@ -2051,26 +2051,26 @@ document.getElementById('wa-shop-btn').onclick = function() {
         }
 
         let fungEn = [];
-        if (grCiuperci > 0) fungEn.push(`*Mushrooms* (${grCiuperci}g)`);
-        if (grBroccoli > 0) fungEn.push(`*Fresh broccoli* (${grBroccoli}g)`);
+        if (grCiuperci > 0) fungEn.push(`Mushrooms (${grCiuperci}g)`);
+        if (grBroccoli > 0) fungEn.push(`Fresh broccoli (${grBroccoli}g)`);
         if (fungEn.length > 0) vegLinesEn.push(`• 🟩 *Crucifers / Mushrooms* ➔ 1 head/pack _(pick 1: ${fungEn.join(' OR ')})_`);
 
         if (grSpanac > 0) {
-            vegLinesEn.push(`• 🟩 *Fresh spinach* (${grSpanac}g) *OR* *Parsley/Dill* ➔ 1 bunch`);
+            vegLinesEn.push(`• 🟩 *Fresh spinach* (${grSpanac}g) OR *Parsley/Dill* ➔ 1 bunch`);
         }
 
         let vitAEn = [];
-        if (grArdei > 0) vitAEn.push(`*Carrot/Bell pepper* (${grArdei}g)`);
-        if (grRosie > 0) vitAEn.push(`*Tomatoes* (${grRosie}g)`);
+        if (grArdei > 0) vitAEn.push(`Carrot/Bell pepper (${grArdei}g)`);
+        if (grRosie > 0) vitAEn.push(`Tomatoes (${grRosie}g)`);
         if (vitAEn.length > 0) vegLinesEn.push(`• 🟩 *Colorful veggies${tagLegumeCol}* ➔ 2–3 pcs _(pick 1: ${vitAEn.join(' OR ')})_`);
 
         let onionEn = [];
-        if (grCeapaUscata > 0) onionEn.push(`*Yellow onion* (${grCeapaUscata}g)`);
-        if (grCeapaVerde > 0)  onionEn.push(`*Green onion* (${grCeapaVerde}g)`);
+        if (grCeapaUscata > 0) onionEn.push(`Yellow onion (${grCeapaUscata}g)`);
+        if (grCeapaVerde > 0)  onionEn.push(`Green onion (${grCeapaVerde}g)`);
         if (onionEn.length > 0) vegLinesEn.push(`• 🟩 *Aromatics${tagSulf}* ➔ 1 bunch/bulb _(${onionEn.join(' OR ')} OR Garlic 2 cloves)_`);
 
         vegLinesEn.push(`• 🟩 *Seasonal fruit${tagFructeSez}* ➔ 2–3 pcs _(Apples/Bananas 150g OR Plums/Quince 100g OR Grapes 120g)_`);
-        if (grFructe > 0) vegLinesEn.push(`• 🟩 *Antioxidants${tagAntiox}* ➔ 1 pack _(Berries/Citrus ${grFructe}g OR Watermelon 350g)_`);
+        if (grFructe > 0) vegLinesEn.push(`• 🟩 *Antioxidants${tagAntiox}* ➔ 1 pack _(Berries/Citrus ${grFructe}g OR Pomegranate/Kiwi 150g)_`);
         vegLinesEn.push(`• 🟩 *Lemons${tagVitC}* ➔ 1 pc _(we need 15 ml juice — 1 tbsp)_`);
 
         shopMsg += `\n🍏 *1. PRODUCE:*\n` + vegLinesEn.join('\n') + `\n`;
@@ -2078,20 +2078,20 @@ document.getElementById('wa-shop-btn').onclick = function() {
         // 🌾 2. PANTRY & SEEDS
         let pantryEn = [];
         let grainsEn = [];
-        if (grOrez > 0)  grainsEn.push(`*Brown rice / Oats* (${grOrez}g)`);
-        if (grMalai > 0) grainsEn.push(`*Cornmeal* (${grMalai}g)`);
+        if (grOrez > 0)  grainsEn.push(`Brown rice / Oats (${grOrez}g)`);
+        if (grMalai > 0) grainsEn.push(`Cornmeal (${grMalai}g)`);
         if (grainsEn.length > 0) pantryEn.push(`• 🟨 *Grains* ➔ 1 bag _(pick 1: ${grainsEn.join(' OR ')})_${taguriDinamice([['B01', 'B1'], ['M38', 'Mn'], ['M44', 'Silicon']])}`);
         if (grSeminte > 0) pantryEn.push(`• 🟨 *Mixed Nuts & Seeds ⚠️* (Pumpkin/Sesame/Flax/Almonds) ➔ 1 bag _(weigh ${grSeminte}g)_${tagSeminte}`);
         pantryEn.push(`• 🟨 *Dry beans / Lentils* ➔ 1 bag _(weigh 80g)_${taguriDinamice([['P01', 'Plant protein'], ['B11', 'Inositol']])}`);
-        pantryEn.push(`• 🟨 *Iodized / pink salt* ➔ 1 pack _(use 3g, add on the plate only)_`);
+        pantryEn.push(`• 🟨 *Iodized salt (or pink salt, if you have other iodine sources)* ➔ 1 pack _(use 3g, add on the plate only)_`);
         shopMsg += `\n🌾 *2. PANTRY & SEEDS:*\n` + pantryEn.join('\n') + `\n`;
 
         // 🥶 3. DAIRY & EGGS
         let dairyEn = [];
-        if (grIaurt > 0)    dairyEn.push(`*Yogurt/Kefir* (${grIaurt}g)`);
-        if (grLapte > 0)    dairyEn.push(`*Milk* (${grLapte}ml)`);
-        if (grBranza > 0)   dairyEn.push(`*Cottage/Feta cheese* (${grBranza}g)`);
-        if (grSmantana > 0) dairyEn.push(`*Sour cream* (${grSmantana}g)`);
+        if (grIaurt > 0)    dairyEn.push(`Yogurt/Kefir (${grIaurt}g)`);
+        if (grLapte > 0)    dairyEn.push(`Milk (${grLapte}ml)`);
+        if (grBranza > 0)   dairyEn.push(`Cottage/Feta cheese (${grBranza}g)`);
+        if (grSmantana > 0) dairyEn.push(`Sour cream (${grSmantana}g)`);
 
         shopMsg += `\n🥶 *3. DAIRY & EGGS:*\n`;
         if (dairyEn.length > 0) {
@@ -2101,10 +2101,10 @@ document.getElementById('wa-shop-btn').onclick = function() {
 
         // 🥩 4. MEAT, FISH & BROTH
         let meatEn = [];
-        if (grCurcan > 0) meatEn.push(`*Turkey breast* (${grCurcan}g)`);
-        if (grPui > 0)    meatEn.push(`*Chicken* (${grPui}g)`);
-        if (grPorc > 0)   meatEn.push(`*Lean pork* (${grPorc}g)`);
-        if (grFicat > 0)  meatEn.push(`*Liver (Pork/Beef/Chicken) ⚠️* (${grFicat}g)`);
+        if (grCurcan > 0) meatEn.push(`Turkey breast (${grCurcan}g)`);
+        if (grPui > 0)    meatEn.push(`Chicken (${grPui}g)`);
+        if (grPorc > 0)   meatEn.push(`Lean pork (${grPorc}g)`);
+        if (grFicat > 0)  meatEn.push(`Liver (Pork/Beef/Chicken) ⚠️ (${grFicat}g)`);
 
         if (meatEn.length > 0 || grPesteD3 > 0) {
             shopMsg += `\n🥩 *4. MEAT, FISH & BROTH:*\n`;
@@ -2121,16 +2121,17 @@ document.getElementById('wa-shop-btn').onclick = function() {
         shopMsg += `\n💡 *QUICK ABSORPTION RULES:*\n`;
         shopMsg += `• 🥚 *Eggs:* Soft yolks preserve Choline (formerly B4) and phospholipids, while cooked whites keep protein bioavailable.\n`;
         shopMsg += `• 🧄 *Garlic / Broccoli:* Crush or chop and let sit 10 min in open air before eating to activate sulfur compounds.\n`;
-        shopMsg += `• 🦴 *Joints, tendons & sports:* Bone broth supplies collagen; water with lemon juice, a pinch of salt, and honey hydrates fast during exercise.\n`;
+        shopMsg += `• 🦴 *Joints, tendons & sports:* Bone broth supplies collagen and glycine; water with lemon juice, a pinch of salt, and honey hydrates fast during exercise.\n`;
         if (grBroccoli > 0) {
-            shopMsg += `• 🥦 *Vitamin K1 & circulation:* Supports blood vessel elasticity (if taking blood thinners, keep intake steady and moderate).\n`;
+            shopMsg += `• 🥦 *Vitamin K1 & K2:* K2 keeps blood vessels elastic and directs calcium into bones, while K1 supports clotting (if taking blood thinners, keep intake steady and moderate).\n`;
         }
-        shopMsg += `• ⚠️ *Storage risk:* Foods marked with ⚠️ are concentrated in vitamins A, D, E, K or the 8 accumulating minerals (Fe, Zn, Se, Cu, I, Mn, Ca, P) — stick to the weighed amounts!\n`;
-       } else {
+        shopMsg += `• ⚠️ *Storage risk:* Foods marked with ⚠️ are concentrated in vitamins A, D, E, K, B6 or the 8 accumulating minerals (Fe, Zn, Se, Cu, I, Mn, Ca, P) — stick to the weighed amounts!\n`;
+ 
+	} else {
         shopMsg = `🛒 *AOH-FOD | LISTĂ DE CUMPĂRĂTURI OPTIMIZATĂ*\n`;
         shopMsg += `🧬 _„Rețeta corpului tău” completată cu NUTRIENȚI, orientativ, după NECESAR (Δ „+”)_\n`;
         shopMsg += `🎯 *Verifică mai întâi ce ai deja în bucătărie!*\n`;
-        shopMsg += `📉 _Risipă Zero & Economie de Bani • În coș (cum se poate cumpăra) vs. acasă (gramajul pentru NECESAR Δ „+”)_\n\n`;
+        shopMsg += `📉 _Risipă Zero & Economie de Bani • În coș (cum se poate cumpăra) vs. acasă (gramajul pentru NECESAR Δ „+”)_\n`;
 
         // 🍏 1. LEGUME & FRUCTE
         let vegLinesRo = [];
@@ -2139,33 +2140,33 @@ document.getElementById('wa-shop-btn').onclick = function() {
         }
 
         let fungRo = [];
-        if (grCiuperci > 0) fungRo.push(`*Ciuperci* (${grCiuperci}g)`);
-        if (grBroccoli > 0) fungRo.push(`*Broccoli proaspăt* (${grBroccoli}g)`);
+        if (grCiuperci > 0) fungRo.push(`Ciuperci (${grCiuperci}g)`);
+        if (grBroccoli > 0) fungRo.push(`Broccoli proaspăt (${grBroccoli}g)`);
         if (fungRo.length > 0) {
             vegLinesRo.push(`• 🟩 *Crucifere / Ciuperci* ➔ 1 buc./caserolă _(alege 1: ${fungRo.join(' SAU ')})_`);
         }
 
         if (grSpanac > 0) {
-            vegLinesRo.push(`• 🟩 *Spanac proaspăt* (${grSpanac}g) *SAU* *Pătrunjel/Mărar* ➔ 1 legătură`);
+            vegLinesRo.push(`• 🟩 *Spanac proaspăt* (${grSpanac}g) SAU *Pătrunjel/Mărar* ➔ 1 legătură`);
         }
 
         let vitARo = [];
-        if (grArdei > 0) vitARo.push(`*Morcov/Ardei gras* (${grArdei}g)`);
-        if (grRosie > 0) vitARo.push(`*Roșii* (${grRosie}g)`);
+        if (grArdei > 0) vitARo.push(`Morcov/Ardei gras (${grArdei}g)`);
+        if (grRosie > 0) vitARo.push(`Roșii (${grRosie}g)`);
         if (vitARo.length > 0) {
             vegLinesRo.push(`• 🟩 *Legume colorate${tagLegumeCol}* ➔ 2–3 buc. _(alege 1: ${vitARo.join(' SAU ')})_`);
         }
 
         let onionRo = [];
-        if (grCeapaUscata > 0) onionRo.push(`*Ceapă uscată* (${grCeapaUscata}g)`);
-        if (grCeapaVerde > 0)  onionRo.push(`*Ceapă verde* (${grCeapaVerde}g)`);
+        if (grCeapaUscata > 0) onionRo.push(`Ceapă uscată (${grCeapaUscata}g)`);
+        if (grCeapaVerde > 0)  onionRo.push(`Ceapă verde (${grCeapaVerde}g)`);
         if (onionRo.length > 0) {
             vegLinesRo.push(`• 🟩 *Arome${tagSulf}* ➔ 1 legătură/căpățână _(${onionRo.join(' SAU ')} SAU Usturoi 2 căței)_`);
         }
 
         vegLinesRo.push(`• 🟩 *Fructe de sezon${tagFructeSez}* ➔ 2–3 buc. _(Mere/Banane 150g SAU Prune/Gutui 100g SAU Struguri 120g)_`);
         if (grFructe > 0) {
-            vegLinesRo.push(`• 🟩 *Antioxidanți${tagAntiox}* ➔ 1 caserolă _(Fructe de pădure/Citrice ${grFructe}g SAU Lubeniță 350g)_`);
+            vegLinesRo.push(`• 🟩 *Antioxidanți${tagAntiox}* ➔ 1 caserolă _(Fructe de pădure/Citrice ${grFructe}g SAU Rodie/Kiwi 150g)_`);
         }
         vegLinesRo.push(`• 🟩 *Lămâi${tagVitC}* ➔ 1 buc. _(avem nevoie de 15 ml suc — 1 lingură)_`);
 
@@ -2174,8 +2175,8 @@ document.getElementById('wa-shop-btn').onclick = function() {
         // 🌾 2. BĂCĂNIE & SEMINȚE
         let pantryRo = [];
         let grainsRo = [];
-        if (grOrez > 0)  grainsRo.push(`*Orez brun / Ovăz* (${grOrez}g)`);
-        if (grMalai > 0) grainsRo.push(`*Mălai* (${grMalai}g)`);
+        if (grOrez > 0)  grainsRo.push(`Orez brun / Ovăz (${grOrez}g)`);
+        if (grMalai > 0) grainsRo.push(`Mălai (${grMalai}g)`);
         if (grainsRo.length > 0) {
             pantryRo.push(`• 🟨 *Cereale* ➔ 1 pungă _(alege 1: ${grainsRo.join(' SAU ')})_${taguriDinamice([['B01', 'B1'], ['M38', 'Mn'], ['M44', 'Siliciu']])}`);
         }
@@ -2183,16 +2184,16 @@ document.getElementById('wa-shop-btn').onclick = function() {
             pantryRo.push(`• 🟨 *Mix Nuci & Semințe ⚠️* (Dovleac/Susan/In/Migdale) ➔ 1 pungă _(cântărești ${grSeminte}g)_${tagSeminte}`);
         }
         pantryRo.push(`• 🟨 *Fasole / Linte boabe* ➔ 1 pungă _(cântărești 80g)_${taguriDinamice([['P01', 'Proteine vegetale'], ['B11', 'Inozitol']])}`);
-        pantryRo.push(`• 🟨 *Sare iodată / roză* ➔ 1 pachet _(folosești 3g, doar în farfurie)_`);
+        pantryRo.push(`• 🟨 *Sare iodată (sau roză, dacă ai alte surse de iod)* ➔ 1 pachet _(folosești 3g, doar în farfurie)_`);
 
         shopMsg += `\n🌾 *2. BĂCĂNIE & SEMINȚE:*\n` + pantryRo.join('\n') + `\n`;
 
         // 🥶 3. LACTATE & OUĂ
         let dairyRo = [];
-        if (grIaurt > 0)    dairyRo.push(`*Iaurt/Kefir* (${grIaurt}g)`);
-        if (grLapte > 0)    dairyRo.push(`*Lapte* (${grLapte}ml)`);
-        if (grBranza > 0)   dairyRo.push(`*Brânză/Telemea* (${grBranza}g)`);
-        if (grSmantana > 0) dairyRo.push(`*Smântână* (${grSmantana}g)`);
+        if (grIaurt > 0)    dairyRo.push(`Iaurt/Kefir (${grIaurt}g)`);
+        if (grLapte > 0)    dairyRo.push(`Lapte (${grLapte}ml)`);
+        if (grBranza > 0)   dairyRo.push(`Brânză/Telemea (${grBranza}g)`);
+        if (grSmantana > 0) dairyRo.push(`Smântână (${grSmantana}g)`);
 
         shopMsg += `\n🥶 *3. LACTATE & OUĂ:*\n`;
         if (dairyRo.length > 0) {
@@ -2202,10 +2203,10 @@ document.getElementById('wa-shop-btn').onclick = function() {
 
         // 🥩 4. CARNE, PEȘTE & SUPĂ
         let meatRo = [];
-        if (grCurcan > 0) meatRo.push(`*Piept de Curcan* (${grCurcan}g)`);
-        if (grPui > 0)    meatRo.push(`*Pui* (${grPui}g)`);
-        if (grPorc > 0)   meatRo.push(`*Porc slab* (${grPorc}g)`);
-        if (grFicat > 0)  meatRo.push(`*Ficat (Porc/Vită/Pui) ⚠️* (${grFicat}g)`);
+        if (grCurcan > 0) meatRo.push(`Piept de Curcan (${grCurcan}g)`);
+        if (grPui > 0)    meatRo.push(`Pui (${grPui}g)`);
+        if (grPorc > 0)   meatRo.push(`Porc slab (${grPorc}g)`);
+        if (grFicat > 0)  meatRo.push(`Ficat (Porc/Vită/Pui) ⚠️ (${grFicat}g)`);
 
         if (meatRo.length > 0 || grPesteD3 > 0) {
             shopMsg += `\n🥩 *4. CARNE, PEȘTE & SUPĂ:*\n`;
@@ -2222,11 +2223,11 @@ document.getElementById('wa-shop-btn').onclick = function() {
         shopMsg += `\n💡 *REGULI RAPIDE DE ASIMILARE:*\n`;
         shopMsg += `• 🥚 *Oul:* Gălbenușul moale păstrează Colina (fostă B4) și fosfolipidele, iar albușul gătit susține mușchii.\n`;
         shopMsg += `• 🧄 *Usturoi / Broccoli:* Zdrobiți/tocați și lăsați 10 min. la aer înainte de consum pentru activarea compușilor cu sulf.\n`;
-        shopMsg += `• 🦴 *Articulații, tendoane & sport:* Supa de oase aduce colagen; apa cu zeamă de lămâie, puțină sare și miere hidratează rapid la efort.\n`;
+        shopMsg += `• 🦴 *Articulații, tendoane & sport:* Supa de oase aduce colagen și glicină; apa cu zeamă de lămâie, puțină sare și miere hidratează rapid la efort.\n`;
         if (grBroccoli > 0) {
-            shopMsg += `• 🥦 *Vitamina K1 & circulație:* Menține elasticitatea vaselor (la tratament cu anticoagulante păstrați un consum constant și moderat).\n`;
+            shopMsg += `• 🥦 *Vitamina K1 & K2:* K2 menține elasticitatea vaselor și duce calciul în oase, iar K1 susține coagularea (la tratament cu anticoagulante păstrați un consum constant și moderat).\n`;
         }
-        shopMsg += `• ⚠️ *Risc de stocare:* Alimentele marcate cu ⚠️ sunt concentrate în vitaminele A, D, E, K sau cele 8 minerale cu acumulare (Fe, Zn, Se, Cu, I, Mn, Ca, P) — respectați gramajul cântărit!\n`;
+        shopMsg += `• ⚠️ *Risc de stocare:* Alimentele marcate cu ⚠️ sunt concentrate în vitaminele A, D, E, K, B6 sau cele 8 minerale cu acumulare (Fe, Zn, Se, Cu, I, Mn, Ca, P) — respectați gramajul cântărit!\n`;
     }
 
     // ✅ REZUMAT ORIENTATIV AOH-FOD (RO & EN)
@@ -2245,7 +2246,7 @@ document.getElementById('wa-shop-btn').onclick = function() {
     }
 
     const garantieBlock = isEn
-        ? `\n✅ *AOH-FOD ORIENTATION SUMMARY:*\n• *Targets (Needed +):* ${plusCount} nutrients targeted by the food selection and weighed portions above.\n• *Surpluses (Needed -):* ${minusList.length > 0 ? minusList.join(', ') + ' — kept in mind to avoid unnecessary excess.' : 'None — all values within optimal range.'}`
+        ? `\n✅ *AOH-FOD GUIDE SUMMARY:*\n• *Targets (Need +):* ${plusCount} nutrients covered by the selections and guide amounts above.\n• *Surpluses (Need -):* ${minusList.length > 0 ? minusList.join(', ') + ' — kept in mind to avoid unnecessary excess.' : 'None — all values within optimal range.'}`
         : `\n✅ *REZUMAT ORIENTATIV AOH-FOD:*\n• *Repere (Necesar +):* ${plusCount} nutrienți vizați prin selecția și gramajele orientative de mai sus.\n• *Surplusuri (Necesar -):* ${minusList.length > 0 ? minusList.join(', ') + ' — avute în vedere pentru a evita excesele inutile.' : 'Niciunul — toate valorile sunt în limite optime.'}`;
 
     shopMsg += garantieBlock; 
