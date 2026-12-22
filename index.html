@@ -2260,102 +2260,138 @@ document.getElementById('wa-shop-btn').onclick = function() {
 }; 
 
 function construiesteHartaAport(isEn, g) {
-        if (typeof nutrients === 'undefined' || !lowMarkers) return '';
+    if (typeof nutrients === 'undefined' || !lowMarkers) return '';
 
-        // Fiecare intrare: [unitate, grupuriDeSurse]
-        // În interiorul unui grup, opțiunile se separă cu " / " (SAU);
-        // între grupuri diferite, aporturile se separă cu " + " (ȘI).
-        const carne = (c, p, po) => [
-            ['curcan', isEn ? 'Turkey' : 'Curcan', c],
-            ['pui', isEn ? 'Chicken' : 'Pui', p],
-            ['porc', isEn ? 'Lean pork' : 'Porc slab', po]
-        ];
-        const lactate = (ia, la, br) => [
-            ['iaurt', isEn ? 'Yogurt/Kefir' : 'Iaurt/Kefir', ia],
-            ['lapte', isEn ? 'Milk' : 'Lapte', la],
-            ['branza', isEn ? 'Cheese' : 'Brânză', br]
-        ];
-        const legumeCol = (ar, ro) => [
-            ['ardei', isEn ? 'Carrot/Bell pepper' : 'Morcov/Ardei', ar],
-            ['rosie', isEn ? 'Tomatoes' : 'Roșii', ro]
-        ];
+    const carne = (c, p, po) => [
+        ['curcan', isEn ? 'Turkey' : 'Curcan', c],
+        ['pui', isEn ? 'Chicken' : 'Pui', p],
+        ['porc', isEn ? 'Lean pork' : 'Porc slab', po]
+    ];
+    const lactate = (ia, la, br) => [
+        ['iaurt', isEn ? 'Yogurt/Kefir' : 'Iaurt/Kefir', ia],
+        ['lapte', isEn ? 'Milk' : 'Lapte', la],
+        ['branza', isEn ? 'Cheese' : 'Brânză', br]
+    ];
+    const legumeCol = (ar, ro) => [
+        ['ardei', isEn ? 'Carrot/Bell pepper' : 'Morcov/Ardei', ar],
+        ['rosie', isEn ? 'Tomatoes' : 'Roșii', ro]
+    ];
 
-        const hartaSurse = {
-            B01: ['mg', [[['orez', isEn ? 'Brown rice/Oats' : 'Orez brun/Ovăz', 0.004]], [['porc', isEn ? 'Lean pork' : 'Porc slab', 0.006]]]],
-            B02: ['mg', [[['ciuperci', isEn ? 'Mushrooms' : 'Ciuperci', 0.002]], lactate(0.0016, 0.0016, 0.003), [isEn ? 'Eggs (2 pcs) ~0.5 mg' : 'Ouă (2 buc.) ~0.5 mg']]],
-            B03: ['mg', [carne(0.08, 0.073, 0.055)]],
-            B10: ['mg', [carne(0.66, 0.66, 0.6), [isEn ? 'Eggs (2 pcs) ~250 mg' : 'Ouă (2 buc.) ~250 mg']]],
-            B05: ['mg', [[['cartofi', isEn ? 'Potatoes' : 'Cartofi', 0.003]]]],
-            B08: ['µg', [[['pesteD3', isEn ? 'Fatty fish' : 'Pește gras', 0.03]], lactate(0.005, 0.004, 0.01), [isEn ? 'Eggs (2 pcs) ~1.1 µg' : 'Ouă (2 buc.) ~1.1 µg']]],
-            B11: ['mg', [[['fructe', isEn ? 'Berries/Citrus' : 'Fructe/Citrice', 1.5]], [['seminte', isEn ? 'Nuts & seeds' : 'Nuci & semințe', 3.6]], [isEn ? 'Beans/Lentils (80g) ~200 mg' : 'Fasole/Linte (80g) ~200 mg']]],
-            Q01: ['mg', [[['pesteD3', isEn ? 'Fatty fish' : 'Pește gras', 0.04]]]],
-            Q02: ['mg', [[['porc', isEn ? 'Lean pork' : 'Porc slab', 0.3]], lactate(0.04, 0.04, 0)]],
-            V01: ['mg', [legumeCol(1.2, 0.14), [['broccoli', 'Broccoli', 0.85]], [isEn ? 'Lemon juice (15 ml) ~7 mg' : 'Suc lămâie (15 ml) ~7 mg']]],
-            V02: ['UI', [[['pesteD3', isEn ? 'Fatty fish' : 'Pește gras', 4.7]]]],
-            V03: ['µg', [legumeCol(8.5, 0.4)]],
-            V04: ['mg', [[['seminte', isEn ? 'Nuts & seeds' : 'Nuci & semințe', 0.25]]]],
-            M03: ['µg', [[['seminte', isEn ? 'Nuts & seeds' : 'Nuci & semințe', 0.7]], [['pesteD3', isEn ? 'Fatty fish' : 'Pește gras', 0.35]], [isEn ? 'Eggs (2 pcs) ~30 µg' : 'Ouă (2 buc.) ~30 µg']]],
-            M01: ['mg', [[['spanac', isEn ? 'Spinach' : 'Spanac', 0.036]], [isEn ? 'Beans/Lentils (80g) ~2.7 mg' : 'Fasole/Linte (80g) ~2.7 mg']]],
-            M02: ['mg', [[['seminte', isEn ? 'Nuts & seeds' : 'Nuci & semințe', 0.08]], carne(0.016, 0.01, 0.02)]],
-            A01: ['U',  [[['fructe', isEn ? 'Berries/Citrus' : 'Fructe/Citrice', 45]]]],
-            M38: ['mg', [[['orez', isEn ? 'Brown rice/Oats' : 'Orez brun/Ovăz', 0.026]], [['spanac', isEn ? 'Spinach' : 'Spanac', 0.009]]]],
-            A02: ['µg', [[['broccoli', 'Broccoli', 0.83]], [['spanac', isEn ? 'Spinach' : 'Spanac', 1.0]]]],
-            A03: ['mg', [[['fructe', isEn ? 'Berries/Citrus' : 'Fructe/Citrice', 6.0]]]],
-            A04: ['mg', [carne(7.5, 7.5, 6.5), lactate(0, 0, 15), [isEn ? 'Eggs (2 pcs) ~500 mg' : 'Ouă (2 buc.) ~500 mg']]],
-            V07: ['mg', [legumeCol(0.015, 0.03), [['spanac', isEn ? 'Spinach' : 'Spanac', 0.11]]]],
-            A05: ['mg', [carne(2.6, 2.6, 2.2), [['seminte', isEn ? 'Nuts & seeds' : 'Nuci & semințe', 4.5]], [isEn ? 'Eggs (2 pcs) ~290 mg' : 'Ouă (2 buc.) ~290 mg']]],
-            P01: ['g',  [carne(0.29, 0.27, 0.26), [isEn ? 'Beans/Lentils (80g) ~18 g' : 'Fasole/Linte (80g) ~18 g']]],
-            M44: ['mg', [[['orez', isEn ? 'Brown rice/Oats' : 'Orez brun/Ovăz', 0.24]], [isEn ? 'Seasonal fruit (150g) ~5 mg' : 'Fructe sezon (150g) ~5 mg']]],
-            M43: ['mg', [lactate(1.2, 1.2, 7.5)]],
-            M42: ['mg', [[['seminte', isEn ? 'Nuts & seeds' : 'Nuci & semințe', 0.017]]]],
-            O03: ['mg', [[['seminte', isEn ? 'Nuts & seeds' : 'Nuci & semințe', 3.0]]]],
-            O04: ['mg', [[['seminte', isEn ? 'Nuts & seeds' : 'Nuci & semințe', 8.3]], [isEn ? 'Eggs (2 pcs) ~1300 mg' : 'Ouă (2 buc.) ~1300 mg']]],
-            D02: ['mg', [[['broccoli', 'Broccoli', 0.15]], [['ceapaVerde', isEn ? 'Green onion' : 'Ceapă verde', 0.1]], [isEn ? 'Garlic (2 cloves) ~10 mg' : 'Usturoi (2 căței) ~10 mg']]],
-            E04: ['mg', [[['curcan', isEn ? 'Turkey' : 'Curcan', 3.0]], [['pesteD3', isEn ? 'Fatty fish' : 'Pește gras', 1.3]]]],
-            E05: ['g',  [[['porc', isEn ? 'Lean pork' : 'Porc slab', 0.005]]]]
-        };
+    const hartaSurse = {
+        // 1. HIDRATARE
+        H01: ['%', [[isEn ? 'Total fluids (~2.5 L: water + broth + dairy) + lemon juice (15 ml)' : 'Lichide totale (~2,5 L: apă + supă + lactate) + suc lămâie (15 ml)']]],
 
-        const linii = [];
-        nutrients.forEach((n, idx) => {
-            const m = lowMarkers[n.id];
-            if (!m || !(m.delta > 0)) return;
-            const cfg = hartaSurse[n.id];
-            if (!cfg) return;
+        // 2. ENERGIE, METABOLISM & GLUCIDE (2-14)
+        B01: ['mg', [[['orez', isEn ? 'Brown rice/Oats' : 'Orez brun/Ovăz', 0.004]], [['porc', isEn ? 'Lean pork' : 'Porc slab', 0.006]]]],
+        B02: ['mg', [[['ciuperci', isEn ? 'Mushrooms' : 'Ciuperci', 0.002]], lactate(0.0016, 0.0016, 0.003), [isEn ? 'Eggs (2 pcs) ~0.5 mg' : 'Ouă (2 buc.) ~0.5 mg']]],
+        B03: ['mg', [carne(0.08, 0.073, 0.055)]],
+        B10: ['mg', [carne(0.66, 0.66, 0.6), [isEn ? 'Eggs (2 pcs) ~250 mg' : 'Ouă (2 buc.) ~250 mg']]],
+        B04: ['mg', [[['ciuperci', isEn ? 'Mushrooms' : 'Ciuperci', 0.015]], carne(0.009, 0.01, 0.007), [isEn ? 'Eggs (2 pcs) ~1.5 mg' : 'Ouă (2 buc.) ~1.5 mg']]],
+        B05: ['mg', [[['cartofi', isEn ? 'Potatoes' : 'Cartofi', 0.003]]]],
+        B06: ['µg', [[['seminte', isEn ? 'Nuts & seeds' : 'Nuci & semințe', 0.25]], [isEn ? 'Eggs (2 pcs) ~20 µg' : 'Ouă (2 buc.) ~20 µg']]],
+        B11: ['mg', [[['fructe', isEn ? 'Berries/Citrus' : 'Fructe/Citrice', 1.5]], [['seminte', isEn ? 'Nuts & seeds' : 'Nuci & semințe', 3.6]], [isEn ? 'Beans/Lentils (80g) ~200 mg' : 'Fasole/Linte (80g) ~200 mg']]],
+        B07: ['µg', [[['spanac', isEn ? 'Spinach' : 'Spanac', 1.9]], [['broccoli', 'Broccoli', 0.63]], [isEn ? 'Beans/Lentils (80g) ~240 µg' : 'Fasole/Linte (80g) ~240 µg']]],
+        B08: ['µg', [[['pesteD3', isEn ? 'Fatty fish' : 'Pește gras', 0.03]], lactate(0.005, 0.004, 0.01), [isEn ? 'Eggs (2 pcs) ~1.1 µg' : 'Ouă (2 buc.) ~1.1 µg']]],
+        Q01: ['mg', [[['pesteD3', isEn ? 'Fatty fish' : 'Pește gras', 0.04]]]],
+        M05: ['µg', [[['broccoli', 'Broccoli', 0.11]], [['ceapaUscata', isEn ? 'Yellow onion' : 'Ceapă uscată', 0.05]], [isEn ? 'Seasonal fruit (150g) ~4 µg' : 'Fructe sezon (150g) ~4 µg']]],
+        Q02: ['mg', [[['porc', isEn ? 'Lean pork' : 'Porc slab', 0.3]], lactate(0.04, 0.04, 0)]],
 
-            const [unit, grupuri] = cfg;
-            const tinta = +m.delta.toFixed(1);
-            const cleanName = (isEn ? n.en : n.ro).replace(/^[^\w\u00C0-\u017F]+\s*/, '');
-            const parti = [];
+        // 3. IMUNITATE, ANTIOXIDANȚI & VEDERE (15-30)
+        V01: ['mg', [legumeCol(1.2, 0.14), [['broccoli', 'Broccoli', 0.85]], [isEn ? 'Lemon juice (15 ml) ~7 mg' : 'Suc lămâie (15 ml) ~7 mg']]],
+        V02: [isEn ? 'IU' : 'UI', [[['pesteD3', isEn ? 'Fatty fish' : 'Pește gras', 4.7]]]],
+        V03: ['µg', [legumeCol(8.5, 0.4)]],
+        V04: ['mg', [[['seminte', isEn ? 'Nuts & seeds' : 'Nuci & semințe', 0.25]]]],
+        M03: ['µg', [[['seminte', isEn ? 'Nuts & seeds' : 'Nuci & semințe', 0.7]], [['pesteD3', isEn ? 'Fatty fish' : 'Pește gras', 0.35]], [isEn ? 'Eggs (2 pcs) ~30 µg' : 'Ouă (2 buc.) ~30 µg']]],
+        M06: ['mg', [[['seminte', isEn ? 'Nuts & seeds' : 'Nuci & semințe', 0.012]], [['ciuperci', isEn ? 'Mushrooms' : 'Ciuperci', 0.005]]]],
+        M01: ['mg', [[['spanac', isEn ? 'Spinach' : 'Spanac', 0.036]], [isEn ? 'Beans/Lentils (80g) ~2.7 mg' : 'Fasole/Linte (80g) ~2.7 mg']]],
+        M02: ['mg', [[['seminte', isEn ? 'Nuts & seeds' : 'Nuci & semințe', 0.08]], carne(0.016, 0.01, 0.02)]],
+        M04: ['µg', [[isEn ? 'Iodized salt (3g) ~90 µg' : 'Sare iodată (3g) ~90 µg'], [['pesteD3', isEn ? 'Fatty fish' : 'Pește gras', 0.3]]]],
+        A01: ['U',  [[['fructe', isEn ? 'Berries/Citrus' : 'Fructe/Citrice', 45]]]],
+        M38: ['mg', [[['orez', isEn ? 'Brown rice/Oats' : 'Orez brun/Ovăz', 0.026]], [['spanac', isEn ? 'Spinach' : 'Spanac', 0.009]]]],
+        A02: ['µg', [[['broccoli', 'Broccoli', 0.83]], [['spanac', isEn ? 'Spinach' : 'Spanac', 1.0]]]],
+        A03: ['mg', [[['fructe', isEn ? 'Berries/Citrus' : 'Fructe/Citrice', 6.0]]]],
+        A04: ['mg', [carne(7.5, 7.5, 6.5), lactate(0, 0, 15), [isEn ? 'Eggs (2 pcs) ~500 mg' : 'Ouă (2 buc.) ~500 mg']]],
+        V07: ['mg', [legumeCol(0.015, 0.03), [['spanac', isEn ? 'Spinach' : 'Spanac', 0.11]]]],
+        A05: ['mg', [carne(2.6, 2.6, 2.2), [['seminte', isEn ? 'Nuts & seeds' : 'Nuci & semințe', 4.5]], [isEn ? 'Eggs (2 pcs) ~290 mg' : 'Ouă (2 buc.) ~290 mg']]],
 
-            grupuri.forEach((grup) => {
-                if (typeof grup[0] === 'string') {
-                    parti.push(grup[0]);
-                    return;
-                }
-                const alternative = [];
-                grup.forEach(([cheie, eticheta, perGram]) => {
-                    const gr = g[cheie] || 0;
-                    if (gr > 0 && perGram > 0) {
-                        const aport = +(gr * perGram).toFixed(unit === 'g' ? 1 : 0);
-                     alternative.push(`${eticheta} (${gr}${cheie === 'lapte' ? 'ml' : 'g'}) ~${aport} ${unit}`);
-                    }
-                });
-                if (alternative.length > 0) {
-                    parti.push(alternative.join(' / '));
+        // 4. REFACERE STRUCTURALĂ, OASE, ARTICULAȚII, LIPIDE & INFLAMAȚIE (31-45)
+        P01: ['g',  [carne(0.29, 0.27, 0.26), [isEn ? 'Beans/Lentils (80g) ~18 g' : 'Fasole/Linte (80g) ~18 g']]],
+        P02: ['g',  [carne(0.023, 0.02, 0.02), [isEn ? 'Eggs (2 pcs) ~1.1 g' : 'Ouă (2 buc.) ~1.1 g']]],
+        P03: ['g',  [carne(0.035, 0.032, 0.03), [isEn ? 'Eggs (2 pcs) ~1.6 g' : 'Ouă (2 buc.) ~1.6 g']]],
+        K01: ['g',  [[isEn ? 'Soup bones (500g) ~8 g' : 'Oase supă (500g) ~8 g']]],
+        P04: ['g',  [[isEn ? 'Soup bones (500g) ~3 g' : 'Oase supă (500g) ~3 g'], [['seminte', isEn ? 'Nuts & seeds' : 'Nuci & semințe', 0.017]]]],
+        M44: ['mg', [[['orez', isEn ? 'Brown rice/Oats' : 'Orez brun/Ovăz', 0.24]], [isEn ? 'Seasonal fruit (150g) ~5 mg' : 'Fructe sezon (150g) ~5 mg']]],
+        M43: ['mg', [lactate(1.2, 1.2, 7.5)]],
+        V06: ['µg', [lactate(0.05, 0.01, 0.5), [isEn ? 'Eggs (2 pcs) ~30 µg' : 'Ouă (2 buc.) ~30 µg']]],
+        V05: ['µg', [[['broccoli', 'Broccoli', 1.0]], [['spanac', isEn ? 'Spinach' : 'Spanac', 4.8]]]],
+        O01: ['mg', [[['pesteD3', isEn ? 'Fatty fish' : 'Pește gras', 12.0]], [['seminte', isEn ? 'Nuts & seeds' : 'Nuci & semințe', 50.0]]]],
+        O02: ['mg', [[['seminte', isEn ? 'Nuts & seeds' : 'Nuci & semințe', 200.0]]]],
+        M37: ['mg', [carne(2.1, 2.0, 2.0), [['seminte', isEn ? 'Nuts & seeds' : 'Nuci & semințe', 11.0]], [isEn ? 'Eggs (2 pcs) ~200 mg' : 'Ouă (2 buc.) ~200 mg']]],
+        M42: ['mg', [[['seminte', isEn ? 'Nuts & seeds' : 'Nuci & semințe', 0.017]]]],
+        O03: ['mg', [[['seminte', isEn ? 'Nuts & seeds' : 'Nuci & semințe', 3.0]]]],
+        O04: ['mg', [[['seminte', isEn ? 'Nuts & seeds' : 'Nuci & semințe', 8.3]], [isEn ? 'Eggs (2 pcs) ~1300 mg' : 'Ouă (2 buc.) ~1300 mg']]],
+
+        // 5. DIGESTIE, ABSORBȚIE & BIO-ASIMILARE (46-50)
+        D01: ['U',   [[isEn ? 'Lemon juice (15 ml)' : 'Suc lămâie (15 ml)'], [['fructe', isEn ? 'Berries/Citrus' : 'Fructe/Citrice', 2.0]]]],
+        F02: [isEn ? 'B CFU' : 'mld', [[['iaurt', isEn ? 'Yogurt/Kefir' : 'Iaurt/Kefir', 0.1]]]],
+        F01: ['g',   [[['orez', isEn ? 'Brown rice/Oats' : 'Orez brun/Ovăz', 0.08]], [isEn ? 'Beans/Lentils (80g) ~12 g' : 'Fasole/Linte (80g) ~12 g']]],
+        M39: ['µg',  [[['orez', isEn ? 'Brown rice/Oats' : 'Orez brun/Ovăz', 0.4]], [isEn ? 'Beans/Lentils (80g) ~60 µg' : 'Fasole/Linte (80g) ~60 µg']]],
+        D02: ['mg',  [[['broccoli', 'Broccoli', 0.15]], [['ceapaVerde', isEn ? 'Green onion' : 'Ceapă verde', 0.1]], [isEn ? 'Garlic (2 cloves) ~10 mg' : 'Usturoi (2 căței) ~10 mg']]],
+
+        // 6. ELECTROLIȚI & PERFORMANȚĂ DINAMICĂ (51-55)
+        E02: ['mg', [[['seminte', isEn ? 'Nuts & seeds' : 'Nuci & semințe', 4.5]], [['orez', isEn ? 'Brown rice/Oats' : 'Orez brun/Ovăz', 1.4]], [['spanac', isEn ? 'Spinach' : 'Spanac', 0.8]]]],
+        E01: ['mg', [[['cartofi', isEn ? 'Potatoes' : 'Cartofi', 4.2]], legumeCol(2.1, 2.4), [isEn ? 'Beans/Lentils (80g) ~350 mg' : 'Fasole/Linte (80g) ~350 mg']]],
+        E03: ['mg', [[isEn ? 'Iodized salt (3g) ~1150 mg' : 'Sare iodată (3g) ~1150 mg']]],
+        E04: ['mg', [[['curcan', isEn ? 'Turkey' : 'Curcan', 3.0]], [['pesteD3', isEn ? 'Fatty fish' : 'Pește gras', 1.3]]]],
+        E05: ['g',  [[['porc', isEn ? 'Lean pork' : 'Porc slab', 0.005]]]]
+    };
+
+    const linii = [];
+    nutrients.forEach((n, idx) => {
+        const m = lowMarkers[n.id];
+        if (!m) return;
+        const rawDelta = m.delta !== undefined ? m.delta : (m.opt - m.scan);
+        const tinta = +Number(rawDelta).toFixed(1);
+        if (!(tinta > 0)) return;
+
+        const cfg = hartaSurse[n.id];
+        if (!cfg) return;
+
+        const [unit, grupuri] = cfg;
+        const cleanName = (isEn ? n.en : n.ro).replace(/^[^\w\u00C0-\u017F]+\s*/, '');
+        const parti = [];
+
+        grupuri.forEach((grup) => {
+            if (typeof grup[0] === 'string') {
+                parti.push(grup[0]);
+                return;
+            }
+            const alternative = [];
+            grup.forEach(([cheie, eticheta, perGram]) => {
+                const gr = (g && g[cheie]) || 0;
+                if (gr > 0 && perGram > 0) {
+                    const rawAport = gr * perGram;
+                    const zecimale = rawAport < 1 ? 2 : (unit === 'g' || unit === 'mld' || unit === 'B CFU' ? 1 : 0);
+                    const aport = +rawAport.toFixed(zecimale);
+                    alternative.push(`${eticheta} (${gr}${cheie === 'lapte' ? 'ml' : 'g'}) ~${aport} ${unit}`);
                 }
             });
-
-            if (parti.length > 0) {
-                linii.push(`• *#${idx + 1} ${cleanName}* (+${tinta} ${unit}) ➔ ${parti.join(' + ')}`);
+            if (alternative.length > 0) {
+                parti.push(alternative.join(' / '));
             }
         });
 
-        if (linii.length === 0) return '';
-        const titlu = isEn
-            ? `\n\n📊 *ESTIMATED CONTRIBUTION (TABLE ORDER #1–#55, "/" = pick 1):*\n`
-            : `\n\n📊 *APORT ESTIMAT (ORDINEA DIN TABEL #1–#55, „/” = alegi 1):*\n`;
-        return titlu + linii.join('\n');
-    }	
+        if (parti.length > 0) {
+            linii.push(`• *#${idx + 1} ${cleanName}* (+${tinta} ${unit}) ➔ ${parti.join(' + ')}`);
+        }
+    });
+
+    if (linii.length === 0) return '';
+    const titlu = isEn
+        ? `\n\n📊 *ESTIMATED CONTRIBUTION (TABLE ORDER #1–#55, "/" = pick 1):*\n`
+        : `\n\n📊 *APORT ESTIMAT (ORDINEA DIN TABEL #1–#55, „/” = alegi 1):*\n`;
+    return titlu + linii.join('\n');
+}
 // ==========================================
 // 2. BUTONUL PENTRU LISTA DE GĂTIT & REȚETĂ
 // ==========================================
@@ -2602,6 +2638,8 @@ document.getElementById('wa-cook-btn').onclick = function() {
     cookMsg += isEn
         ? `\n\n✅ *AOH-FOD ORIENTATION SUMMARY:*\n• *Targets (Needed +):* ${plusCountCook} nutrients targeted by the food selection and weighed portions above.\n• *Surpluses (Needed -):* ${minusListCook.length > 0 ? minusListCook.join(', ') + ' — kept in mind to avoid unnecessary excess.' : 'None — all values within optimal range.'}`
         : `\n\n✅ *REZUMAT ORIENTATIV AOH-FOD:*\n• *Repere (Necesar +):* ${plusCountCook} nutrienți vizați prin selecția și gramajele orientative de mai sus.\n• *Surplusuri (Necesar -):* ${minusListCook.length > 0 ? minusListCook.join(', ') + ' — avute în vedere pentru a evita excesele inutile.' : 'Niciunul — toate valorile sunt în limite optime.'}`;
+
+	cookMsg += construiesteHartaAport(isEn, g);
 	
     window.open("whatsapp://send?text=" + encodeURIComponent(cookMsg), '_self');
     
