@@ -2238,7 +2238,9 @@ document.getElementById('wa-shop-btn').onclick = function() {
             const m = lowMarkers[n.id];
             if (m) {
                 const diff = +(m.opt - m.scan).toFixed(1);
-                const cleanName = (isEn ? n.en : n.ro).replace(/^[^\w\u00C0-\u017F]+\s*/, '');
+                const cleanName = (isEn ? n.en : n.ro)
+            .replace(/^[^\w\u00C0-\u017F]+\s*/, '')
+            .replace(/\s*\([^)]*\)/g, '');
                 if (diff > 0) plusCount++;
                 else if (diff < 0) minusList.push(cleanName);
             }
