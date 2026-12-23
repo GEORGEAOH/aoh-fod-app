@@ -2070,7 +2070,7 @@ document.getElementById('wa-shop-btn').onclick = function() {
         if (onionEn.length > 0) vegLinesEn.push(`• 🟩 *Aromatics${tagSulf}* ➔ 1 bunch/bulb _(${onionEn.join(' OR ')} OR Garlic 2 cloves)_`);
 
         vegLinesEn.push(`• 🟩 *Seasonal fruit${tagFructeSez}* ➔ 2–3 pcs _(Apples/Bananas 150g OR Plums/Quince 100g OR Grapes 120g)_`);
-        if (grFructe > 0) vegLinesEn.push(`• 🟩 *Antioxidants${tagAntiox}* ➔ 1 pack _(Berries/Citrus ${grFructe}g OR Pomegranate/Kiwi 150g)_`);
+        if (grFructe > 0) vegLinesEn.push(`• 🟩 *Antioxidants [Antiox, Polyphenols, Inositol]* ➔ 1 pack _(Berries/Citrus ${grFructe}g OR Pomegranate/Kiwi 150g OR Watermelon 350g)_`);
         vegLinesEn.push(`• 🟩 *Lemons${tagVitC}* ➔ 1 pc _(we need 15 ml juice — 1 tbsp)_`);
 
         shopMsg += `\n🍏 *1. PRODUCE:*\n` + vegLinesEn.join('\n') + `\n`;
@@ -2125,7 +2125,7 @@ document.getElementById('wa-shop-btn').onclick = function() {
         if (grBroccoli > 0) {
             shopMsg += `• 🥦 *Vitamin K1 & K2:* K2 keeps blood vessels elastic and directs calcium into bones, while K1 supports clotting (if taking blood thinners, keep intake steady and moderate).\n`;
         }
-        shopMsg += `• ⚠️ *Storage risk:* Foods marked with ⚠️ are concentrated in vitamins A, D, E, K, B6 or the 8 accumulating minerals (Fe, Zn, Se, Cu, I, Mn, Ca, P) — stick to the weighed amounts!\n`;
+        shopMsg += `• ⚠️ *Storage risk:* Foods marked with ⚠️ are concentrated in vitamins A, D, E, K, or the 8 accumulating minerals (Fe, Zn, Se, Cu, I, Mn, Ca, P) — stick to the weighed amounts!\n`;
  
 	} else {
         shopMsg = `🛒 *AOH-FOD | LISTĂ DE CUMPĂRĂTURI OPTIMIZATĂ*\n`;
@@ -2165,8 +2165,7 @@ document.getElementById('wa-shop-btn').onclick = function() {
         }
 
         vegLinesRo.push(`• 🟩 *Fructe de sezon${tagFructeSez}* ➔ 2–3 buc. _(Mere/Banane 150g SAU Prune/Gutui 100g SAU Struguri 120g)_`);
-        if (grFructe > 0) {
-            vegLinesRo.push(`• 🟩 *Antioxidanți${tagAntiox}* ➔ 1 caserolă _(Fructe de pădure/Citrice ${grFructe}g SAU Rodie/Kiwi 150g)_`);
+        if (grFructe > 0) vegLinesRo.push(`• 🟩 *Antioxidanți [Antiox, Polifenoli, Inozitol]* ➔ 1 caserolă _(Fructe de pădure/Citrice ${grFructe}g SAU Rodie/Kiwi 150g SAU Pepene roșu 350g)_`);
         }
         vegLinesRo.push(`• 🟩 *Lămâi${tagVitC}* ➔ 1 buc. _(avem nevoie de 15 ml suc — 1 lingură)_`);
 
@@ -2227,7 +2226,7 @@ document.getElementById('wa-shop-btn').onclick = function() {
         if (grBroccoli > 0) {
             shopMsg += `• 🥦 *Vitamina K1 & K2:* K2 menține elasticitatea vaselor și duce calciul în oase, iar K1 susține coagularea (la tratament cu anticoagulante păstrați un consum constant și moderat).\n`;
         }
-        shopMsg += `• ⚠️ *Risc de stocare:* Alimentele marcate cu ⚠️ sunt concentrate în vitaminele A, D, E, K, B6 sau cele 8 minerale cu acumulare (Fe, Zn, Se, Cu, I, Mn, Ca, P) — respectați gramajul cântărit!\n`;
+        shopMsg += `• ⚠️ *Risc de stocare:* Alimentele marcate cu ⚠️ sunt concentrate în vitaminele A, D, E, K, sau cele 8 minerale cu acumulare (Fe, Zn, Se, Cu, I, Mn, Ca, P) — respectați gramajul cântărit!\n`;
     }
 
     // ✅ REZUMAT ORIENTATIV AOH-FOD (RO & EN)
@@ -2248,8 +2247,8 @@ document.getElementById('wa-shop-btn').onclick = function() {
     }
 
     const garantieBlock = isEn
-        ? `\n✅ *AOH-FOD GUIDE SUMMARY:*\n• *Targets (Need +):* ${plusCount} nutrients covered by the selections and guide amounts above.\n• *Surpluses (Need -):* ${minusList.length > 0 ? minusList.join(', ') + ' — kept in mind to avoid unnecessary excess.' : 'None — all values within optimal range.'}`
-        : `\n✅ *REZUMAT ORIENTATIV AOH-FOD:*\n• *Repere (Necesar +):* ${plusCount} nutrienți vizați prin selecția și gramajele orientative de mai sus.\n• *Surplusuri (Necesar -):* ${minusList.length > 0 ? minusList.join(', ') + ' — avute în vedere pentru a evita excesele inutile.' : 'Niciunul — toate valorile sunt în limite optime.'}`;
+        ? `\n✅ *AOH-FOD GUIDE SUMMARY:*\n• *Targets (REQUIRED Δ „+”):* ${plusCount} nutrients targeted by the selections and guide amounts above.\n• *Surpluses (Need -):* ${minusList.length > 0 ? minusList.join(', ') + ' — kept in mind to avoid unnecessary excess.' : 'None — all values within optimal range.'}`
+        : `\n✅ *REZUMAT ORIENTATIV AOH-FOD:*\n• *Repere (NECESAR Δ „+”):* ${plusCount} nutrienți vizați prin selecția și gramajele orientative de mai sus.\n• *Surplusuri (Necesar -):* ${minusList.length > 0 ? minusList.join(', ') + ' — avute în vedere pentru a evita excesele inutile.' : 'Niciunul — toate valorile sunt în limite optime.'}`;
 
     shopMsg += garantieBlock; 
 
@@ -2639,8 +2638,8 @@ document.getElementById('wa-cook-btn').onclick = function() {
     }
 
     cookMsg += isEn
-        ? `\n\n✅ *AOH-FOD ORIENTATION SUMMARY:*\n• *Targets (Needed +):* ${plusCountCook} nutrients targeted by the food selection and weighed portions above.\n• *Surpluses (Needed -):* ${minusListCook.length > 0 ? minusListCook.join(', ') + ' — kept in mind to avoid unnecessary excess.' : 'None — all values within optimal range.'}`
-        : `\n\n✅ *REZUMAT ORIENTATIV AOH-FOD:*\n• *Repere (Necesar +):* ${plusCountCook} nutrienți vizați prin selecția și gramajele orientative de mai sus.\n• *Surplusuri (Necesar -):* ${minusListCook.length > 0 ? minusListCook.join(', ') + ' — avute în vedere pentru a evita excesele inutile.' : 'Niciunul — toate valorile sunt în limite optime.'}`;
+        ? `\n\n✅ *AOH-FOD ORIENTATION SUMMARY:*\n• *Targets (REQUIRED Δ „+”):* ${plusCountCook} nutrients targeted by the food selection and weighed portions above.\n• *Surpluses (Needed -):* ${minusListCook.length > 0 ? minusListCook.join(', ') + ' — kept in mind to avoid unnecessary excess.' : 'None — all values within optimal range.'}`
+        : `\n\n✅ *REZUMAT ORIENTATIV AOH-FOD:*\n• *Repere (NECESAR Δ „+”):* ${plusCountCook} nutrienți vizați prin selecția și gramajele orientative de mai sus.\n• *Surplusuri (Necesar -):* ${minusListCook.length > 0 ? minusListCook.join(', ') + ' — avute în vedere pentru a evita excesele inutile.' : 'Niciunul — toate valorile sunt în limite optime.'}`;
 
 	cookMsg += construiesteHartaAport(isEn, g);
 	
