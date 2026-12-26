@@ -1320,6 +1320,97 @@ function goBackToCategory() {
     }
 }
 
+const LAB_MARKER_IDS = ['V02', 'B08', 'B07', 'B01', 'B05', 'V03', 'V04', 'M01', 'M02', 'M03', 'M06', 'E02', 'M43', 'M37', 'E01', 'E03'];
+let labSelections = {}; // { [id]: 'low' | 'norm' | 'high' }
+
+function isLabEn() {
+    const bEn = document.getElementById('b-en');
+    return (bEn && bEn.classList.contains('active')) || (typeof curLang !== 'undefined' && curLang === 'en');
+}
+
+function openLabModal() {
+    const modal = document.getElementById('lab-modal');
+    const titleEl = document.getElementById('lab-title');
+    const bodyEl = document.getElementById('lab-body');
+    const resetBtn = document.getElementById('lab-reset-btn');
+    const applyBtn = document.getElementById('lab-apply-btn');
+    if (!modal || !bodyEl || typeof nutrients === 'undefined') return;
+
+    const en = isLabEn();
+    titleEl.textContent = en ? '🧪 LAB BLOOD PANEL (ORIENTATIVE)' : '🧪 ANALIZE LABORATOR (ORIENTATIV)';
+    resetBtn.textContent = en ? '↺ Reset' : '↺ Resetează';
+    applyBtn.textContent = en ? '✅ Apply to table' : '✅ Aplică în tabel';
+
+    let html = en
+        ? `<div style="margin-bottom:10px; color:#b8e6b8;">Select only the markers listed on your lab report compared with the lab reference range (unmarked rows keep the scan estimate). <i>Informational meal-planning aid only — discuss lab results with your doctor.</i></div>`
+        : `<div style="margin-bottom:10px; color:#b8e6b8;">Bifează doar markerii de pe buletinul tău față de intervalul laboratorului (rândurile nebifate păstrează estimarea scanării). <i>Ajustare strict orientativă pentru mese — interpretează analizele împreună cu medicul.</i></div>`;
+
+    LAB_MARKER_IDS.forEach(id => {
+        const n = nutrients.find(x => x.id === id);
+        if (!n) return;
+        const st = labSelections[id] || '';
+        const name = (en ? n.en : n.ro).replace(/^[^\w\u00C0-\u017F]+\s*/, '');
+        const btnStyle = (active, color) =>
+            `padding:4px 7px; border-radius:5px; font-size:11px; font-weight:bold; cursor:pointer; border:1px solid ${active ? color : '#333'}; background:${active ? color : '#111'}; color:${active ? '#000' : '#ccc'};`;
+
+        html += `<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding:7px 0; border-bottom:1px solid #162916;">
+            <span style="flex:1; color:#e6ffe6;">${name}</span>
+            <div style="display:flex; gap:4px; flex-shrink:0;">
+                <button type="button" onclick="setLabStatus('${id}','')" style="${btnStyle(st === '', '#888')}">—</button>
+                <button type="button" onclick="setLabStatus('${id}','low')" style="${btnStyle(st === 'low', '#ff5c5c')}">${en ? '↓ Low' : '↓ Scăzut'}</button>
+                <button type="button" onclick="setLabStatus('${id}','norm')" style="${btnStyle(st === 'norm', '#00ff00')}">${en ? '= Norm' : '= Normal'}</button>
+                <button type="button" onclick="setLabStatus('${id}','high')" style="${btnStyle(st === 'high', '#3399ff')}">${en ? '↑ High' : '↑ Crescut'}</button>
+            </div>
+        </div>`;
+    });
+
+    bodyEl.innerHTML = html;
+    modal.style.display = 'flex';
+}
+
+function setLabStatus(id, status) {
+    if (!status) delete labSelections[id];
+    else labSelections[id] = status;
+    openLabModal();
+}
+
+function resetLabSelections() {
+    labSelections = {};
+    openLabModal();
+}
+
+function applyLabResults() {
+    if (typeof lowMarkers === 'undefined' || !lowMarkers) {
+        if (typeof startScan === 'function') startScan();
+    }
+    const activeIds = Object.keys(labSelections);
+    if (typeof lowMarkers !== 'undefined' && lowMarkers) {
+        activeIds.forEach(id => {
+            const m = lowMarkers[id];
+            if (!m) return;
+            const st = labSelections[id];
+            if (st === 'low') {
+                m.scan = +(m.opt * 0.55).toFixed(1);
+                m.delta = +(m.opt - m.scan).toFixed(1);
+            } else if (st === 'norm') {
+                m.scan = m.opt;
+                m.delta = 0;
+            } else if (st === 'high') {
+                m.scan = +(m.opt * 1.15).toFixed(1);
+                m.delta = +(m.opt - m.scan).toFixed(1);
+            }
+        });
+    }
+
+    const labBtn = document.getElementById('btnCuAnalize');
+    if (labBtn) {
+        labBtn.style.borderColor = activeIds.length > 0 ? 'var(--green)' : '#333';
+    }
+    const tw = document.getElementById('t-wrap');
+    if (tw) tw.style.display = 'block';
+    document.getElementById('lab-modal').style.display = 'none';
+}	
+	
 function openMasterGuide(tabKey, keepScroll) {
     const modal = document.getElementById('guide-modal');
     const bodyEl = document.getElementById('gm-body');
