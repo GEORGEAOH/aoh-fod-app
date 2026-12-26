@@ -2733,6 +2733,21 @@ function selecteazaMod(mod) {
         <!-- Conținutul derulabil -->
         <div id="gm-body" style="padding:14px; overflow-y:auto; color:#e6ffe6; font-size:13px; line-height:1.55; text-align:left;"></div>
     </div>
+</div>
+
+<!-- FEREASTRĂ POP-UP ANALIZE LABORATOR (AOH-FOD) -->
+<div id="lab-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:10001; justify-content:center; align-items:center; padding:10px; box-sizing:border-box;">
+    <div style="background:#0a140a; border:1px solid #00ff00; border-radius:12px; max-width:520px; width:100%; max-height:88vh; display:flex; flex-direction:column; box-shadow:0 0 25px rgba(0,255,0,0.3);">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px; border-bottom:1px solid #1a331a; background:rgba(0,255,0,0.08); border-radius:12px 12px 0 0;">
+            <span id="lab-title" style="color:#00ff00; font-weight:bold; font-size:14px;">🧪 ANALIZE LABORATOR</span>
+            <button onclick="document.getElementById('lab-modal').style.display='none'" style="background:transparent; border:1px solid #ff4d4d; color:#ff4d4d; border-radius:6px; padding:3px 10px; font-weight:bold; cursor:pointer; font-size:14px;">✕</button>
+        </div>
+        <div id="lab-body" style="padding:12px; overflow-y:auto; color:#e6ffe6; font-size:12.5px; line-height:1.45; text-align:left;"></div>
+        <div style="display:flex; gap:8px; padding:10px 12px; border-top:1px solid #1a331a; background:#050a05; border-radius:0 0 12px 12px;">
+            <button id="lab-reset-btn" onclick="resetLabSelections()" style="flex:1; padding:9px; border-radius:7px; border:1px solid #666; background:#111; color:#ccc; font-weight:bold; font-size:12px; cursor:pointer;">↺ Resetează</button>
+            <button id="lab-apply-btn" onclick="applyLabResults()" style="flex:2; padding:9px; border-radius:7px; border:none; background:#00ff00; color:#000; font-weight:bold; font-size:12.5px; cursor:pointer;">✅ Aplică în tabel</button>
+        </div>
+    </div>
 </div>	
 </body>
 </html>
