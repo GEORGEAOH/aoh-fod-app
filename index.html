@@ -2637,8 +2637,8 @@ document.getElementById('wa-cook-btn').onclick = function() {
     }
 
     cookMsg += isEn
-        ? `\n\n✅ *AOH-FOD ORIENTATION SUMMARY:*\n• *Targets (REQUIRED Δ „+”):* ${plusCountCook} nutrients targeted by the food selection and weighed portions above.\n• *Surpluses (Needed -):* ${minusListCook.length > 0 ? minusListCook.join(', ') + ' — kept in mind to avoid unnecessary excess.' : 'None — all values within optimal range.'}`
-        : `\n\n✅ *REZUMAT ORIENTATIV AOH-FOD:*\n• *Repere (NECESAR Δ „+”):* ${plusCountCook} nutrienți vizați prin selecția și gramajele orientative de mai sus.\n• *Surplusuri (Necesar -):* ${minusListCook.length > 0 ? minusListCook.join(', ') + ' — avute în vedere pentru a evita excesele inutile.' : 'Niciunul — toate valorile sunt în limite optime.'}`;
+        ? `\n\n✅ *AOH-FOD ORIENTATION SUMMARY:*\n• *Targets (REQUIRED Δ „+”):* ${plusCountCook} nutrients targeted by the food selection and weighed portions above.\n• *Surpluses (REQUIRED Δ “-”):* ${minusListCook.length > 0 ? minusListCook.join(', ') + ' — kept in mind to avoid unnecessary excess.' : 'None — all values within optimal range.'}`
+        : `\n\n✅ *REZUMAT ORIENTATIV AOH-FOD:*\n• *Repere (NECESAR Δ „+”):* ${plusCountCook} nutrienți vizați prin selecția și gramajele orientative de mai sus.\n• *Surplusuri (NECESAR Δ “-”):* ${minusListCook.length > 0 ? minusListCook.join(', ') + ' — avute în vedere pentru a evita excesele inutile.' : 'Niciunul — toate valorile sunt în limite optime.'}`;
 
 	cookMsg += construiesteHartaAport(isEn, g);
 	
