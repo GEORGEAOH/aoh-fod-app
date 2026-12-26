@@ -80,18 +80,24 @@
         </div>
     </div>
 
-    <!-- RÂNDUL 3 (JOS): SELECTARE MOD DE LUCRU -->
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; margin-bottom: 5px;">
-        <!-- Mod: Cu TELEFON (Stânga Jos) -->
-        <button id="btnCuTelefon" class="l-btn active" onclick="selecteazaMod('telefon')" 
-                style="background: #000; color: #fff; border: 2px solid var(--green); padding: 8px 10px; border-radius: 5px; font-weight: bold; font-size: 13px; width: 140px; cursor: pointer; transition: 0.2s;">
+     <!-- RÂNDUL 3 (JOS): SELECTARE MOD DE LUCRU -->
+    <div style="display: flex; gap: 6px; align-items: center; margin-top: 12px; margin-bottom: 5px;">
+        <!-- Mod: Cu TELEFON -->
+        <button id="btnCuTelefon" class="l-btn active" onclick="selecteazaMod('telefon')"
+                style="flex: 1 1 auto; white-space: nowrap; background: #000; color: #fff; border: 2px solid var(--green); padding: 8px 6px; border-radius: 5px; font-weight: bold; font-size: 11.5px; cursor: pointer; transition: 0.2s;">
             📷 Cu TELEFON
         </button>
-        
-        <!-- Mod: Cu SCANER (Dreapta Jos) -->
-        <button id="btnCuScaner" class="l-btn" onclick="selecteazaMod('scaner')" 
-                style="background: #000; color: #fff; border: 2px solid #333; padding: 8px 10px; border-radius: 5px; font-weight: bold; font-size: 13px; width: 140px; cursor: pointer; transition: 0.2s;">
-            🔌 Cu SCANER
+
+        <!-- Mod: SCANER -->
+        <button id="btnCuScaner" class="l-btn" onclick="selecteazaMod('scaner')"
+                style="flex: 1 1 auto; white-space: nowrap; background: #000; color: #fff; border: 2px solid #333; padding: 8px 6px; border-radius: 5px; font-weight: bold; font-size: 11.5px; cursor: pointer; transition: 0.2s;">
+            🔌 SCANER
+        </button>
+
+        <!-- Mod: ANALIZE LAB -->
+        <button id="btnCuAnalize" class="l-btn" onclick="openLabModal()"
+                style="flex: 1 1 auto; white-space: nowrap; background: #000; color: #fff; border: 2px solid #333; padding: 8px 6px; border-radius: 5px; font-weight: bold; font-size: 11.5px; cursor: pointer; transition: 0.2s;">
+            🧪 ANALIZE
         </button>
     </div>
 
