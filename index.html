@@ -1380,7 +1380,7 @@ function resetLabSelections() {
 }
 
 function applyLabResults() {
-    if (typeof lowMarkers === 'undefined' || !lowMarkers) {
+    if (typeof lowMarkers === 'undefined' || !lowMarkers || Object.keys(lowMarkers).length === 0) {
         if (typeof startScan === 'function') startScan();
     }
     const activeIds = Object.keys(labSelections);
@@ -1399,7 +1399,29 @@ function applyLabResults() {
                 m.scan = +(m.opt * 1.15).toFixed(1);
                 m.delta = +(m.opt - m.scan).toFixed(1);
             }
+            m.fromLab = true;
         });
+        sessionStorage.setItem('aoh_last_scan', JSON.stringify(lowMarkers));
+    }
+
+    // Actualizare vizuală instantă în rândurile tabelului (#res-b), fără a atinge restul rândurilor
+    const tbody = document.getElementById('res-b');
+    if (tbody && typeof nutrients !== 'undefined') {
+        const rows = Array.from(tbody.querySelectorAll('tr')).filter(tr => tr.querySelectorAll('td').length >= 4);
+        if (rows.length === nutrients.length) {
+            nutrients.forEach((n, idx) => {
+                if (!labSelections[n.id] || !lowMarkers[n.id]) return;
+                const m = lowMarkers[n.id];
+                const tds = rows[idx].querySelectorAll('td');
+                if (!tds[0].innerHTML.includes('[LAB]')) {
+                    tds[0].innerHTML += ` <span style="color:#00ff00; font-size:10px; font-weight:bold;">[LAB]</span>`;
+                }
+                tds[2].textContent = `${m.scan} ${m.unit}`;
+                const sign = m.delta > 0 ? '+' : '';
+                tds[3].textContent = `${sign}${m.delta} ${m.unit}`;
+                tds[3].style.color = m.delta > 0 ? '#ff4d4d' : (m.delta < 0 ? '#3399ff' : '#00ff00');
+            });
+        }
     }
 
     const labBtn = document.getElementById('btnCuAnalize');
@@ -1409,7 +1431,7 @@ function applyLabResults() {
     const tw = document.getElementById('t-wrap');
     if (tw) tw.style.display = 'block';
     document.getElementById('lab-modal').style.display = 'none';
-}	
+}
 	
 function openMasterGuide(tabKey, keepScroll) {
     const modal = document.getElementById('guide-modal');
