@@ -2246,10 +2246,10 @@ document.getElementById('wa-shop-btn').onclick = function() {
     }
 
     const garantieBlock = isEn
-        ? `\n✅ *AOH-FOD GUIDE SUMMARY:*\n• *Targets (REQUIRED Δ „+”):* ${plusCount} nutrients targeted by the selections and guide amounts above.\n• *Surpluses (Need -):* ${minusList.length > 0 ? minusList.join(', ') + ' — kept in mind to avoid unnecessary excess.' : 'None — all values within optimal range.'}`
-        : `\n✅ *REZUMAT ORIENTATIV AOH-FOD:*\n• *Repere (NECESAR Δ „+”):* ${plusCount} nutrienți vizați prin selecția și gramajele orientative de mai sus.\n• *Surplusuri (Necesar -):* ${minusList.length > 0 ? minusList.join(', ') + ' — avute în vedere pentru a evita excesele inutile.' : 'Niciunul — toate valorile sunt în limite optime.'}`;
+        ? `\n✅ *AOH-FOD GUIDE SUMMARY:*\n• *Targets (REQUIRED Δ “+”):* ${plusCount} nutrients targeted by the selections and guide amounts above.\n• *Surpluses (REQUIRED Δ “-”):* ${minusList.length > 0 ? minusList.join(', ') + ' — kept in mind to avoid unnecessary excess.' : 'None — all values within optimal range.'}`
+        : `\n✅ *REZUMAT ORIENTATIV AOH-FOD:*\n• *Repere (NECESAR Δ „+”):* ${plusCount} nutrienți vizați prin selecția și gramajele orientative de mai sus.\n• *Surplusuri (NECESAR Δ „-”):* ${minusList.length > 0 ? minusList.join(', ') + ' — avute în vedere pentru a evita excesele inutile.' : 'Niciunul — toate valorile sunt în limite optime.'}`;
 
-    shopMsg += garantieBlock; 
+    shopMsg += garantieBlock;
 
     // Trimiterea curată pe WhatsApp
     window.open("whatsapp://send?text=" + encodeURIComponent(shopMsg), '_self');
