@@ -2046,7 +2046,10 @@ function calculateRealBioData(dateSenzor) {
 function calculeazaGramajeAOH() {
     const hasMarker = (id) => (typeof lowMarkers !== 'undefined' && lowMarkers && lowMarkers[id]);
     const getDelta  = (id) => (hasMarker(id) && lowMarkers[id].delta > 0) ? lowMarkers[id].delta : 0;
-    const isVeto    = (id) => hasMarker(id) && lowMarkers[id].delta <= 0;
+    const isVeto    = (id) =>
+        hasMarker(id) &&
+        LAB_STORAGE_VETO_IDS.has(id) &&
+        (lowMarkers[id].storageVeto === true || (!lowMarkers[id].fromLab && lowMarkers[id].delta < 0));
 
     // 1. Extragerea valorilor delta pozitive din tabel (inclusiv NOU 1 + NOU 2)
     const dVitB1       = getDelta('B01');
@@ -2177,8 +2180,7 @@ function calculeazaGramajeAOH() {
     if (g.pesteD3 > 180) g.pesteD3 = 180;
 
     return g;
-}
-	
+}	
  // ==========================================
 // 1. BUTONUL PENTRU LISTA DE CUMPĂRĂTURI
 // ==========================================
