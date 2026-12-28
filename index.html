@@ -1379,41 +1379,94 @@ function resetLabSelections() {
     openLabModal();
 }
 
+const LAB_STORAGE_VETO_IDS = new Set(['V02', 'V03', 'V04', 'M01', 'M02', 'M06', 'M43']);
+
+function captureBaseScanIfNeeded() {
+    if (typeof lowMarkers === 'undefined' || !lowMarkers || Object.keys(lowMarkers).length === 0) return;
+    const hasLabFlag = Object.values(lowMarkers).some(m => m && m.fromLab);
+    if (!hasLabFlag) {
+        sessionStorage.setItem('aoh_base_scan', JSON.stringify(lowMarkers));
+    }
+}
+
 function applyLabResults() {
     if (typeof lowMarkers === 'undefined' || !lowMarkers || Object.keys(lowMarkers).length === 0) {
         if (typeof startScan === 'function') startScan();
     }
-    const activeIds = Object.keys(labSelections);
-    if (typeof lowMarkers !== 'undefined' && lowMarkers) {
-        activeIds.forEach(id => {
-            const m = lowMarkers[id];
-            if (!m) return;
+    captureBaseScanIfNeeded();
+
+    const baseRaw = sessionStorage.getItem('aoh_base_scan');
+    const baseScan = baseRaw ? JSON.parse(baseRaw) : null;
+
+    if (typeof nutrients !== 'undefined' && typeof lowMarkers !== 'undefined' && lowMarkers) {
+        nutrients.forEach(n => {
+            const id = n.id;
+            const orig = (baseScan && baseScan[id]) ? baseScan[id] : lowMarkers[id];
+            if (!orig) return;
+
             const st = labSelections[id];
-            if (st === 'low') {
-                m.scan = +(m.opt * 0.55).toFixed(1);
-                m.delta = +(m.opt - m.scan).toFixed(1);
-            } else if (st === 'norm') {
-                m.scan = m.opt;
-                m.delta = 0;
-            } else if (st === 'high') {
-                m.scan = +(m.opt * 1.15).toFixed(1);
-                m.delta = +(m.opt - m.scan).toFixed(1);
+            if (!st) {
+                // Revenire exactă la valoarea inițială din scanare
+                lowMarkers[id] = {
+                    nameRo: orig.nameRo,
+                    nameEn: orig.nameEn,
+                    opt: orig.opt,
+                    scan: orig.scan,
+                    delta: orig.delta,
+                    unit: orig.unit,
+                    src: orig.src,
+                    cat: orig.cat,
+                    fromLab: false
+                };
+                return;
             }
-            m.fromLab = true;
+
+            const updated = {
+                nameRo: orig.nameRo,
+                nameEn: orig.nameEn,
+                opt: orig.opt,
+                scan: orig.scan,
+                delta: orig.delta,
+                unit: orig.unit,
+                src: orig.src,
+                cat: orig.cat,
+                fromLab: true
+            };
+
+            if (st === 'low') {
+                // Păstrează deficitul scanării dacă există; altfel îl trece pe + fără procent arbitrar mare
+                if (!(updated.delta > 0)) {
+                    updated.scan = Math.max(0, +(orig.opt - 1).toFixed(1));
+                    updated.delta = +(orig.opt - updated.scan).toFixed(1);
+                }
+            } else if (st === 'norm') {
+                updated.scan = orig.opt;
+                updated.delta = 0;
+            } else if (st === 'high') {
+                // Fără procente peste alimente: activează veto doar pentru nutrienții cu risc de stocare
+                if (LAB_STORAGE_VETO_IDS.has(id)) {
+                    updated.scan = orig.opt;
+                    updated.delta = 0;
+                }
+            }
+
+            lowMarkers[id] = updated;
         });
+
         sessionStorage.setItem('aoh_last_scan', JSON.stringify(lowMarkers));
     }
 
-    // Actualizare vizuală instantă în rândurile tabelului (#res-b), fără a atinge restul rândurilor
+    // Redesenează toate rândurile tabelului (#res-b), inclusiv revenirea celor debifate
     const tbody = document.getElementById('res-b');
     if (tbody && typeof nutrients !== 'undefined') {
         const rows = Array.from(tbody.querySelectorAll('tr')).filter(tr => tr.querySelectorAll('td').length >= 4);
         if (rows.length === nutrients.length) {
             nutrients.forEach((n, idx) => {
-                if (!labSelections[n.id] || !lowMarkers[n.id]) return;
                 const m = lowMarkers[n.id];
+                if (!m) return;
                 const tds = rows[idx].querySelectorAll('td');
-                if (!tds[0].innerHTML.includes('[LAB]')) {
+                tds[0].innerHTML = tds[0].innerHTML.replace(/\s*<span[^>]*>\[LAB\]<\/span>/g, '');
+                if (m.fromLab) {
                     tds[0].innerHTML += ` <span style="color:#00ff00; font-size:10px; font-weight:bold;">[LAB]</span>`;
                 }
                 tds[2].textContent = `${m.scan} ${m.unit}`;
@@ -1424,6 +1477,7 @@ function applyLabResults() {
         }
     }
 
+    const activeIds = Object.keys(labSelections);
     const labBtn = document.getElementById('btnCuAnalize');
     if (labBtn) {
         labBtn.style.borderColor = activeIds.length > 0 ? 'var(--green)' : '#333';
