@@ -2129,46 +2129,9 @@ function calculeazaGramajeAOH() {
     if (g.cartofi > 0 && g.cartofi < 35) g.cartofi = 35;
     if (g.orez > 0 && g.orez < 25)       g.orez = 25;
 
-    // 3. SCUTUL BIOLOGIC DE VETO (APLICAT IDENTIC PENTRU AMBELE LISTE)
-    if (isVeto('M01')) { // Fier pe minus
-        g.spanac = 0;
-        g.ficat  = 0;
-        if (dQ10 > 0) {
-            g.curcan += Math.round(dQ10 * 1.5);
-            g.pui    += Math.round(dQ10 * 1.6);
-            g.porc   += Math.round(dQ10 * 1.4);
-        }
-        if (dVitC > 0) g.ardei += Math.round(dVitC * 1.5);
-    }
-    if (isVeto('M02') && isVeto('V04')) { // Zinc și Vit. E pe minus
-        if (g.seminte > 20) g.seminte = 20;
-    }
-    if (isVeto('M06')) { // Cupru pe minus
-        g.ciuperci = 0;
-        g.ficat    = 0;
-        if (g.seminte > 20) g.seminte = 20;
-        if (dZinc > 0) {
-            g.curcan += Math.round(dZinc * 8);
-            g.pui    += Math.round(dZinc * 9);
-            g.porc   += Math.round(dZinc * 7);
-        }
-    }
-    if (isVeto('M43')) { // Calciu pe minus
-        g.iaurt = 0;
-        g.lapte = 0;
-        g.smantana = 0;
-        g.branza = 0;
-    }
-    if (isVeto('V03') || isVeto('V07')) { // Vit. A sau Carotenoizi pe minus
-        g.rosie = 0;
+    // 3. SCUTUL BIOLOGIC DE VETO (APLICAT IDENTIC PENTRU AMBELE LISTE) taie doar sursele alimentare ultra-concentrate din g (ficat)
+    if (isVeto('M01') || isVeto('M06') || isVeto('V03')) {
         g.ficat = 0;
-        g.ardei = Math.max(g.ardei, Math.round(dVitC * 1.2));
-    }
-    if (isVeto('V02')) { // Vit. D3 pe minus
-        g.pesteD3 = 0;
-    }
-    if (isVeto('V05')) { // Vit. K1 pe minus
-        g.broccoli = 0;
     }
 
     // 4. Plafoane finale de siguranță (aplicate DUPĂ compensările din veto)
