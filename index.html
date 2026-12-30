@@ -1203,7 +1203,8 @@ const masterGuideData = {
              2. În tabel vezi <b>55 de nutrienți</b> grupați în <b>6 categorii</b>: valorile cu <span style="color:#ff4d4d;"><b>+</b></span> arată ce trebuie completat din hrană, iar valorile cu <span style="color:#0088ff;"><b>-</b></span> arată surplusul.<br>
              3. Apasă pe <b>orice banner verde de Categorie</b> (pentru protocoale pe organe) sau pe <b>orice nutrient</b> (pentru surse alimentare și gramaje exacte).<br>
              4. Respectă marcajul <span style="color:#ffaa00;"><b>⚠️ Risc de Stocare</b></span> pentru cei 12 nutrienți care se acumulează în organele vitale!<br>
-             5. Apasă pe butoanele <b>🛒 DE CUMPĂRAT</b> (pentru Lista de cumpărături necesare) și <b>👨‍🍳 PENTRU GĂTIT</b> (pentru Lista de gătit) de pe ecranul principal ca să trimiți listele pe <b>WhatsApp</b> ție sau la cine este la cumpărături ori la gătit — aplicația combină automat alimentele și gramajele exacte care acoperă 100% din nutrienții cu <b>NECESAR +</b> și protejează surplusurile (<b>NECESAR -</b>).`,
+             5. Apasă pe butoanele <b>🛒 DE CUMPĂRAT</b> (pentru Lista de cumpărături necesare) și <b>👨‍🍳 PENTRU GĂTIT</b> (pentru Lista de gătit) de pe ecranul principal ca să trimiți listele pe <b>WhatsApp</b> ție sau la cine este la cumpărături ori la gătit — aplicația combină automat alimentele și gramajele exacte care acoperă nutrienții cu <b>NECESAR +</b> și protejează surplusurile (<b>NECESAR -</b>).<br>
+             6. Opțional, apasă pe <b>🧪 ANALIZE</b> pentru a bifa markerii de pe buletinul tău (rândurile lăsate pe <b>—</b> păstrează sau readuc estimarea scanării). Rândurile ajustate primesc <span style="color:#00ff00;"><b>[LAB]</b></span>; nutrienții cu risc de stocare bifați <b>↑ Crescut</b> primesc <span style="color:#ffaa00;"><b>[VETO]</b></span> și exclud doar ficatul ultra-concentrat (Fier, Cupru, Vitamina A), fără restricții pe alimentele obișnuite.`,
         en: `<b>🛡️ WHAT IS AOH-FOD?</b><br>
              • <b>AOH</b> = <i>Aparat Optimizare Hrănire</i> | <b>FOD</b> = <i>Food Optimization Device</i>.<br>
              • Personal household nutrition optimization system using real whole foods calculated to the milligram.<br><br>
@@ -1214,7 +1215,8 @@ const masterGuideData = {
              2. The table displays <b>55 nutrients</b> across <b>6 categories</b>: <span style="color:#ff4d4d;"><b>+</b></span> shows what to add from food, while <span style="color:#0088ff;"><b>-</b></span> indicates surplus.<br>
              3. Tap <b>any green Category banner</b> (for organ-targeted protocols) or <b>any nutrient row</b> (for exact food sources and portions).<br>
              4. Respect the <span style="color:#ffaa00;"><b>⚠️ Storage Risk</b></span> marker for the 12 nutrients that accumulate in vital organs!<br>
-             5. Tap <b>🛒 SHOPPING LIST</b> (for the needed groceries) and <b>👨‍🍳 COOKING LIST</b> (for the cooking plan) on the main screen to send both lists via <b>WhatsApp</b> to yourself or to whoever is shopping or cooking — the app automatically combines foods and exact weights to cover 100% of your <b>Required +</b> nutrients while protecting surpluses (<b>Required -</b>).`
+             5. Tap <b>🛒 SHOPPING LIST</b> (for the needed groceries) and <b>👨‍🍳 COOKING LIST</b> (for the cooking plan) on the main screen to send both lists via <b>WhatsApp</b> to yourself or to whoever is shopping or cooking — the app automatically combines foods and exact weights to cover your <b>Required +</b> nutrients while protecting surpluses (<b>Required -</b>).<br>
+             6. Optionally, tap <b>🧪 ANALIZE</b> to mark items from your lab report (rows left on <b>—</b> keep or restore the scan estimate). Updated rows show <span style="color:#00ff00;"><b>[LAB]</b></span>; storage-risk markers set to <b>↑ High</b> show <span style="color:#ffaa00;"><b>[VETO]</b></span> and exclude only ultra-concentrated liver (Iron, Copper, Vitamin A), without restricting everyday foods.`
     },
      rules: {
         ro: `<b>1. ⚠️ CEI 12 NUTRIENȚI CU RISC DE STOCARE (Când ai Necesar - din suplimente):</b><br>
@@ -1341,9 +1343,9 @@ function openLabModal() {
     resetBtn.textContent = en ? '↺ Reset' : '↺ Resetează';
     applyBtn.textContent = en ? '✅ Apply to table' : '✅ Aplică în tabel';
 
-    let html = en
-        ? `<div style="margin-bottom:10px; color:#b8e6b8;">Select only the markers listed on your lab report compared with the lab reference range (unmarked rows keep the scan estimate). <i>Informational meal-planning aid only — discuss lab results with your doctor.</i></div>`
-        : `<div style="margin-bottom:10px; color:#b8e6b8;">Bifează doar markerii de pe buletinul tău față de intervalul laboratorului (rândurile nebifate păstrează estimarea scanării). <i>Ajustare strict orientativă pentru mese — interpretează analizele împreună cu medicul.</i></div>`;
+   let html = en
+        ? `<div style="margin-bottom:10px; color:#b8e6b8;">Select only the markers listed on your lab report compared with the lab reference range (rows left on <b>—</b> keep or restore the scan estimate). Updated rows show <span style="color:#00ff00; font-weight:bold;">[LAB]</span>; storage-risk markers set to <b>↑ High</b> show <span style="color:#ffaa00; font-weight:bold;">[VETO]</span> and exclude ultra-concentrated liver (Iron, Copper, Vitamin A) without restricting everyday foods. <i>Informational meal-planning aid only — discuss lab results with your doctor.</i></div>`
+        : `<div style="margin-bottom:10px; color:#b8e6b8;">Bifează doar markerii de pe buletinul tău față de intervalul laboratorului (rândurile lăsate pe <b>—</b> păstrează sau readuc estimarea scanării). Rândurile ajustate primesc <span style="color:#00ff00; font-weight:bold;">[LAB]</span>; nutrienții cu risc de stocare bifați <b>↑ Crescut</b> primesc <span style="color:#ffaa00; font-weight:bold;">[VETO]</span> și exclud doar ficatul ultra-concentrat (Fier, Cupru, Vitamina A), fără restricții pe alimentele obișnuite. <i>Ajustare strict orientativă pentru mese — interpretează analizele împreună cu medicul.</i></div>`;
 
     LAB_MARKER_IDS.forEach(id => {
         const n = nutrients.find(x => x.id === id);
